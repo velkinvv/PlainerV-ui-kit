@@ -6,12 +6,12 @@ import React, {
   useState,
   type ComponentProps,
 } from 'react';
-import type {
-  CalendarProps,
-  DropdownMenuItemProps,
-  DropdownMenuItemValue,
+import {
+  ButtonVariant,
+  type CalendarProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuItemValue,
 } from '../../../types/ui';
-import { ButtonVariant } from '../../../types/ui';
 import { Size, IconSize } from '../../../types/sizes';
 import { Icon } from '../Icon/Icon';
 import { Button } from '../buttons/Button/Button';

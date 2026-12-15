@@ -1,7 +1,7 @@
 import React from 'react';
 import { CarouselSlideOverlayAlign, CarouselSlideOverlayPlacement } from '../types/ui';
-import { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from './carouselSlideOverlayHandlers';
 import {
+  CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME,
   getCarouselSlideOverlayFlexAlignment,
   getCarouselSlideOverlayZoneKey,
   groupCarouselSlideOverlaysByZone,

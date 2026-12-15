@@ -1,7 +1,9 @@
 import React from 'react';
-import type { CarouselSlideInfo } from '../../../types/ui';
-import { CarouselSlideOverlayAlign as OverlayAlignEnum } from '../../../types/ui';
-import type { CarouselSlideOverlayPanelProps } from '../../../types/ui';
+import {
+  CarouselSlideOverlayAlign as OverlayAlignEnum,
+  type CarouselSlideInfo,
+  type CarouselSlideOverlayPanelProps,
+} from '../../../types/ui';
 import {
   getCarouselSlideOverlayPanelLayout,
   resolveCarouselSlideOverlayPanelContent,

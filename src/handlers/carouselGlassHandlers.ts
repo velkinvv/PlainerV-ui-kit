@@ -1,5 +1,4 @@
-import type { ThemeType } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type ThemeType } from '../types/theme';
 import { isGlassColorScheme } from './glassSurfaceHandlers';
 import { mixColorWithTransparent } from './glassColorHandlers';
 

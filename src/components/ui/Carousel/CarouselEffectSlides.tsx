@@ -1,6 +1,5 @@
 import React from 'react';
-import type { CarouselAnimation, CarouselOrientation } from '../../../types/ui';
-import { type CarouselSlideProps } from '../../../types/ui';
+import type { CarouselAnimation, CarouselOrientation, CarouselSlideProps } from '../../../types/ui';
 import {
   getCarouselEffectSlidePresentation,
   shouldRenderCarouselEffectSlide,

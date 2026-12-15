@@ -1,5 +1,4 @@
-import type { Colors, PaginationTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type PaginationTheme } from '../types/theme';
 import grey from '../variables/colors/grey';
 import { mixColorWithTransparent, withHexAlpha } from './glassColorHandlers';
 

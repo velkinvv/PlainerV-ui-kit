@@ -1,12 +1,12 @@
 import React, { useId, useMemo } from 'react';
 import { clsx } from 'clsx';
-import type {
-  ControlColor,
-  TransferListItem,
-  TransferListSide,
-  TransferListVariant,
+import {
+  InputVariant,
+  type ControlColor,
+  type TransferListItem,
+  type TransferListSide,
+  type TransferListVariant,
 } from '../../../types/ui';
-import { InputVariant } from '../../../types/ui';
 import type { Size } from '../../../types/sizes';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Input } from '../inputs/Input/Input';

@@ -1,5 +1,4 @@
-import type { AccordionTheme, Colors } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type AccordionTheme, type Colors } from '../types/theme';
 import { mixColorWithTransparent } from './glassColorHandlers';
 
 /** Позиция элемента в группе аккордеона */

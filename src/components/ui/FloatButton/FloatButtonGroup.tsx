@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
-import type { FloatButtonGroupProps, FloatButtonItem } from '../../../types/ui';
-import { ButtonVariant } from '../../../types/ui';
+import { ButtonVariant, type FloatButtonGroupProps, type FloatButtonItem } from '../../../types/ui';
 import { Size } from '../../../types/sizes';
 import {
   FLOAT_BUTTON_DEFAULT_Z_INDEX,

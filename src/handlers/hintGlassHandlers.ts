@@ -1,5 +1,4 @@
-import type { Colors, HintTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type HintTheme } from '../types/theme';
 import { HintVariant } from '../types/ui';
 import { neutral } from '../variables/colors/neutral';
 import grey from '../variables/colors/grey';

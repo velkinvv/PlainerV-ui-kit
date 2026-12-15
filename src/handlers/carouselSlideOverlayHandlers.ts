@@ -1,12 +1,12 @@
 import React from 'react';
-import type {
-  CarouselSlideInfo,
-  CarouselSlideOverlayAlign,
-  CarouselSlideOverlayPlacement,
-  CarouselSlideOverlayPanelProps,
-  CarouselSlideOverlayProps,
+import {
+  CarouselSlideOverlayAlign as OverlayAlignEnum,
+  type CarouselSlideInfo,
+  type CarouselSlideOverlayAlign,
+  type CarouselSlideOverlayPlacement,
+  type CarouselSlideOverlayPanelProps,
+  type CarouselSlideOverlayProps,
 } from '../types/ui';
-import { CarouselSlideOverlayAlign as OverlayAlignEnum } from '../types/ui';
 import {
   CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME,
   CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME,

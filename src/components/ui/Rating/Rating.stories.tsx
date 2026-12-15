@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Rating } from './Rating';
 import { RatingColorScale, RatingVariant } from '@/types/ui';
-import { Size } from '@/types/sizes';
+import { Size, IconSize } from '@/types/sizes';
 import { Icon } from '../Icon/Icon';
-import { IconSize } from '@/types/sizes';
 import { DOC_RATING } from '@/components/ui/storyDocs/uiKitDocs';
 import { ratingStoriesStyles } from './Rating.stories.styles';
 

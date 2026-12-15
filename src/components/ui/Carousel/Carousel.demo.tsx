@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import type { CSSProperties } from 'react';
+import React, { useState, type CSSProperties } from 'react';
 import { Carousel } from './Carousel';
 import {
   CarouselAnimation,

@@ -3,6 +3,7 @@ import {
   CarouselSlideOverlayAlign,
   CarouselSlideOverlayPanelGradient,
   CarouselSlideOverlayPanelPlacement,
+  CarouselSlideOverlayPlacement,
 } from '../types/ui';
 import {
   CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME,
@@ -12,9 +13,10 @@ import {
   resolveCarouselSlideOverlayPanelPlacement,
   resolveCarouselSlideOverlayPanelContent,
 } from './carouselSlideOverlayPanelHandlers';
-import { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from './carouselSlideOverlayHandlers';
-import { splitCarouselSlideChildren } from './carouselSlideOverlayHandlers';
-import { CarouselSlideOverlayPlacement } from '../types/ui';
+import {
+  CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME,
+  splitCarouselSlideChildren,
+} from './carouselSlideOverlayHandlers';
 
 describe('carouselSlideOverlayPanelHandlers', () => {
   it('splitCarouselSlideChildren отделяет OverlayPanel от контента и зон', () => {

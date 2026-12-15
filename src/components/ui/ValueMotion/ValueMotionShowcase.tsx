@@ -6,8 +6,13 @@ import { Pagination } from '../Pagination/Pagination';
 import { Pill } from '../Pill/Pill';
 import { Stepper } from '../Stepper/Stepper';
 import { Tag } from '../Tag/Tag';
-import { AvatarGroupVariant, AvatarStatus, BadgeVariant } from '../../../types/ui';
-import type { PillStatus, TagColorVariant } from '../../../types/ui';
+import {
+  AvatarGroupVariant,
+  AvatarStatus,
+  BadgeVariant,
+  type PillStatus,
+  type TagColorVariant,
+} from '../../../types/ui';
 import { Size } from '../../../types/sizes';
 import {
   ValueMotionShowcaseButton,

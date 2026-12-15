@@ -1,5 +1,4 @@
-import { ThemeColorScheme } from '../types/theme';
-import type { Colors } from '../types/theme';
+import { ThemeColorScheme, type Colors } from '../types/theme';
 import { lightAccordionTheme } from '../themes/accordion/light';
 import { mixColorWithTransparent } from './glassColorHandlers';
 import {

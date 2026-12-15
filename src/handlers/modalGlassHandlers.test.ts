@@ -1,7 +1,6 @@
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors } from '../types/theme';
 import { glassLightTheme } from '../themes/themes';
 import { lightModalTheme } from '../themes/modal/light';
-import type { Colors } from '../types/theme';
 import {
   getModalContainerBackground,
   getModalGlassContainerBackground,

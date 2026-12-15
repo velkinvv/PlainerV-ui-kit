@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { Tree } from './Tree';
-import { Size } from '../../../types/sizes';
+import { Size, IconSize } from '../../../types/sizes';
 import { DOC_TREE } from '@/components/ui/storyDocs/uiKitDocs';
-import type { TreeDropArgs, TreeItemData } from '../../../types/ui';
-import { HintPosition, TooltipPosition } from '../../../types/ui';
+import {
+  HintPosition,
+  TooltipPosition,
+  type TreeDropArgs,
+  type TreeItemData,
+} from '../../../types/ui';
 import { Icon } from '../Icon/Icon';
-import { IconSize } from '../../../types/sizes';
 import {
   TreeStoriesCaption,
   TreeStoriesExternalZone,

@@ -1,5 +1,4 @@
-import type { Colors, ToastTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type ToastTheme } from '../types/theme';
 import type { ToastType } from '../types/ui';
 import { success } from '../variables/colors/success';
 import { danger } from '../variables/colors/danger';

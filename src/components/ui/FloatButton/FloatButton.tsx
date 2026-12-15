@@ -155,6 +155,7 @@ const FloatButtonBase = forwardRef<HTMLElement, FloatButtonProps>(function Float
     if (hasLabel || ariaLabel != null || backTop) {
       return;
     }
+    // eslint-disable-next-line no-console -- предупреждение о доступности кнопки
     console.warn('[FloatButton] Для кнопки без label нужен aria-label.');
   }, [ariaLabel, backTop, hasLabel]);
 

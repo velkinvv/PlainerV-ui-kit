@@ -48,8 +48,7 @@ import { CarouselFullscreen } from './CarouselFullscreen';
 import { CarouselProgressBar } from './CarouselProgressBar';
 import { CarouselAutoplayProgress } from './CarouselAutoplayProgress';
 import { CarouselAutoplayProgressCountdown } from './CarouselAutoplayProgress.style';
-import { CarouselEffectSlides } from './CarouselEffectSlides';
-import type { CarouselEffectAnimationType } from './CarouselEffectSlides';
+import { CarouselEffectSlides, type CarouselEffectAnimationType } from './CarouselEffectSlides';
 import { CarouselParallaxContext } from './CarouselParallaxContext';
 import { CarouselParallaxLayer } from './CarouselParallaxLayer';
 import {
@@ -68,7 +67,6 @@ import {
 } from '../../../handlers/carouselSlideInfoHandlers';
 import {
   applyCarouselDisplayOrder,
-  buildCarouselSlideOrderSignature,
   createCarouselDisplayOrder,
 } from '../../../handlers/carouselRandomHandlers';
 import {
@@ -230,13 +228,9 @@ export const Carousel: React.FC<CarouselProps> & {
     [children, items],
   );
   const slideCount = slideElements.length;
-  const slideSignature = useMemo(
-    () => buildCarouselSlideOrderSignature(slideElements),
-    [slideElements],
-  );
   const displayOrder = useMemo(
     () => createCarouselDisplayOrder(slideCount, random, randomSeed),
-    [random, randomSeed, slideCount, slideSignature],
+    [random, randomSeed, slideCount],
   );
   const orderedSlideElements = useMemo(
     () => applyCarouselDisplayOrder(slideElements, displayOrder),
