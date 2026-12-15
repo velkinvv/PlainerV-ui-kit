@@ -435,9 +435,7 @@ const isFourDigitYear = (value: string): boolean => {
  * Ожидает вид «август 2026»: год — последние 4 символа, перед ним пробел.
  * @param value - Строка поля
  */
-const splitNamedMonthAndYear = (
-  value: string,
-): { monthPart: string; yearPart: string } | null => {
+const splitNamedMonthAndYear = (value: string): { monthPart: string; yearPart: string } | null => {
   if (value.length < 6) {
     return null;
   }

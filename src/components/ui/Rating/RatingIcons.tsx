@@ -43,12 +43,8 @@ export const RatingIcons: React.FC<RatingVisualSlotProps> = ({
   const iconSize = SIZE_TO_ICON[size] ?? IconSize.SM;
   const slots = Array.from({ length: max }, (_, index) => index + 1);
 
-  const defaultFilled = icon ?? (
-    <Icon name="IconExStar" size={iconSize} color="currentColor" />
-  );
-  const defaultEmpty = emptyIcon ?? (
-    <Icon name="IconExStar" size={iconSize} color="currentColor" />
-  );
+  const defaultFilled = icon ?? <Icon name="IconExStar" size={iconSize} color="currentColor" />;
+  const defaultEmpty = emptyIcon ?? <Icon name="IconExStar" size={iconSize} color="currentColor" />;
 
   const handleSelect = useCallback(
     (stepValue: number) => {
@@ -128,9 +124,7 @@ export const RatingIcons: React.FC<RatingVisualSlotProps> = ({
                       type="radio"
                       name={name}
                       value={stepValue}
-                      checked={
-                        displayValue != null && Math.abs(displayValue - stepValue) < 1e-9
-                      }
+                      checked={displayValue != null && Math.abs(displayValue - stepValue) < 1e-9}
                       onChange={() => handleSelect(stepValue)}
                       onClick={(event) => {
                         if (

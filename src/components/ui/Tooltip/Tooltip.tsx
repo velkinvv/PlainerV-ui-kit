@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, forwardRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useId, forwardRef } from 'react';
 import { createPortal } from 'react-dom';
 import { clsx } from 'clsx';
 import { TooltipPosition, type TooltipProps } from '../../../types/ui';
@@ -40,6 +40,7 @@ export const Tooltip: React.FC<TooltipProps> = forwardRef<HTMLDivElement, Toolti
     const triggerRef = useRef<HTMLDivElement>(null);
     const tooltipRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
+    const tooltipId = useId();
 
     const viewportPadding = 8;
     const tooltipOffset = 8;
@@ -291,6 +292,7 @@ export const Tooltip: React.FC<TooltipProps> = forwardRef<HTMLDivElement, Toolti
         <TooltipTrigger
           ref={triggerRef}
           className={clsx('ui-tooltip-trigger', className)}
+          aria-describedby={disabled ? undefined : tooltipId}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onFocus={handleFocus}
@@ -304,6 +306,8 @@ export const Tooltip: React.FC<TooltipProps> = forwardRef<HTMLDivElement, Toolti
           createPortal(
             <TooltipContent
               ref={tooltipRef}
+              id={tooltipId}
+              role="tooltip"
               data-tooltip-content
               $position={tooltipState.position}
               $placement={tooltipState.placement}

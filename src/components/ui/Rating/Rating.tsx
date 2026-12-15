@@ -77,9 +77,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
     const resolvedVariant = typeof variant === 'string' ? variant : RatingVariant.ICONS;
 
     const defaultColorScale =
-      resolvedVariant === RatingVariant.BAR
-        ? RatingColorScale.TRAFFIC
-        : RatingColorScale.DEFAULT;
+      resolvedVariant === RatingVariant.BAR ? RatingColorScale.TRAFFIC : RatingColorScale.DEFAULT;
 
     const colorScale = colorScaleProp ?? defaultColorScale;
 
@@ -101,16 +99,12 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
       return theme.ratings.colors.filled;
     }, [colorScale, displayValue, max, theme.ratings]);
 
-    const emptyColor = disabled
-      ? theme.ratings.colors.disabled
-      : theme.ratings.colors.empty;
+    const emptyColor = disabled ? theme.ratings.colors.disabled : theme.ratings.colors.empty;
 
     const commitValue = useCallback(
       (nextValue: number | null) => {
         const normalized =
-          nextValue == null
-            ? null
-            : clampRatingValue(roundToPrecision(nextValue, precision), max);
+          nextValue == null ? null : clampRatingValue(roundToPrecision(nextValue, precision), max);
         if (!isControlled) {
           setInternalValue(normalized);
         }
@@ -159,8 +153,7 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
       );
 
     const readOnlyLabel =
-      ariaLabel ??
-      (committedValue == null ? 'Без оценки' : `Оценка ${committedValue} из ${max}`);
+      ariaLabel ?? (committedValue == null ? 'Без оценки' : `Оценка ${committedValue} из ${max}`);
 
     return (
       <RatingRoot

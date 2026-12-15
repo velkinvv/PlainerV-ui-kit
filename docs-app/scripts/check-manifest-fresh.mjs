@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -39,3 +40,65 @@ try {
   );
   process.exit(1);
 }
+
+// Свежесть по git diff не ловит случай «описание есть, но в манифест не попало»:
+// файл мог не распарситься, и тогда диффа просто нет. Сверяем напрямую.
+const collectDocsFiles = async (dir) => {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+
+    if (entry.isDirectory()) {
+      files.push(...(await collectDocsFiles(fullPath)));
+    } else if (entry.isFile() && entry.name.endsWith('.docs.tsx')) {
+      files.push(fullPath);
+    }
+  }
+
+  return files;
+};
+
+const normalizeName = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const checkCoverage = async () => {
+  const componentsRoot = path.resolve(PROJECT_ROOT, 'src/components/ui');
+  const manifestPath = path.resolve(DOCS_APP_ROOT, 'src/generated/docs-manifest.json');
+
+  const docsFiles = await collectDocsFiles(componentsRoot);
+  const manifest = JSON.parse((await readFile(manifestPath, 'utf8')).replace(/^\uFEFF/, ''));
+  const manifestNames = new Set(manifest.components.map((component) => component.name));
+
+  const missingInManifest = docsFiles
+    .map((file) => path.basename(file, '.docs.tsx'))
+    .filter((name) => !manifestNames.has(name));
+
+  const normalizedManifest = new Map(
+    [...manifestNames].map((name) => [normalizeName(name), name]),
+  );
+  const missingSource = [...manifestNames].filter((name) => {
+    const hasFile = docsFiles.some(
+      (file) => normalizeName(path.basename(file, '.docs.tsx')) === normalizeName(name),
+    );
+
+    return !hasFile && normalizedManifest.has(normalizeName(name));
+  });
+
+  if (missingInManifest.length > 0 || missingSource.length > 0) {
+    console.error('[docs-manifest] описание и манифест расходятся:');
+    for (const name of missingInManifest) {
+      console.error(`  - ${name}.docs.tsx есть, но компонента нет в манифесте`);
+    }
+    for (const name of missingSource) {
+      console.error(`  - «${name}» есть в манифесте, но файла *.docs.tsx не найдено`);
+    }
+    process.exit(1);
+  }
+
+  console.log(
+    `[docs-manifest] покрытие совпадает: ${docsFiles.length} описаний и ${manifest.components.length} компонентов`,
+  );
+};
+
+await checkCoverage();

@@ -75,9 +75,7 @@ export function renderCarouselDemoSlides(
   return slides.map((slide) => (
     <Carousel.Slide key={slide.slideKey} slideId={slide.slideKey} slideLabel={slide.slideLabel}>
       <Carousel.Image src={slide.imageSrc} alt={slide.imageAlt} loading="eager" />
-      {showCaptions && slide.caption ? (
-        <Carousel.Caption>{slide.caption}</Carousel.Caption>
-      ) : null}
+      {showCaptions && slide.caption ? <Carousel.Caption>{slide.caption}</Carousel.Caption> : null}
     </Carousel.Slide>
   ));
 }

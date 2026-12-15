@@ -11,6 +11,8 @@ export const Divider: React.FC<DividerProps> = ({
 }) => {
   return (
     <DividerContainer
+      role="separator"
+      aria-orientation={orientation}
       orientation={orientation}
       size={size}
       className={clsx('ui-divider', className)}

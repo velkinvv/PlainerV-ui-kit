@@ -23,13 +23,7 @@ export type UseBadgeMotionOptions = {
  * @param options — содержимое, размер и флаги интерактива
  */
 export function useBadgeMotion(options: UseBadgeMotionOptions) {
-  const {
-    children,
-    isDot,
-    size = Size.MD,
-    interactive,
-    motionEnabled = true,
-  } = options;
+  const { children, isDot, size = Size.MD, interactive, motionEnabled = true } = options;
 
   const contentKey = getBadgeMotionContentKey(children, isDot, size);
 

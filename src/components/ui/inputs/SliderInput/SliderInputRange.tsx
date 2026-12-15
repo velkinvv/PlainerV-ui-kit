@@ -354,7 +354,12 @@ export const SliderInputRange = forwardRef<HTMLInputElement, SliderInputRangePro
               </Label>
             ) : null}
             {additionalLabel ? <AdditionalLabel>{additionalLabel}</AdditionalLabel> : null}
-            <SkeletonEffect size={size} fullWidth={fullWidth} autoWidth={autoWidth} role="presentation" />
+            <SkeletonEffect
+              size={size}
+              fullWidth={fullWidth}
+              autoWidth={autoWidth}
+              role="presentation"
+            />
           </InputControlStack>
         </InputContainer>
       );

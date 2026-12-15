@@ -111,9 +111,7 @@ export const TooltipAndHint: Story = {
   name: 'Tooltip и Hint',
   render: () => (
     <TreeStoriesStack>
-      <TreeStoriesCaption>
-        Hint приоритетнее Tooltip (как у NavigationMenu.Item)
-      </TreeStoriesCaption>
+      <TreeStoriesCaption>Hint приоритетнее Tooltip (как у NavigationMenu.Item)</TreeStoriesCaption>
       <Tree aria-label="Подсказки" defaultExpandedIds={['docs']}>
         <Tree.Item
           id="docs"
@@ -199,8 +197,8 @@ export const Controlled: Story = {
     return (
       <TreeStoriesStack>
         <TreeStoriesCaption>
-          expanded: {expandedIds.join(', ') || '—'}; selected:{' '}
-          {selectedIds.join(', ') || '—'}; checked: {checkedIds.join(', ') || '—'}
+          expanded: {expandedIds.join(', ') || '—'}; selected: {selectedIds.join(', ') || '—'};
+          checked: {checkedIds.join(', ') || '—'}
         </TreeStoriesCaption>
         <Tree
           aria-label="Контролируемое дерево"
@@ -283,21 +281,11 @@ export const Sizes: Story = {
     <TreeStoriesStack>
       <div>
         <TreeStoriesCaption>SM</TreeStoriesCaption>
-        <Tree
-          aria-label="SM"
-          size={Size.SM}
-          items={demoItems}
-          defaultExpandedIds={['docs']}
-        />
+        <Tree aria-label="SM" size={Size.SM} items={demoItems} defaultExpandedIds={['docs']} />
       </div>
       <div>
         <TreeStoriesCaption>MD</TreeStoriesCaption>
-        <Tree
-          aria-label="MD"
-          size={Size.MD}
-          items={demoItems}
-          defaultExpandedIds={['docs']}
-        />
+        <Tree aria-label="MD" size={Size.MD} items={demoItems} defaultExpandedIds={['docs']} />
       </div>
     </TreeStoriesStack>
   ),

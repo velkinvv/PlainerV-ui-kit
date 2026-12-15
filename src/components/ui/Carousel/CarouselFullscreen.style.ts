@@ -5,10 +5,7 @@ import {
   getCarouselSurfaceTokens,
   type CarouselThemeContext,
 } from '../../../handlers/carouselGlassHandlers';
-import {
-  getModalOverlayTokens,
-  getModalThemeContext,
-} from '../../../handlers/modalGlassHandlers';
+import { getModalOverlayTokens, getModalThemeContext } from '../../../handlers/modalGlassHandlers';
 
 type CarouselStyledThemeSlice = {
   mode: CarouselThemeContext['mode'];

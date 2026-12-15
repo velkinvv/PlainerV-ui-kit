@@ -7,6 +7,9 @@ import chokidar from 'chokidar';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_APP_ROOT = path.resolve(SCRIPT_DIR, '..');
 const UI_DOCS_GLOB = path.resolve(DOCS_APP_ROOT, '../src/components/ui/**/*.docs.tsx');
+// Описания пропсов берутся из `src/types`, поэтому правка JSDoc в типах тоже
+// должна пересобирать манифест — иначе таблица пропсов остаётся со старыми описаниями.
+const UI_TYPES_GLOB = path.resolve(DOCS_APP_ROOT, '../src/types/**/*.ts');
 const CONTENT_GLOB = path.resolve(DOCS_APP_ROOT, 'content/docs/**/*.mdx');
 const MANIFEST_SCRIPT = path.resolve(SCRIPT_DIR, 'build-docs-manifest.mjs');
 const CONTENT_MANIFEST_SCRIPT = path.resolve(SCRIPT_DIR, 'build-content-manifest.mjs');
@@ -53,7 +56,9 @@ const runManifestBuild = async () => {
   isGenerating = false;
 
   if (componentCode !== 0 || contentCode !== 0) {
-    console.error(`[docs-dev] manifest build failed with codes component=${componentCode}, content=${contentCode}`);
+    console.error(
+      `[docs-dev] manifest build failed with codes component=${componentCode}, content=${contentCode}`,
+    );
   }
 
   if (rerunRequested) {
@@ -64,7 +69,7 @@ const runManifestBuild = async () => {
 
 runManifestBuild();
 
-const watcher = chokidar.watch([UI_DOCS_GLOB, CONTENT_GLOB], {
+const watcher = chokidar.watch([UI_DOCS_GLOB, UI_TYPES_GLOB, CONTENT_GLOB], {
   ignoreInitial: true,
 });
 

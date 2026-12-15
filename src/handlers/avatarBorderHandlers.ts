@@ -18,9 +18,7 @@ export function avatarBorderToInsetBoxShadow(
     return null;
   }
 
-  const solidBorderMatch = trimmedBorder.match(
-    /^([\d.]+)(px|em|rem)?\s+solid\s+(.+)$/i,
-  );
+  const solidBorderMatch = trimmedBorder.match(/^([\d.]+)(px|em|rem)?\s+solid\s+(.+)$/i);
   if (solidBorderMatch == null) {
     return null;
   }

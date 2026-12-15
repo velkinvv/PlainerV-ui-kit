@@ -14,11 +14,12 @@ import {
   sliceRowsForPagination,
 } from './dataGridHandlers';
 import type { DataGridBaseRow } from '@/types/ui';
+import type { Colors } from '@/types/theme';
 
 type R = DataGridBaseRow & { user: { name: string }; age: number };
 
 describe('dataGridHandlers', () => {
-  it('sliceRowsForPagination ╤А╨╡╨╢╨╡╤В ╤Б╤В╤А╨░╨╜╨╕╤Ж╤Г', () => {
+  it('sliceRowsForPagination режет страницу', () => {
     const rows: R[] = [
       { id: '1', user: { name: 'a' }, age: 1 },
       { id: '2', user: { name: 'b' }, age: 2 },
@@ -31,7 +32,7 @@ describe('dataGridHandlers', () => {
     expect(sliceRowsForPagination(rows, { page: 1, pageSize: 2 }).map((r) => r.id)).toEqual(['3']);
   });
 
-  it('getDataGridCellValue ╤З╨╕╤В╨░╨╡╤В ╨▓╨╗╨╛╨╢╨╡╨╜╨╜╨╛╨╡ ╨┐╨╛╨╗╨╡ ╨┐╨╛ ╤В╨╛╤З╨║╨╡', () => {
+  it('getDataGridCellValue читает вложенное поле по точке', () => {
     const row: R = { id: '1', user: { name: 'Ann' }, age: 20 };
     expect(getDataGridCellValue(row, 'user.name')).toBe('Ann');
     expect(getDataGridCellValue(row, 'age')).toBe(20);
@@ -42,7 +43,7 @@ describe('dataGridHandlers', () => {
       danger: '#f00',
       success: '#0f0',
       backgroundSecondary: '#fff',
-    } as import('@/types/theme').Colors;
+    } as Colors;
 
     const rowColorMap = {
       danger: (palette: typeof colors) =>
@@ -68,19 +69,11 @@ describe('dataGridHandlers', () => {
     ).toBe('color-mix(in srgb, #f00 14%, #fff)');
 
     expect(
-      resolveDataGridRowBackgroundColor(
-        { id: '2', rowColor: 'success' },
-        colors,
-        { rowColorMap },
-      ),
+      resolveDataGridRowBackgroundColor({ id: '2', rowColor: 'success' }, colors, { rowColorMap }),
     ).toBe('#00ff00');
 
     expect(
-      resolveDataGridRowBackgroundColor(
-        { id: '3', rowColor: 'unknown' },
-        colors,
-        { rowColorMap },
-      ),
+      resolveDataGridRowBackgroundColor({ id: '3', rowColor: 'unknown' }, colors, { rowColorMap }),
     ).toBeUndefined();
   });
 
@@ -88,19 +81,13 @@ describe('dataGridHandlers', () => {
     const colors = {
       info: '#00f',
       backgroundSecondary: '#fff',
-    } as import('@/types/theme').Colors;
+    } as Colors;
 
     const columnColorMap = {
       info: (palette: typeof colors) => palette.info,
     };
 
-    expect(
-      resolveDataGridColumnBackgroundColor(
-        'info',
-        colors,
-        columnColorMap,
-      ),
-    ).toBe('#00f');
+    expect(resolveDataGridColumnBackgroundColor('info', colors, columnColorMap)).toBe('#00f');
   });
 
   it('getDataGridDisplayColumns скрывает hide-колонки', () => {
@@ -111,7 +98,7 @@ describe('dataGridHandlers', () => {
     expect(getDataGridDisplayColumns(columns).map((column) => column.field)).toEqual(['name']);
   });
 
-  it('reorderByIndex ╨┐╨╡╤А╨╡╤Б╤В╨░╨▓╨╗╤П╨╡╤В ╤Н╨╗╨╡╨╝╨╡╨╜╤В', () => {
+  it('reorderByIndex переставляет элемент', () => {
     expect(reorderByIndex([1, 2, 3], 0, 2)).toEqual([2, 3, 1]);
   });
 

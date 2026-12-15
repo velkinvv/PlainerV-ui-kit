@@ -50,4 +50,3 @@ export const CarouselCaption: React.FC<CarouselCaptionProps> = ({ children, clas
   );
 };
 CarouselCaption.displayName = CAROUSEL_CAPTION_DISPLAY_NAME;
-

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { DataGrid } from './DataGrid';
+import type { DataGrid } from './DataGrid';
 import legacyMeta, {
   ColumnBackgroundByColumnColor,
   ColumnReorder,

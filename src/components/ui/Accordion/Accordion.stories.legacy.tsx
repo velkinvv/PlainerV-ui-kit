@@ -555,7 +555,9 @@ export const WithoutOuterBorderRadius: Story = {
         </Accordion.Item>
         <Accordion.Item value="item2" position="center">
           <Accordion.Trigger title="Средний элемент" subtitle="Без изменений" />
-          <Accordion.Content>Средние элементы не затрагиваются отдельными пропсами.</Accordion.Content>
+          <Accordion.Content>
+            Средние элементы не затрагиваются отдельными пропсами.
+          </Accordion.Content>
         </Accordion.Item>
         <Accordion.Item value="item3" position="last">
           <Accordion.Trigger title="Последний элемент" subtitle="Без нижних скруглений" />
@@ -596,7 +598,8 @@ export const WithoutFirstItemBorderRadius: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'firstItemBorderRadius=false — у первого Accordion.Item обнуляются border-top-left/right-radius.',
+        story:
+          'firstItemBorderRadius=false — у первого Accordion.Item обнуляются border-top-left/right-radius.',
       },
     },
   },
@@ -622,7 +625,8 @@ export const WithoutLastItemBorderRadius: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'lastItemBorderRadius=false — у последнего Accordion.Item обнуляются border-bottom-left/right-radius.',
+        story:
+          'lastItemBorderRadius=false — у последнего Accordion.Item обнуляются border-bottom-left/right-radius.',
       },
     },
   },
@@ -645,7 +649,9 @@ export const EmbeddedInContainer: Story = {
         </Accordion.Item>
         <Accordion.Item value="item3" position="last">
           <Accordion.Trigger title="Секция 3" />
-          <Accordion.Content>Нижний край аккордеона совпадает с нижним краем карточки.</Accordion.Content>
+          <Accordion.Content>
+            Нижний край аккордеона совпадает с нижним краем карточки.
+          </Accordion.Content>
         </Accordion.Item>
       </Accordion>
     </div>
@@ -675,12 +681,15 @@ export const GlassVibrancy: Story = {
           <Accordion.Item value="item1" position="start">
             <Accordion.Trigger title="Glass аккордеон" subtitle="Лёгкая прозрачность" />
             <Accordion.Content>
-              В темах glassLight / glassDark фон полупрозрачный, backdrop-filter из theme.accordions.settings.
+              В темах glassLight / glassDark фон полупрозрачный, backdrop-filter из
+              theme.accordions.settings.
             </Accordion.Content>
           </Accordion.Item>
           <Accordion.Item value="item2" position="center">
             <Accordion.Trigger title="Разделители" subtitle="borderSecondary" />
-            <Accordion.Content>Границы между секциями берутся из палитры glass-темы.</Accordion.Content>
+            <Accordion.Content>
+              Границы между секциями берутся из палитры glass-темы.
+            </Accordion.Content>
           </Accordion.Item>
           <Accordion.Item value="item3" position="last">
             <Accordion.Trigger title="Hover" />

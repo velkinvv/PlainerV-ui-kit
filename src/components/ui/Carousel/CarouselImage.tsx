@@ -21,7 +21,6 @@ export const CarouselImage: React.FC<CarouselImageProps> = ({
   alt,
   objectFit = 'cover',
   loading = 'lazy',
-  thumbnailSrc,
   parallax,
   className,
 }) => (

@@ -125,17 +125,26 @@ export function getInteractiveRatingSteps(max: number, precision: number): numbe
 
 /**
  * Подпись значения рейтинга по умолчанию (русский).
+ * Дробные значения форматируются с запятой и родительным падежом: «2,5 балла».
  * @param value — числовое значение шага
  */
 export function defaultGetRatingLabelText(value: number): string {
-  const rounded = Number.isInteger(value) ? String(value) : String(value);
-  if (value === 1) {
-    return `${rounded} балл`;
+  const formatted = String(value).replace('.', ',');
+  if (!Number.isInteger(value)) {
+    return `${formatted} балла`;
   }
-  if (value >= 2 && value <= 4 && Number.isInteger(value)) {
-    return `${rounded} балла`;
+  const tail = Math.abs(value) % 100;
+  if (tail >= 11 && tail <= 14) {
+    return `${formatted} баллов`;
   }
-  return `${rounded} баллов`;
+  const lastDigit = tail % 10;
+  if (lastDigit === 1) {
+    return `${formatted} балл`;
+  }
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return `${formatted} балла`;
+  }
+  return `${formatted} баллов`;
 }
 
 /**

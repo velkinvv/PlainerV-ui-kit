@@ -29,13 +29,11 @@ export const ListIcon = forwardRef<HTMLSpanElement, ListIconProps>(
         aria-hidden
         {...rest}
       >
-        {children != null
-          ? children
-          : name != null
-            ? (
-                <Icon name={name} size={iconPixelSize} color={color ?? 'currentColor'} />
-              )
-            : null}
+        {children != null ? (
+          children
+        ) : name != null ? (
+          <Icon name={name} size={iconPixelSize} color={color ?? 'currentColor'} />
+        ) : null}
       </ListIconRoot>
     );
   },

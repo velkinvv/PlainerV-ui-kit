@@ -1,8 +1,5 @@
 import { ThemeColorScheme } from '../types/theme';
-import {
-  getSnackbarGlassSurfaceTokens,
-  isSnackbarGlassTheme,
-} from './snackbarGlassHandlers';
+import { getSnackbarGlassSurfaceTokens, isSnackbarGlassTheme } from './snackbarGlassHandlers';
 
 describe('snackbarGlassHandlers', () => {
   const glassContext = {

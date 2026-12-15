@@ -1,5 +1,4 @@
-import { Card } from '@velkinvv/plainerv';
-import { CodeBlock } from './CodeBlock';
+import { ComponentPreview } from './ComponentPreview';
 
 type VariantItem = {
   readonly id: string;
@@ -30,11 +29,13 @@ export const VariantGrid = ({ group }: VariantGridProps) => {
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {group.items.map((item) => (
-          <Card key={item.id} fullWidth>
-            <h3>{item.title}</h3>
-            {item.description ? <p>{item.description}</p> : null}
-            {item.code ? <CodeBlock code={item.code} /> : null}
-          </Card>
+          <ComponentPreview
+            key={item.id}
+            exampleId={item.id}
+            title={item.title}
+            description={item.description}
+            code={item.code}
+          />
         ))}
       </div>
     </section>

@@ -1,9 +1,6 @@
 import type { BoxShadowType, Colors } from '../../types/theme';
 import { colors } from '../../variables/colors';
-import {
-  getGlassSurfacePalette,
-  type GlassPaletteVariant,
-} from '../../variables/glass';
+import { getGlassSurfacePalette, type GlassPaletteVariant } from '../../variables/glass';
 
 /**
  * Создаёт палитру цветов glass-темы на базе светлой или тёмной основы.

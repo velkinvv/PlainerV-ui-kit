@@ -110,8 +110,7 @@ export const Drawer = forwardRef<HTMLElement, DrawerProps>(
 
       return ZIndexHandler('modal');
     }, [portalZIndex, overlayInlineStyle?.zIndex]);
-    const floatingPortalRoot =
-      typeof document !== 'undefined' ? document.body : null;
+    const floatingPortalRoot = typeof document !== 'undefined' ? document.body : null;
 
     const panelMotion = useMemo(
       () => getDrawerPanelMotion(placement, Boolean(prefersReducedMotion)),
@@ -174,40 +173,44 @@ export const Drawer = forwardRef<HTMLElement, DrawerProps>(
           portalRoot={floatingPortalRoot}
         >
           <DrawerPanel
-          ref={setPanelRef}
-          $widthCss={widthCss}
-          $heightCss={heightCss}
-          $placement={placement}
-          tabIndex={-1}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={title ? titleId : undefined}
-          className={clsx('ui-drawer', className)}
-          initial={panelMotion.initial}
-          animate={panelMotion.animate}
-          exit={panelMotion.exit}
-          transition={panelMotion.transition}
-          onClick={(event: React.MouseEvent<HTMLDivElement>) => event.stopPropagation()}
-        >
-          {headerSlot ? (
-            <DrawerHeader>{headerSlot}</DrawerHeader>
-          ) : (
-            (title || showCloseButton) && (
-              <DrawerHeader>
-                {title ? <DrawerTitle id={titleId}>{title}</DrawerTitle> : null}
-                {!title && showCloseButton ? <DrawerHeaderSpacer aria-hidden /> : null}
-                {showCloseButton ? (
-                  <CloseButton type="button" onClick={onClose} aria-label="Закрыть">
-                    <Icon name="PhosphorX" size={IconSize.MD} color={theme.colors.textSecondary} />
-                  </CloseButton>
-                ) : null}
-              </DrawerHeader>
-            )
-          )}
-          <DrawerBody ref={contentRef} tabIndex={-1}>
-            {children}
-          </DrawerBody>
-        </DrawerPanel>
+            ref={setPanelRef}
+            $widthCss={widthCss}
+            $heightCss={heightCss}
+            $placement={placement}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            className={clsx('ui-drawer', className)}
+            initial={panelMotion.initial}
+            animate={panelMotion.animate}
+            exit={panelMotion.exit}
+            transition={panelMotion.transition}
+            onClick={(event: React.MouseEvent<HTMLDivElement>) => event.stopPropagation()}
+          >
+            {headerSlot ? (
+              <DrawerHeader>{headerSlot}</DrawerHeader>
+            ) : (
+              (title || showCloseButton) && (
+                <DrawerHeader>
+                  {title ? <DrawerTitle id={titleId}>{title}</DrawerTitle> : null}
+                  {!title && showCloseButton ? <DrawerHeaderSpacer aria-hidden /> : null}
+                  {showCloseButton ? (
+                    <CloseButton type="button" onClick={onClose} aria-label="Закрыть">
+                      <Icon
+                        name="PhosphorX"
+                        size={IconSize.MD}
+                        color={theme.colors.textSecondary}
+                      />
+                    </CloseButton>
+                  ) : null}
+                </DrawerHeader>
+              )
+            )}
+            <DrawerBody ref={contentRef} tabIndex={-1}>
+              {children}
+            </DrawerBody>
+          </DrawerPanel>
         </FloatingOverlayLayerProvider>
       </DrawerOverlay>
     );

@@ -1,4 +1,5 @@
 import { promises as fileSystemPromises } from 'node:fs';
+import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -92,10 +93,7 @@ function createSlugFromFilePath(rawFilePath) {
  */
 function createTitleFromFilePath(rawFilePath) {
   const normalizedFileName = path.basename(rawFilePath, path.extname(rawFilePath));
-  return normalizedFileName
-    .replace(/[_-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return normalizedFileName.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -117,15 +115,28 @@ function sanitizeMarkdownForMdx(markdownContent) {
  * @param versionLabel - отображаемая версия (v0.1.2)
  * @param sourceFilePath - путь к источнику внутри репозитория
  * @param sourceFileUrl - ссылка на файл на GitHub
+ * @param isUntranslated - страница попадает в локаль, для которой перевода нет
  * @returns готовый mdx-документ
  */
-function buildMdxPage(markdownContent, platformLabel, versionLabel, sourceFilePath, sourceFileUrl) {
+function buildMdxPage(
+  markdownContent,
+  platformLabel,
+  versionLabel,
+  sourceFilePath,
+  sourceFileUrl,
+  isUntranslated,
+) {
   const sanitizedMarkdownContent = sanitizeMarkdownForMdx(markdownContent);
+
+  // Исходники веток — русские. Для локали без перевода страница помечается
+  // флагом `untranslated`: текст ниже — оригинал, а не перевод, и читатель
+  // должен об этом знать.
+  const untranslatedFrontmatter = isUntranslated ? 'untranslated: true\n' : '';
 
   return `---
 title: ${createTitleFromFilePath(sourceFilePath)}
 description: ${platformLabel} (${versionLabel}) — синхронизировано из ${sourceFilePath}
----
+${untranslatedFrontmatter}---
 
 # ${createTitleFromFilePath(sourceFilePath)}
 
@@ -149,11 +160,61 @@ async function removeDirectoryIfExists(directoryPath) {
 }
 
 /**
+ * Состояние каталога архивной версии, которое нужно сохранить при
+ * синхронизации: порядок страниц и признак раскрытия в меню.
+ *
+ * Порядок берётся из её `meta.json`, а страницы без записи в meta.json
+ * добавляются в конец — иначе они выпали бы из навигации.
+ *
+ * @param versionDirectoryPath - директория версии
+ * @returns объект с полями `pages` и `defaultOpen`
+ */
+async function readPreservedVersionMeta(versionDirectoryPath) {
+  let orderedSlugs = [];
+  let defaultOpen = true;
+
+  try {
+    const metaContent = await fileSystemPromises.readFile(
+      path.join(versionDirectoryPath, 'meta.json'),
+      'utf-8',
+    );
+    const meta = JSON.parse(metaContent);
+
+    orderedSlugs = Array.isArray(meta.pages) ? meta.pages.filter((slug) => slug !== 'index') : [];
+
+    if (typeof meta.defaultOpen === 'boolean') {
+      defaultOpen = meta.defaultOpen;
+    }
+  } catch {
+    orderedSlugs = [];
+  }
+
+  let directoryEntries = [];
+
+  try {
+    directoryEntries = await fileSystemPromises.readdir(versionDirectoryPath, {
+      withFileTypes: true,
+    });
+  } catch {
+    return { pages: orderedSlugs, defaultOpen };
+  }
+
+  const fileSlugs = directoryEntries
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.mdx'))
+    .map((entry) => entry.name.replace(/\.mdx$/i, ''))
+    .filter((slug) => slug !== 'index' && !orderedSlugs.includes(slug));
+
+  return { pages: [...orderedSlugs, ...fileSlugs], defaultOpen };
+}
+
+/**
  * @param platformConfiguration - конфигурация платформы из `docs-versioning.config.json`
  * @param platformDirectoryPath - директория `content/docs/{platformId}`
  */
 async function writePlatformFiles(platformConfiguration, platformDirectoryPath) {
-  const platformVersionPages = platformConfiguration.versions.map((versionConfiguration) => versionConfiguration.id);
+  const platformVersionPages = platformConfiguration.versions.map(
+    (versionConfiguration) => versionConfiguration.id,
+  );
   const platformMeta = {
     title: platformConfiguration.label,
     pages: ['index', ...platformVersionPages],
@@ -182,7 +243,11 @@ ${platformConfiguration.versions
   .join('\n')}
 `;
 
-  await fileSystemPromises.writeFile(path.join(platformDirectoryPath, 'index.mdx'), platformIndexDocument, 'utf-8');
+  await fileSystemPromises.writeFile(
+    path.join(platformDirectoryPath, 'index.mdx'),
+    platformIndexDocument,
+    'utf-8',
+  );
 }
 
 /**
@@ -190,23 +255,78 @@ ${platformConfiguration.versions
  * @param versionConfiguration - конфигурация версии
  * @param repositorySnapshotDirectoryPath - локальная копия репозитория указанной ветки
  * @param versionDirectoryPath - директория `content/docs/{platformId}/{versionId}`
+ * @param isLiveVersion - версия живая: её каталог целиком генерируется из git-тега
+ * @param isUntranslatedLocale - локаль, для которой перевода нет
  */
 async function writeVersionFiles(
   platformConfiguration,
   versionConfiguration,
   repositorySnapshotDirectoryPath,
   versionDirectoryPath,
+  isLiveVersion,
+  isUntranslatedLocale,
+  localeId,
 ) {
-  await removeDirectoryIfExists(versionDirectoryPath);
+  // Живая версия генерируется целиком, поэтому её каталог перезаписывается.
+  // Архивная версия заморожена: её руководства перенесены из legacy-проекта
+  // и не должны исчезать при синхронизации — иначе ручной sync унёс бы
+  // содержимое всех архивных версий, кроме README/CHANGELOG.
+  // Руководства, которых нет среди `sourceFiles` (например `theming` и `hooks`),
+  // ведутся прямо в docs-app: их содержимое снимается до очистки и возвращается.
+  const manualPageSlugs = Array.isArray(versionConfiguration.manualPages)
+    ? versionConfiguration.manualPages
+    : [];
+  const preservedManualPages = new Map();
+
+  if (isLiveVersion && manualPageSlugs.length > 0) {
+    for (const manualPageSlug of manualPageSlugs) {
+      const manualPagePath = path.join(versionDirectoryPath, `${manualPageSlug}.mdx`);
+
+      if (existsSync(manualPagePath)) {
+        preservedManualPages.set(
+          manualPageSlug,
+          await fileSystemPromises.readFile(manualPagePath, 'utf-8'),
+        );
+      }
+    }
+  }
+
+  if (isLiveVersion) {
+    await removeDirectoryIfExists(versionDirectoryPath);
+  }
+
   await ensureDirectoryExists(versionDirectoryPath);
+
+  for (const [manualPageSlug, manualPageContent] of preservedManualPages) {
+    await fileSystemPromises.writeFile(
+      path.join(versionDirectoryPath, `${manualPageSlug}.mdx`),
+      manualPageContent,
+      'utf-8',
+    );
+  }
+
+  // Порядок страниц и признак раскрытия в меню архивной версии снимаются
+  // до записи: иначе свежий каталог новой версии не дал бы ничего.
+  const preservedMeta = isLiveVersion
+    ? { pages: [], defaultOpen: true }
+    : await readPreservedVersionMeta(versionDirectoryPath);
 
   const generatedPages = [];
 
   for (const sourceFilePath of versionConfiguration.sourceFiles) {
     const absoluteSourcePath = path.join(repositorySnapshotDirectoryPath, sourceFilePath);
+    const generatedSlug = createSlugFromFilePath(sourceFilePath);
+    const targetFilePath = path.join(versionDirectoryPath, `${generatedSlug}.mdx`);
+
+    // Существующая страница архивной версии не переписывается: её источник
+    // заморожен, и повторная генерация изменила бы оформление и ссылки.
+    if (!isLiveVersion && existsSync(targetFilePath)) {
+      generatedPages.push(generatedSlug);
+      continue;
+    }
+
     try {
       const sourceMarkdownContent = await fileSystemPromises.readFile(absoluteSourcePath, 'utf-8');
-      const generatedSlug = createSlugFromFilePath(sourceFilePath);
       generatedPages.push(generatedSlug);
 
       const sourceFileUrl = `https://github.com/${platformConfiguration.repository.owner}/${platformConfiguration.repository.name}/blob/${versionConfiguration.gitReference}/${sourceFilePath}`;
@@ -216,13 +336,10 @@ async function writeVersionFiles(
         versionConfiguration.label,
         sourceFilePath,
         sourceFileUrl,
+        isUntranslatedLocale,
       );
 
-      await fileSystemPromises.writeFile(
-        path.join(versionDirectoryPath, `${generatedSlug}.mdx`),
-        generatedMdxContent,
-        'utf-8',
-      );
+      await fileSystemPromises.writeFile(targetFilePath, generatedMdxContent, 'utf-8');
     } catch (readError) {
       console.warn(
         `⚠ Пропускаю файл ${sourceFilePath} для ${platformConfiguration.id}/${versionConfiguration.id}: ${
@@ -232,10 +349,18 @@ async function writeVersionFiles(
     }
   }
 
+  // У живой версии каталог перезаписан, поэтому её меню состоит из
+  // сгенерированных страниц плюс руководств, ведущихся в docs-app.
+  // У архивной сохраняется прежний порядок, а генерируемые README/CHANGELOG
+  // остаются на своих местах.
+  const livePages = [
+    ...generatedPages,
+    ...manualPageSlugs.filter((slug) => !generatedPages.includes(slug)),
+  ];
   const versionMeta = {
     title: versionConfiguration.label,
-    defaultOpen: true,
-    pages: generatedPages,
+    defaultOpen: preservedMeta.defaultOpen,
+    pages: isLiveVersion ? livePages : preservedMeta.pages,
   };
 
   await fileSystemPromises.writeFile(
@@ -244,7 +369,11 @@ async function writeVersionFiles(
     'utf-8',
   );
 
-  const versionIndexDocument = `---
+  // Индексная страница версии: у живой версии она генерируется целиком,
+  // у архивной — обновляется только список страниц, а её оформление
+  // (карточки, ссылки на руководства) остаётся от переноса из legacy.
+  if (isLiveVersion) {
+    const versionIndexDocument = `---
 title: ${versionConfiguration.label}
 description: ${platformConfiguration.label} — версия ${versionConfiguration.label}
 ---
@@ -253,15 +382,20 @@ description: ${platformConfiguration.label} — версия ${versionConfigurat
 
 Страницы версии:
 
-${generatedPages
+${livePages
   .map(
-    (generatedPageSlug) =>
-      `- [${generatedPageSlug}](/docs/${platformConfiguration.id}/${versionConfiguration.id}/${generatedPageSlug})`,
+    (versionPageSlug) =>
+      `- [${versionPageSlug}](/docs/${localeId}/${platformConfiguration.id}/${versionConfiguration.id}/guides/${versionPageSlug})`,
   )
   .join('\n')}
 `;
 
-  await fileSystemPromises.writeFile(path.join(versionDirectoryPath, 'index.mdx'), versionIndexDocument, 'utf-8');
+    await fileSystemPromises.writeFile(
+      path.join(versionDirectoryPath, 'index.mdx'),
+      versionIndexDocument,
+      'utf-8',
+    );
+  }
 }
 
 async function cloneBranchSnapshot(platformConfiguration, versionConfiguration) {
@@ -294,7 +428,12 @@ async function cloneBranchSnapshot(platformConfiguration, versionConfiguration) 
 async function writeRootFiles() {
   const rootMeta = {
     title: 'Документация',
-    pages: ['index', ...documentationVersioningConfiguration.platforms.map((platformConfiguration) => platformConfiguration.id)],
+    pages: [
+      'index',
+      ...documentationVersioningConfiguration.platforms.map(
+        (platformConfiguration) => platformConfiguration.id,
+      ),
+    ],
   };
 
   await fileSystemPromises.writeFile(
@@ -320,7 +459,11 @@ ${documentationVersioningConfiguration.platforms
   .join('\n')}
 `;
 
-  await fileSystemPromises.writeFile(path.join(documentationContentDirectory, 'index.mdx'), rootIndexDocument, 'utf-8');
+  await fileSystemPromises.writeFile(
+    path.join(documentationContentDirectory, 'index.mdx'),
+    rootIndexDocument,
+    'utf-8',
+  );
 }
 
 async function syncGithubDocumentation() {
@@ -335,7 +478,9 @@ async function syncGithubDocumentation() {
     console.log(`ℹ Фильтр локали: ${localeId}`);
   }
   if (useLocalSource && !versionId) {
-    throw new Error('Режим --local требует явного --version: иначе текущие файлы репозитория перезапишут все версии.');
+    throw new Error(
+      'Режим --local требует явного --version: иначе текущие файлы репозитория перезапишут все версии.',
+    );
   }
   if (useLocalSource) {
     console.log('ℹ Источник: текущий репозиторий web (без клонирования тега)');
@@ -346,11 +491,19 @@ async function syncGithubDocumentation() {
 
   // Контент живёт по локалям: content/docs/<locale>/<platform>/<version>.
   // Legacy-раскладка без локали (content/docs/<platform>/<version>) не используется.
+  const defaultLocaleId =
+    documentationVersioningConfiguration.locales.find((locale) => locale.default)?.id ??
+    documentationVersioningConfiguration.locales[0]?.id ??
+    'ru';
+
   for (const localeConfiguration of documentationVersioningConfiguration.locales) {
     if (localeId && localeConfiguration.id !== localeId) {
       continue;
     }
 
+    // Исходники веток — русские, поэтому в локали по умолчанию страница
+    // считается оригиналом, а в любой другой — пометкой «без перевода».
+    const isUntranslatedLocale = localeConfiguration.id !== defaultLocaleId;
     const localeDirectoryPath = path.join(documentationContentDirectory, localeConfiguration.id);
     await ensureDirectoryExists(localeDirectoryPath);
 
@@ -379,6 +532,9 @@ async function syncGithubDocumentation() {
           versionConfiguration,
           repositorySnapshotDirectoryPath,
           versionDirectoryPath,
+          versionConfiguration.live === true,
+          isUntranslatedLocale,
+          localeConfiguration.id,
         );
 
         if (!useLocalSource) {

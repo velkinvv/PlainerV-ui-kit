@@ -498,10 +498,14 @@ export const SingleWithTrackIcons: Story = {
         trackLeftIconAriaLabel="Уменьшить"
         trackRightIconAriaLabel="Увеличить"
         onTrackLeftIconClick={() =>
-          setSliderValue((current) => Math.max(Number(args.min ?? 0), current - Number(args.step ?? 1)))
+          setSliderValue((current) =>
+            Math.max(Number(args.min ?? 0), current - Number(args.step ?? 1)),
+          )
         }
         onTrackRightIconClick={() =>
-          setSliderValue((current) => Math.min(Number(args.max ?? 100), current + Number(args.step ?? 1)))
+          setSliderValue((current) =>
+            Math.min(Number(args.max ?? 100), current + Number(args.step ?? 1)),
+          )
         }
       />
     );

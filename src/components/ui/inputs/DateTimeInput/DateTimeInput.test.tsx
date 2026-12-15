@@ -23,7 +23,9 @@ describe('DateTimeInput', () => {
   it('по умолчанию лейбл в потоке документа, без 20px-обёртки', () => {
     renderWithTheme(<DateTimeInput label="Дата и время" onChange={jest.fn()} size={Size.MD} />);
 
-    expect(screen.getByText('Дата и время').closest('[data-input-label-variant="floating"]')).toBeNull();
+    expect(
+      screen.getByText('Дата и время').closest('[data-input-label-variant="floating"]'),
+    ).toBeNull();
   });
 
   it('цвет и типографика лейбла совпадают с Input', () => {

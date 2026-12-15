@@ -8,6 +8,14 @@ body {
   font-family: Inter, system-ui, -apple-system, sans-serif;
 }
 
+.docs-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .docs-switchers {
   display: grid;
   gap: 10px;

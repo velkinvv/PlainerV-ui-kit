@@ -1,8 +1,6 @@
-import React from 'react';
+import type React from 'react';
 import type { CarouselSlideProps } from '../types/ui';
-import {
-  extractCarouselSlideInfoList,
-} from './carouselSlideInfoHandlers';
+import { extractCarouselSlideInfoList } from './carouselSlideInfoHandlers';
 
 /** Медиа-данные слайда для полноэкранного просмотра */
 export type CarouselSlideMedia = {

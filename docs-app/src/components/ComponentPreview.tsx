@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Alert, Card, SegmentedControl, Size } from '@velkinvv/plainerv';
 import { CodeBlock } from './CodeBlock';
+import { InlineMarkup } from './InlineMarkup';
 
 const InteractivePreview = lazy(() => import('./InteractivePreview'));
 
@@ -29,7 +30,7 @@ const DeferredInteractivePreview = ({ code, deferredHeight }: DeferredInteractiv
           observer.disconnect();
         }
       },
-      { rootMargin: '200px' }
+      { rootMargin: '200px' },
     );
 
     observer.observe(container);
@@ -101,7 +102,11 @@ export const ComponentPreview = ({
           ) : null}
         </div>
 
-        {description ? <p>{description}</p> : null}
+        {description ? (
+          <p>
+            <InlineMarkup text={description} />
+          </p>
+        ) : null}
 
         {canShowCode && mode === 'code' ? (
           <CodeBlock code={code ?? ''} />

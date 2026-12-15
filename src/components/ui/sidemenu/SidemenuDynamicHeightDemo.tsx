@@ -194,7 +194,11 @@ export const SidemenuDynamicHeightDemo: React.FC<SidemenuDynamicHeightDemoProps>
       </SidemenuDynamicHeightDemoHint>
 
       <SidemenuDynamicHeightDemoControls>
-        <SidemenuDynamicHeightDemoButton type="button" onClick={handleAddItem} disabled={!canAddItem}>
+        <SidemenuDynamicHeightDemoButton
+          type="button"
+          onClick={handleAddItem}
+          disabled={!canAddItem}
+        >
           {addButtonLabel}
         </SidemenuDynamicHeightDemoButton>
         <SidemenuDynamicHeightDemoButton

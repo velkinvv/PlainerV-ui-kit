@@ -125,8 +125,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       const themeOverlayZIndex = getModalOverlayStyles(theme.modals).zIndex;
       return Number(themeOverlayZIndex) || ZIndexHandler('modal');
     }, [portalZIndex, overlayInlineStyle?.zIndex, theme.modals]);
-    const floatingPortalRoot =
-      typeof document !== 'undefined' ? document.body : null;
+    const floatingPortalRoot = typeof document !== 'undefined' ? document.body : null;
     const presetAnimations = getAnimationPreset(animationPreset);
     const animations = useMemo(() => {
       if (!animationConfig) {
@@ -268,73 +267,77 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
           portalRoot={floatingPortalRoot}
         >
           <ModalContainer
-          ref={setModalRef}
-          size={size}
-          $mobile={mobile}
-          tabIndex={-1}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={title ? titleId : undefined}
-          aria-describedby={description ? descriptionId : undefined}
-          className={clsx('ui-modal', className)}
-          initial={effectiveAnimations.modal.initial}
-          animate={effectiveAnimations.modal.animate}
-          exit={effectiveAnimations.modal.exit}
-          transition={effectiveAnimations.modal.transition}
-          onAnimationComplete={() => {
-            // Сигнализируем Storybook о завершении анимации модального окна
-            if (modalContainerRef.current) {
-              modalContainerRef.current.setAttribute('data-animation-complete', 'true');
-            }
-          }}
-        >
-          {headerSlot ? (
-            <ModalHeader>{headerSlot}</ModalHeader>
-          ) : (
-            (title || showCloseButton || resolvedHeaderIcon) && (
-              <ModalHeader>
-                <ModalHeaderTitleWrapper>
-                  {resolvedHeaderIcon ? (
-                    <ModalHeaderIcon>{resolvedHeaderIcon}</ModalHeaderIcon>
-                  ) : null}
-                  {title ? <ModalTitle id={titleId}>{title}</ModalTitle> : null}
-                </ModalHeaderTitleWrapper>
-                {showCloseButton && (
-                  <CloseButton onClick={onClose} aria-label="Закрыть">
-                    <Icon name="PhosphorX" size={IconSize.MD} color={theme.colors.textSecondary} />
-                  </CloseButton>
-                )}
-              </ModalHeader>
-            )
-          )}
-          <ModalContent ref={contentRef} tabIndex={-1}>
-            {contentIcon && <ModalContentIcon>{contentIcon}</ModalContentIcon>}
-            {description && <p id={descriptionId}>{description}</p>}
-            {content}
-            {children}
-          </ModalContent>
-          {footerSlot && <ModalFooter>{footerSlot}</ModalFooter>}
-          {(buttonsSlot || hasModalButtons(sortedButtons)) && (
-            <ModalButtonContainer>
-              {buttonsIcon && <ModalButtonsIcon>{buttonsIcon}</ModalButtonsIcon>}
-              {buttonsSlot
-                ? buttonsSlot
-                : sortedButtons.map((buttonProps, index) => (
-                    <Button
-                      key={index}
-                      {...buttonProps}
-                      loading={buttonProps.loading || asyncButtonsState[index]}
-                      disabled={buttonProps.disabled || asyncButtonsState[index]}
-                      onClick={() => handleButtonAction(buttonProps, index)}
-                    >
-                      {asyncButtonsState[index] && buttonProps.loadingLabel
-                        ? buttonProps.loadingLabel
-                        : buttonProps.label}
-                    </Button>
-                  ))}
-            </ModalButtonContainer>
-          )}
-        </ModalContainer>
+            ref={setModalRef}
+            size={size}
+            $mobile={mobile}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            aria-describedby={description ? descriptionId : undefined}
+            className={clsx('ui-modal', className)}
+            initial={effectiveAnimations.modal.initial}
+            animate={effectiveAnimations.modal.animate}
+            exit={effectiveAnimations.modal.exit}
+            transition={effectiveAnimations.modal.transition}
+            onAnimationComplete={() => {
+              // Сигнализируем Storybook о завершении анимации модального окна
+              if (modalContainerRef.current) {
+                modalContainerRef.current.setAttribute('data-animation-complete', 'true');
+              }
+            }}
+          >
+            {headerSlot ? (
+              <ModalHeader>{headerSlot}</ModalHeader>
+            ) : (
+              (title || showCloseButton || resolvedHeaderIcon) && (
+                <ModalHeader>
+                  <ModalHeaderTitleWrapper>
+                    {resolvedHeaderIcon ? (
+                      <ModalHeaderIcon>{resolvedHeaderIcon}</ModalHeaderIcon>
+                    ) : null}
+                    {title ? <ModalTitle id={titleId}>{title}</ModalTitle> : null}
+                  </ModalHeaderTitleWrapper>
+                  {showCloseButton && (
+                    <CloseButton onClick={onClose} aria-label="Закрыть">
+                      <Icon
+                        name="PhosphorX"
+                        size={IconSize.MD}
+                        color={theme.colors.textSecondary}
+                      />
+                    </CloseButton>
+                  )}
+                </ModalHeader>
+              )
+            )}
+            <ModalContent ref={contentRef} tabIndex={-1}>
+              {contentIcon && <ModalContentIcon>{contentIcon}</ModalContentIcon>}
+              {description && <p id={descriptionId}>{description}</p>}
+              {content}
+              {children}
+            </ModalContent>
+            {footerSlot && <ModalFooter>{footerSlot}</ModalFooter>}
+            {(buttonsSlot || hasModalButtons(sortedButtons)) && (
+              <ModalButtonContainer>
+                {buttonsIcon && <ModalButtonsIcon>{buttonsIcon}</ModalButtonsIcon>}
+                {buttonsSlot
+                  ? buttonsSlot
+                  : sortedButtons.map((buttonProps, index) => (
+                      <Button
+                        key={index}
+                        {...buttonProps}
+                        loading={buttonProps.loading || asyncButtonsState[index]}
+                        disabled={buttonProps.disabled || asyncButtonsState[index]}
+                        onClick={() => handleButtonAction(buttonProps, index)}
+                      >
+                        {asyncButtonsState[index] && buttonProps.loadingLabel
+                          ? buttonProps.loadingLabel
+                          : buttonProps.label}
+                      </Button>
+                    ))}
+              </ModalButtonContainer>
+            )}
+          </ModalContainer>
         </FloatingOverlayLayerProvider>
       </Overlay>
     );

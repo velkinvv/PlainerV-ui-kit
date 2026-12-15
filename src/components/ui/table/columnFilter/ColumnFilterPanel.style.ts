@@ -2,7 +2,10 @@ import styled, { css } from 'styled-components';
 import type { ColumnFilterPanelPresentation } from '@/types/ui';
 import { Size } from '../../../../types/sizes';
 import type { ThemeType } from '../../../../types/theme';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../../handlers/overlayPanelShadowHandlers';
 
 /**
  * Отступы и скругление панели из токенов карточки без принудительной min-height.

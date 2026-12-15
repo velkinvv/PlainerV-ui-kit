@@ -5,7 +5,6 @@ import { resolveControlAccentColors } from '../../../handlers/controlAccentColor
 import { resolveOnAccentTextColor } from '../../../handlers/onAccentColorHandlers';
 import { ButtonVariant, type ControlColor, type FloatButtonPlacement } from '../../../types/ui';
 
-
 /** Отступ от края по умолчанию (px). */
 export const FLOAT_BUTTON_DEFAULT_INSET_PX = 24;
 
@@ -176,9 +175,7 @@ export type FloatButtonScrollMetrics = {
  * В Jest `window instanceof Window` ложно, поэтому не опираемся на конструктор Window.
  * @param target - window или HTMLElement
  */
-export const isFloatButtonWindowScrollTarget = (
-  target: Window | HTMLElement,
-): target is Window => {
+export const isFloatButtonWindowScrollTarget = (target: Window | HTMLElement): target is Window => {
   if (typeof HTMLElement !== 'undefined' && target instanceof HTMLElement) {
     return false;
   }
@@ -256,8 +253,10 @@ export const resolveFloatButtonSurface = (
       background: variantStyles?.background ?? 'transparent',
       color: variantStyles?.color ?? theme.colors?.text ?? '#212121',
       border: variantStyles?.border ?? fallbackBorder,
-      hoverBackground: variantStyles?.hover?.background ?? variantStyles?.background ?? 'transparent',
-      hoverColor: variantStyles?.hover?.color ?? variantStyles?.color ?? theme.colors?.text ?? '#212121',
+      hoverBackground:
+        variantStyles?.hover?.background ?? variantStyles?.background ?? 'transparent',
+      hoverColor:
+        variantStyles?.hover?.color ?? variantStyles?.color ?? theme.colors?.text ?? '#212121',
       hoverBorder: variantStyles?.hover?.border ?? variantStyles?.border ?? fallbackBorder,
     };
   }
@@ -285,9 +284,7 @@ export const resolveFloatButtonSurface = (
     hoverBackground: `color-mix(in srgb, ${accentColors.checked} 12%, transparent)`,
     hoverColor: accentColors.checkedHover,
     hoverBorder:
-      variant === ButtonVariant.OUTLINE
-        ? `1px solid ${accentColors.checkedHover}`
-        : fallbackBorder,
+      variant === ButtonVariant.OUTLINE ? `1px solid ${accentColors.checkedHover}` : fallbackBorder,
   };
 };
 
@@ -309,4 +306,3 @@ export const getFloatButtonSizePx = (size: string): number => {
       return 40;
   }
 };
-

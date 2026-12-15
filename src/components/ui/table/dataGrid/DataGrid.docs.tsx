@@ -29,14 +29,29 @@ export default defineComponentDocs({
     platform: 'web',
     since: '0.3.4',
     status: 'beta',
-    description: 'Таблица с сортировкой, пагинацией, выбором строк и расширяемой конфигурацией колонок.',
+    description:
+      'Таблица с сортировкой, пагинацией, выбором строк и расширяемой конфигурацией колонок.',
   },
   examples: [
     {
       id: 'basic-grid',
       title: 'Базовая таблица',
       description: 'Минимальный grid с колонками и строками.',
-      code: '<DataGrid tableId="employees-grid" columns={employeeColumns} rows={employeeRows} totalRows={employeeRows.length} size={Size.MD} />',
+      code: `<DataGrid
+  tableId="employees-grid"
+  columns={[
+    { field: 'name', headerName: 'Имя', sortable: true },
+    { field: 'role', headerName: 'Роль', sortable: true },
+    { field: 'status', headerName: 'Статус' },
+  ]}
+  rows={[
+    { id: 'u-1', name: 'Анна Иванова', role: 'Designer', status: 'Active' },
+    { id: 'u-2', name: 'Иван Петров', role: 'Frontend', status: 'Pending' },
+    { id: 'u-3', name: 'Мария Смирнова', role: 'QA', status: 'Active' },
+  ]}
+  totalRows={3}
+  size={Size.MD}
+/>`,
       render: () => (
         <DataGrid
           tableId="employees-grid"
@@ -54,7 +69,23 @@ export default defineComponentDocs({
       id: 'with-row-selection',
       title: 'Выбор строк',
       description: 'Показывает колонку выбора и множественный выбор.',
-      code: '<DataGrid tableId="employees-grid-selection" columns={employeeColumns} rows={employeeRows} totalRows={employeeRows.length} displayRowSelectionColumn multiselect />',
+      code: `<DataGrid
+  tableId="employees-grid-selection"
+  columns={[
+    { field: 'name', headerName: 'Имя', sortable: true },
+    { field: 'role', headerName: 'Роль', sortable: true },
+    { field: 'status', headerName: 'Статус' },
+  ]}
+  rows={[
+    { id: 'u-1', name: 'Анна Иванова', role: 'Designer', status: 'Active' },
+    { id: 'u-2', name: 'Иван Петров', role: 'Frontend', status: 'Pending' },
+    { id: 'u-3', name: 'Мария Смирнова', role: 'QA', status: 'Active' },
+  ]}
+  totalRows={3}
+  displayRowSelectionColumn
+  multiselect
+  size={Size.MD}
+/>`,
       render: () => (
         <DataGrid
           tableId="employees-grid-selection"

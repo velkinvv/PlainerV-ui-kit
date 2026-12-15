@@ -21,10 +21,7 @@ export function isOverlayPanelGlassTheme(theme: Pick<ThemeType, 'surfaceMaterial
  * @param mode — светлая или тёмная тема
  * @param onAccent — цвет текста/поверхности на акценте из темы
  */
-export function getOverlayPanelGlassBackground(
-  mode: ThemeColorScheme,
-  onAccent?: string,
-): string {
+export function getOverlayPanelGlassBackground(mode: ThemeColorScheme, onAccent?: string): string {
   const base = onAccent ?? '#ffffff';
   const alphaPercent = mode === ThemeColorScheme.DARK ? PANEL_ALPHA_DARK : PANEL_ALPHA_LIGHT;
   return mixColorWithTransparent(base, alphaPercent);

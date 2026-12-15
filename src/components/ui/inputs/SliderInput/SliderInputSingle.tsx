@@ -301,7 +301,12 @@ export const SliderInputSingle = forwardRef<HTMLInputElement, SliderInputSingleP
               </Label>
             )}
             {additionalLabel && <AdditionalLabel>{additionalLabel}</AdditionalLabel>}
-            <SkeletonEffect size={size} fullWidth={fullWidth} autoWidth={autoWidth} role="presentation" />
+            <SkeletonEffect
+              size={size}
+              fullWidth={fullWidth}
+              autoWidth={autoWidth}
+              role="presentation"
+            />
           </InputControlStack>
         </InputContainer>
       );

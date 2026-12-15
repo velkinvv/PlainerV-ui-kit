@@ -237,7 +237,6 @@ const meta: Meta<typeof Carousel> = {
 export default meta;
 type Story = StoryObj<typeof Carousel>;
 
-
 /** Playground: все основные пропсы через Controls */
 export const Playground: Story = {
   render: (storyArgs) => (
@@ -302,8 +301,8 @@ export const ItemsFromData: Story = {
       <div style={carouselStoriesStyles.page}>
         <p style={carouselStoriesStyles.hint}>
           Проп **items** (`CarouselItemDefinition[]`) — альтернатива дочерним **Carousel.Slide**.
-          Для простых слайдов достаточно **imageSrc**, **imageAlt**, **caption**; для сложной вёрстки —
-          **children** в элементе массива.
+          Для простых слайдов достаточно **imageSrc**, **imageAlt**, **caption**; для сложной
+          вёрстки — **children** в элементе массива.
         </p>
         <p style={carouselStoriesStyles.statusPanel}>
           Активный слайд: {activeIndex + 1} / {carouselItems.length}
@@ -338,8 +337,8 @@ export const Fullscreen: Story = {
   render: () => (
     <div style={carouselStoriesStyles.page}>
       <p style={carouselStoriesStyles.hint}>
-        `fullscreen={true}` добавляет кнопку ⛶ в правом верхнем углу. В полноэкранном режиме доступны
-        стрелки, Escape и клик по затемнению для закрытия.
+        `fullscreen={true}` добавляет кнопку ⛶ в правом верхнем углу. В полноэкранном режиме
+        доступны стрелки, Escape и клик по затемнению для закрытия.
       </p>
       <CarouselStoryDemo
         fullscreen
@@ -356,7 +355,9 @@ export const SlideEvents: Story = {
   render: () => {
     const [slideChangeEvent, setSlideChangeEvent] = useState<CarouselSlideChangeEvent | null>(null);
     const [slideClickEvent, setSlideClickEvent] = useState<CarouselSlideClickEvent | null>(null);
-    const [thumbnailClickEvent, setThumbnailClickEvent] = useState<CarouselSlideClickEvent | null>(null);
+    const [thumbnailClickEvent, setThumbnailClickEvent] = useState<CarouselSlideClickEvent | null>(
+      null,
+    );
     const [titleClickEvent, setTitleClickEvent] = useState<CarouselSlideClickEvent | null>(null);
     const { activeIndex, setActiveIndex } = useCarouselStoryActiveIndex();
     const slideNodes = useCarouselDemoSlides(carouselDemoSlides);
@@ -365,8 +366,8 @@ export const SlideEvents: Story = {
       <div style={carouselStoriesStyles.page}>
         <p style={carouselStoriesStyles.hint}>
           Задайте `slideId` на `Carousel.Slide`. `onSlideChange` — current / previous / next;
-          `onSlideClick` — клик по области слайда; `onThumbnailClick` — по миниатюре;
-          `onTitleClick` — по подписи `Carousel.Caption`.
+          `onSlideClick` — клик по области слайда; `onThumbnailClick` — по миниатюре; `onTitleClick`
+          — по подписи `Carousel.Caption`.
         </p>
         <div style={carouselStoriesStyles.statusPanel}>
           <p>
@@ -443,7 +444,11 @@ export const SlideOverlays: Story = {
           aria-label="Галерея с оверлеями"
         >
           {carouselDemoSlides.map((slide) => (
-            <Carousel.Slide key={slide.slideKey} slideId={slide.slideKey} slideLabel={slide.slideLabel}>
+            <Carousel.Slide
+              key={slide.slideKey}
+              slideId={slide.slideKey}
+              slideLabel={slide.slideLabel}
+            >
               <Carousel.Image src={slide.imageSrc} alt={slide.imageAlt} loading="eager" />
               <Carousel.Overlay
                 placement={CarouselSlideOverlayPlacement.TOP}
@@ -522,7 +527,11 @@ export const SlideOverlayPanel: Story = {
           aria-label="Галерея с контентной панелью"
         >
           {carouselDemoSlides.map((slide) => (
-            <Carousel.Slide key={slide.slideKey} slideId={slide.slideKey} slideLabel={slide.slideLabel}>
+            <Carousel.Slide
+              key={slide.slideKey}
+              slideId={slide.slideKey}
+              slideLabel={slide.slideLabel}
+            >
               <Carousel.Image src={slide.imageSrc} alt={slide.imageAlt} loading="eager" />
               <Carousel.OverlayPanel
                 placement={CarouselSlideOverlayPanelPlacement.BOTTOM}
@@ -531,7 +540,9 @@ export const SlideOverlayPanel: Story = {
               >
                 {(slideInfo) => (
                   <>
-                    <Carousel.OverlayPanel.Title>{slide.caption ?? slide.slideLabel}</Carousel.OverlayPanel.Title>
+                    <Carousel.OverlayPanel.Title>
+                      {slide.caption ?? slide.slideLabel}
+                    </Carousel.OverlayPanel.Title>
                     <Carousel.OverlayPanel.Text>
                       Слайд {slideInfo.slideIndex + 1} · id: {slideInfo.slideId}
                     </Carousel.OverlayPanel.Text>
@@ -566,9 +577,9 @@ export const ParallaxAnimation: Story = {
     return (
       <div style={carouselStoriesStyles.page}>
         <p style={carouselStoriesStyles.hint}>
-          `animation={CarouselAnimation.PARALLAX}` или `parallax={true}` — фон (`Carousel.Image`) движется
-          медленнее, `Carousel.OverlayPanel` и `Carousel.Overlay` — быстрее. Работает при drag, стрелках и
-          autoplay. Коэффициент можно задать числом на каждом слое.
+          `animation={CarouselAnimation.PARALLAX}` или `parallax={true}` — фон (`Carousel.Image`)
+          движется медленнее, `Carousel.OverlayPanel` и `Carousel.Overlay` — быстрее. Работает при
+          drag, стрелках и autoplay. Коэффициент можно задать числом на каждом слое.
         </p>
         <Carousel
           activeIndex={activeIndex}
@@ -581,12 +592,18 @@ export const ParallaxAnimation: Story = {
           aria-label="Parallax галерея"
         >
           {carouselDemoSlides.map((slide) => (
-            <Carousel.Slide key={slide.slideKey} slideId={slide.slideKey} slideLabel={slide.slideLabel}>
+            <Carousel.Slide
+              key={slide.slideKey}
+              slideId={slide.slideKey}
+              slideLabel={slide.slideLabel}
+            >
               <Carousel.Image src={slide.imageSrc} alt={slide.imageAlt} loading="eager" />
               <Carousel.OverlayPanel placement={CarouselSlideOverlayPanelPlacement.BOTTOM}>
                 {(slideInfo) => (
                   <>
-                    <Carousel.OverlayPanel.Title>{slide.caption ?? slide.slideLabel}</Carousel.OverlayPanel.Title>
+                    <Carousel.OverlayPanel.Title>
+                      {slide.caption ?? slide.slideLabel}
+                    </Carousel.OverlayPanel.Title>
                     <Carousel.OverlayPanel.Text>
                       Parallax · слайд {slideInfo.slideIndex + 1}
                     </Carousel.OverlayPanel.Text>
@@ -619,8 +636,8 @@ export const Random: Story = {
     return (
       <div style={carouselStoriesStyles.page}>
         <p style={carouselStoriesStyles.hint}>
-          `random={true}` перемешивает слайды при монтировании. Порядок id в колбэке отражает текущую
-          последовательность отображения. Перезагрузите сторис, чтобы увидеть новый порядок.
+          `random={true}` перемешивает слайды при монтировании. Порядок id в колбэке отражает
+          текущую последовательность отображения. Перезагрузите сторис, чтобы увидеть новый порядок.
         </p>
         <p style={carouselStoriesStyles.statusPanel}>
           Активный слайд: {activeIndex + 1} / {carouselDemoSlides.length}
@@ -710,7 +727,8 @@ export const FlipAnimation: Story = {
   render: () => (
     <div style={{ ...carouselStoriesStyles.page, maxWidth: 720, margin: '0 auto' }}>
       <p style={carouselStoriesStyles.hint}>
-        `animation={CarouselAnimation.FLIP}` — карточки лежат в одной точке и переворачиваются по оси Y при смене слайда.
+        `animation={CarouselAnimation.FLIP}` — карточки лежат в одной точке и переворачиваются по
+        оси Y при смене слайда.
       </p>
       <CarouselStoryDemo
         animation={CarouselAnimation.FLIP}
@@ -727,8 +745,8 @@ export const StackAnimation: Story = {
   render: () => (
     <div style={{ ...carouselStoriesStyles.page, maxWidth: 720, margin: '0 auto' }}>
       <p style={carouselStoriesStyles.hint}>
-        `animation={CarouselAnimation.STACK}` — как в hero-слайдере на bruno-pizza.ru: активный слайд
-        уезжает влево и уходит под следующий, который уже лежит в стопке сзади.
+        `animation={CarouselAnimation.STACK}` — как в hero-слайдере на bruno-pizza.ru: активный
+        слайд уезжает влево и уходит под следующий, который уже лежит в стопке сзади.
       </p>
       <CarouselStoryDemo
         animation={CarouselAnimation.STACK}
@@ -775,20 +793,14 @@ export const AnimationComparison: Story = {
 /** Только стрелки */
 export const ArrowsOnly: Story = {
   render: () => (
-    <CarouselStoryDemo
-      navigation={CarouselNavigation.ARROWS}
-      aria-label="Карусель со стрелками"
-    />
+    <CarouselStoryDemo navigation={CarouselNavigation.ARROWS} aria-label="Карусель со стрелками" />
   ),
 };
 
 /** Только точки-индикаторы */
 export const DotsOnly: Story = {
   render: () => (
-    <CarouselStoryDemo
-      navigation={CarouselNavigation.DOTS}
-      aria-label="Карусель с точками"
-    />
+    <CarouselStoryDemo navigation={CarouselNavigation.DOTS} aria-label="Карусель с точками" />
   ),
 };
 
@@ -826,19 +838,14 @@ export const NoControls: Story = {
       <p style={carouselStoriesStyles.hint}>
         navigation=&quot;none&quot;: переключение свайпом на touch-устройствах или drag мышью.
       </p>
-      <CarouselStoryDemo
-        navigation={CarouselNavigation.NONE}
-        aria-label="Карусель без контролов"
-      />
+      <CarouselStoryDemo navigation={CarouselNavigation.NONE} aria-label="Карусель без контролов" />
     </div>
   ),
 };
 
 /** Зацикливание слайдов */
 export const Loop: Story = {
-  render: () => (
-    <CarouselStoryDemo loop aria-label="Зацикленная галерея" showActiveIndex />
-  ),
+  render: () => <CarouselStoryDemo loop aria-label="Зацикленная галерея" showActiveIndex />,
 };
 
 /** Автопрокрутка с паузой при наведении и кнопкой play/pause */
@@ -1044,8 +1051,8 @@ export const AutoplayProgress: Story = {
     return (
       <div style={carouselStoriesStyles.page}>
         <p style={carouselStoriesStyles.hint}>
-          `showAutoplayProgress` — линейная полоска и обратный отсчёт до следующего слайда. Пауза при
-          наведении (`pauseOnHover`).
+          `showAutoplayProgress` — линейная полоска и обратный отсчёт до следующего слайда. Пауза
+          при наведении (`pauseOnHover`).
         </p>
         <Carousel
           loop

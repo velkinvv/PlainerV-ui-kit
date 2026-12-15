@@ -8,10 +8,7 @@ import {
   type SnackbarThemeContext,
 } from '@/handlers/snackbarGlassHandlers';
 
-export type {
-  SnackbarSurfaceTokens,
-  SnackbarThemeContext,
-} from '@/handlers/snackbarGlassHandlers';
+export type { SnackbarSurfaceTokens, SnackbarThemeContext } from '@/handlers/snackbarGlassHandlers';
 
 /**
  * Генерирует id записи для стека snackbar.

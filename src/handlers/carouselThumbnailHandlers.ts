@@ -72,7 +72,9 @@ export function extractCarouselSlideThumbnails(
  * Проверяет, есть ли хотя бы одна миниатюра с src.
  * @param slideThumbnails — данные миниатюр
  */
-export function carouselHasRenderableThumbnails(slideThumbnails: CarouselSlideThumbnail[]): boolean {
+export function carouselHasRenderableThumbnails(
+  slideThumbnails: CarouselSlideThumbnail[],
+): boolean {
   return slideThumbnails.some((thumbnail) => Boolean(thumbnail.imageSrc));
 }
 
@@ -107,8 +109,7 @@ export function scrollCarouselThumbnailListToIndex(
   const listRect = listElement.getBoundingClientRect();
   const buttonRect = activeButton.getBoundingClientRect();
   const buttonOffsetInList = buttonRect.left - listRect.left + listElement.scrollLeft;
-  const targetScrollLeft =
-    buttonOffsetInList - (listElement.clientWidth - buttonRect.width) / 2;
+  const targetScrollLeft = buttonOffsetInList - (listElement.clientWidth - buttonRect.width) / 2;
 
   listElement.scrollTo({
     left: Math.max(0, targetScrollLeft),

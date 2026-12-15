@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { CarouselProgressBarPosition } from '../../../types/ui';
+import type { CarouselProgressBarPosition } from '../../../types/ui';
 import {
   getCarouselProgressAriaValueMax,
   getCarouselProgressAriaValueNow,

@@ -7,7 +7,7 @@ import {
   type TooltipPosition,
 } from '../../../../types/ui';
 import { getClearIconSizeForInputField } from '../../../../handlers/iconHandlers';
-import { Size, IconSize } from '../../../../types/sizes';
+import { Size } from '../../../../types/sizes';
 import { Icon } from '../../Icon/Icon';
 import { Tooltip } from '../../Tooltip/Tooltip';
 import { Hint, HintVariant, type HintPosition } from '../../Hint/Hint';
@@ -353,7 +353,12 @@ export const MultiInput = forwardRef<HTMLInputElement, MultiInputProps>(
               </Label>
             )}
             {additionalLabel && <AdditionalLabel>{additionalLabel}</AdditionalLabel>}
-            <SkeletonEffect size={size} fullWidth={fullWidth} autoWidth={autoWidth} role="presentation" />
+            <SkeletonEffect
+              size={size}
+              fullWidth={fullWidth}
+              autoWidth={autoWidth}
+              role="presentation"
+            />
           </InputControlStack>
         </InputContainer>
       );

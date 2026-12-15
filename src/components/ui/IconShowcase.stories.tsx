@@ -294,7 +294,8 @@ export const AllIcons: Story = {
             style={buildIconStoriesScrollableGridStyle(iconHeight, maxHeight)}
           >
             {(paginatedIcons || []).map((iconName: IconName) => {
-              const variant = selectedVariant === 'all' ? getIconVariant(iconName) : selectedVariant;
+              const variant =
+                selectedVariant === 'all' ? getIconVariant(iconName) : selectedVariant;
 
               return (
                 <Hint key={iconName} content={hintContent(iconName, variant, selectedSize)}>
@@ -303,11 +304,7 @@ export const AllIcons: Story = {
                     onMouseEnter={handleIconStoryCardMouseEnter}
                     onMouseLeave={handleIconStoryCardMouseLeave}
                   >
-                    <LazyIcon
-                      name={iconName}
-                      size={selectedSize}
-                      variant={variant}
-                    />
+                    <LazyIcon name={iconName} size={selectedSize} variant={variant} />
                     <div style={iconStoriesStyles.iconVariantLabel}>{variant}</div>
                   </div>
                 </Hint>

@@ -40,7 +40,10 @@ const getArrayItems = (obj, key) => {
 const getStringLiteralPropertyValue = (obj, key) => {
   const prop = getObjectProperty(obj, key);
   if (!prop) return null;
-  if (ts.isStringLiteral(prop.initializer) || ts.isNoSubstitutionTemplateLiteral(prop.initializer)) {
+  if (
+    ts.isStringLiteral(prop.initializer) ||
+    ts.isNoSubstitutionTemplateLiteral(prop.initializer)
+  ) {
     return prop.initializer.text;
   }
   return null;
@@ -112,7 +115,9 @@ const validateFile = (filePath) => {
     if (ts.isExpressionStatement(stmt) && ts.isCallExpression(stmt.expression)) {
       const expr = stmt.expression.expression;
       if (!isIdentifier(expr, 'defineComponentDocs')) {
-        errors.push(`${formatLocation(sf, stmt)} запрещён произвольный runtime-вызов на верхнем уровне`);
+        errors.push(
+          `${formatLocation(sf, stmt)} запрещён произвольный runtime-вызов на верхнем уровне`,
+        );
       }
     }
 
@@ -132,6 +137,10 @@ const validateFile = (filePath) => {
           isIdentifier(d.initializer.expression, 'defineComponentDocs')
         ) {
           docsCall = d.initializer;
+          errors.push(
+            `${formatLocation(sf, stmt)} defineComponentDocs должен экспортироваться по умолчанию (` +
+              '`export default defineComponentDocs({...})`): манифест документации читает только default-экспорт',
+          );
         }
       }
     }
@@ -145,7 +154,9 @@ const validateFile = (filePath) => {
   const arg = docsCall.arguments[0];
   const rootObj = parseObjectLiteral(arg);
   if (!rootObj) {
-    errors.push(`${formatLocation(sf, docsCall)} аргумент defineComponentDocs должен быть литералом объекта`);
+    errors.push(
+      `${formatLocation(sf, docsCall)} аргумент defineComponentDocs должен быть литералом объекта`,
+    );
     return errors;
   }
 
@@ -159,7 +170,9 @@ const validateFile = (filePath) => {
 
   const metaProp = getObjectProperty(rootObj, 'meta');
   if (!metaProp || !ts.isObjectLiteralExpression(metaProp.initializer)) {
-    errors.push(`${formatLocation(sf, rootObj)} отсутствует meta или meta не является литералом объекта`);
+    errors.push(
+      `${formatLocation(sf, rootObj)} отсутствует meta или meta не является литералом объекта`,
+    );
   } else {
     for (const key of ['name', 'group', 'platform', 'since', 'status', 'description']) {
       if (!getStringLiteralPropertyValue(metaProp.initializer, key)) {
@@ -184,16 +197,23 @@ const validateFile = (filePath) => {
     const deprecatedProp = getObjectProperty(metaProp.initializer, 'deprecated');
     if (deprecatedProp) {
       if (!ts.isObjectLiteralExpression(deprecatedProp.initializer)) {
-        errors.push(`${formatLocation(sf, deprecatedProp)} meta.deprecated должен быть литералом объекта`);
+        errors.push(
+          `${formatLocation(sf, deprecatedProp)} meta.deprecated должен быть литералом объекта`,
+        );
       } else {
         const deprecatedSince = getStringLiteralPropertyValue(deprecatedProp.initializer, 'since');
         if (!deprecatedSince) {
-          errors.push(`${formatLocation(sf, deprecatedProp)} meta.deprecated.since должен быть строковым литералом`);
+          errors.push(
+            `${formatLocation(sf, deprecatedProp)} meta.deprecated.since должен быть строковым литералом`,
+          );
         }
 
         for (const optionalKey of ['reason', 'replacement']) {
           if (hasProperty(deprecatedProp.initializer, optionalKey)) {
-            const optionalValue = getStringLiteralPropertyValue(deprecatedProp.initializer, optionalKey);
+            const optionalValue = getStringLiteralPropertyValue(
+              deprecatedProp.initializer,
+              optionalKey,
+            );
             if (!optionalValue) {
               errors.push(
                 `${formatLocation(sf, deprecatedProp)} meta.deprecated.${optionalKey} должен быть строковым литералом`,
@@ -209,7 +229,9 @@ const validateFile = (filePath) => {
   const registerStoryId = (storyId, node, scope) => {
     const prevScope = seenStoryIds.get(storyId);
     if (prevScope) {
-      errors.push(`${formatLocation(sf, node)} duplicate story id (${scope}): ${storyId}; уже используется в ${prevScope}`);
+      errors.push(
+        `${formatLocation(sf, node)} duplicate story id (${scope}): ${storyId}; уже используется в ${prevScope}`,
+      );
       return;
     }
     seenStoryIds.set(storyId, scope);
@@ -237,7 +259,10 @@ const validateFile = (filePath) => {
       const codeProp = getObjectProperty(ex, 'code');
       if (
         !codeProp ||
-        !(ts.isStringLiteral(codeProp.initializer) || ts.isNoSubstitutionTemplateLiteral(codeProp.initializer))
+        !(
+          ts.isStringLiteral(codeProp.initializer) ||
+          ts.isNoSubstitutionTemplateLiteral(codeProp.initializer)
+        )
       ) {
         errors.push(`${formatLocation(sf, ex)} examples[*].code должен быть строковым литералом`);
       }
@@ -268,7 +293,9 @@ const validateFile = (filePath) => {
     if (hasProperty(ex, 'themes')) {
       const themes = getStringArrayPropertyValues(ex, 'themes');
       if (!themes) {
-        errors.push(`${formatLocation(sf, ex)} examples[*].themes должен быть массивом строковых литералов`);
+        errors.push(
+          `${formatLocation(sf, ex)} examples[*].themes должен быть массивом строковых литералов`,
+        );
       } else {
         const invalidTheme = themes.find((theme) => !ALLOWED_THEME_AXES.has(theme));
         if (invalidTheme) {
@@ -300,29 +327,39 @@ const validateFile = (filePath) => {
 
     const itemsProp = getObjectProperty(group, 'items');
     if (!itemsProp || !ts.isArrayLiteralExpression(itemsProp.initializer)) {
-      errors.push(`${formatLocation(sf, group)} variants[*].items должен быть массивом литералов объектов`);
+      errors.push(
+        `${formatLocation(sf, group)} variants[*].items должен быть массивом литералов объектов`,
+      );
       continue;
     }
 
     const itemIdsInGroup = new Set();
     for (const item of itemsProp.initializer.elements) {
       if (!ts.isObjectLiteralExpression(item)) {
-        errors.push(`${formatLocation(sf, itemsProp)} variants[*].items должен содержать только литералы объектов`);
+        errors.push(
+          `${formatLocation(sf, itemsProp)} variants[*].items должен содержать только литералы объектов`,
+        );
         continue;
       }
 
       const itemId = getStringId(item);
       if (!itemId) {
-        errors.push(`${formatLocation(sf, item)} variants[*].items[*].id должен быть строковым литералом`);
+        errors.push(
+          `${formatLocation(sf, item)} variants[*].items[*].id должен быть строковым литералом`,
+        );
       } else if (itemIdsInGroup.has(itemId)) {
-        errors.push(`${formatLocation(sf, item)} duplicate variant item id в группе ${groupId ?? '<unknown>'}: ${itemId}`);
+        errors.push(
+          `${formatLocation(sf, item)} duplicate variant item id в группе ${groupId ?? '<unknown>'}: ${itemId}`,
+        );
       } else {
         itemIdsInGroup.add(itemId);
       }
 
       const itemTitle = getStringLiteralPropertyValue(item, 'title');
       if (!itemTitle) {
-        errors.push(`${formatLocation(sf, item)} variants[*].items[*].title должен быть строковым литералом`);
+        errors.push(
+          `${formatLocation(sf, item)} variants[*].items[*].title должен быть строковым литералом`,
+        );
       }
 
       if (!hasProperty(item, 'render')) {
@@ -333,9 +370,14 @@ const validateFile = (filePath) => {
         const codeProp = getObjectProperty(item, 'code');
         if (
           !codeProp ||
-          !(ts.isStringLiteral(codeProp.initializer) || ts.isNoSubstitutionTemplateLiteral(codeProp.initializer))
+          !(
+            ts.isStringLiteral(codeProp.initializer) ||
+            ts.isNoSubstitutionTemplateLiteral(codeProp.initializer)
+          )
         ) {
-          errors.push(`${formatLocation(sf, item)} variants[*].items[*].code должен быть строковым литералом`);
+          errors.push(
+            `${formatLocation(sf, item)} variants[*].items[*].code должен быть строковым литералом`,
+          );
         }
       }
 

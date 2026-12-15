@@ -1,7 +1,4 @@
-import {
-  avatarBorderToInsetBoxShadow,
-  avatarOuterRingBoxShadow,
-} from './avatarBorderHandlers';
+import { avatarBorderToInsetBoxShadow, avatarOuterRingBoxShadow } from './avatarBorderHandlers';
 
 describe('avatarBorderHandlers', () => {
   describe('avatarBorderToInsetBoxShadow', () => {

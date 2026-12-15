@@ -1,5 +1,8 @@
 import styled, { css } from 'styled-components';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../handlers/overlayPanelShadowHandlers';
 import { BorderRadiusHandler } from '../../../handlers/uiHandlers';
 import {
   resolveControlBorderRadius,
@@ -52,7 +55,8 @@ export const CalendarRoot = styled.div.withConfig({
   }};
   border-radius: ${({ theme }) => BorderRadiusHandler(theme.borderRadius)};
   ${({ $embedded, theme }) => !$embedded && overlayPanelSurfaceCss(theme)}
-  border: ${({ $embedded, theme }) => ($embedded ? 'none' : `1px solid ${theme.colors.borderSecondary}`)};
+  border: ${({ $embedded, theme }) =>
+    $embedded ? 'none' : `1px solid ${theme.colors.borderSecondary}`};
   box-shadow: ${({ $embedded, theme }) =>
     $embedded ? 'none' : overlayPanelBoxShadowFromTheme(theme)};
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};

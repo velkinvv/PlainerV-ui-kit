@@ -153,7 +153,10 @@ export const TransferList: React.FC<TransferListProps> = ({
   const [dropIndicatorValue, setDropIndicatorValue] = useState<string | null>(null);
 
   const commitPanels = useCallback(
-    (next: { leftValue: string[]; rightValue: string[] }, reason: TransferListChangePayload['reason']) => {
+    (
+      next: { leftValue: string[]; rightValue: string[] },
+      reason: TransferListChangePayload['reason'],
+    ) => {
       if (!isLeftControlled && isExplicitPanels) {
         setInternalLeft(next.leftValue);
       }
@@ -330,15 +333,7 @@ export const TransferList: React.FC<TransferListProps> = ({
       event.dataTransfer.effectAllowed = 'move';
       setDraggingValues(values);
     },
-    [
-      checkedLeft,
-      checkedRight,
-      disabled,
-      draggable,
-      itemsByValue,
-      leftValue,
-      rightValue,
-    ],
+    [checkedLeft, checkedRight, disabled, draggable, itemsByValue, leftValue, rightValue],
   );
 
   const handleItemDragOver = useCallback(
@@ -363,19 +358,13 @@ export const TransferList: React.FC<TransferListProps> = ({
   );
 
   const applyDrop = useCallback(
-    (
-      targetSide: TransferListSide,
-      rawPayload: string,
-      insertIndex: number | undefined,
-    ) => {
+    (targetSide: TransferListSide, rawPayload: string, insertIndex: number | undefined) => {
       const payload = parseTransferListDragPayload(rawPayload);
       if (!payload?.values?.length) {
         resetDragUi();
         return;
       }
-      const movingValues = payload.values.filter(
-        (value) => !itemsByValue.get(value)?.disabled,
-      );
+      const movingValues = payload.values.filter((value) => !itemsByValue.get(value)?.disabled);
       if (movingValues.length === 0) {
         resetDragUi();
         return;
@@ -410,14 +399,7 @@ export const TransferList: React.FC<TransferListProps> = ({
       commitPanels(next, 'dnd');
       resetDragUi();
     },
-    [
-      clearMovedChecked,
-      commitPanels,
-      itemsByValue,
-      leftValue,
-      resetDragUi,
-      rightValue,
-    ],
+    [clearMovedChecked, commitPanels, itemsByValue, leftValue, resetDragUi, rightValue],
   );
 
   const handleItemDrop = useCallback(
@@ -497,9 +479,7 @@ export const TransferList: React.FC<TransferListProps> = ({
   const canMoveAllLeft = rightValue.some((value) => !itemsByValue.get(value)?.disabled);
 
   const leftDropIndicator =
-    dropIndicatorValue && !dropIndicatorValue.startsWith('__end__:')
-      ? dropIndicatorValue
-      : null;
+    dropIndicatorValue && !dropIndicatorValue.startsWith('__end__:') ? dropIndicatorValue : null;
 
   return (
     <TransferListRoot
@@ -529,9 +509,7 @@ export const TransferList: React.FC<TransferListProps> = ({
         dropIndicatorValue={dropTargetSide === 'left' ? leftDropIndicator : null}
         draggingValues={draggingValues}
         renderItem={renderItem}
-        onToggleChecked={(itemValue, checked) =>
-          handleToggleChecked('left', itemValue, checked)
-        }
+        onToggleChecked={(itemValue, checked) => handleToggleChecked('left', itemValue, checked)}
         onSelectAllChange={(selectAll) => handleSelectAll('left', selectAll)}
         onListDragOver={(event) => handleListDragOver('left', event)}
         onListDrop={(event) => handleListDrop('left', event)}
@@ -587,9 +565,7 @@ export const TransferList: React.FC<TransferListProps> = ({
         }
         draggingValues={draggingValues}
         renderItem={renderItem}
-        onToggleChecked={(itemValue, checked) =>
-          handleToggleChecked('right', itemValue, checked)
-        }
+        onToggleChecked={(itemValue, checked) => handleToggleChecked('right', itemValue, checked)}
         onSelectAllChange={(selectAll) => handleSelectAll('right', selectAll)}
         onListDragOver={(event) => handleListDragOver('right', event)}
         onListDrop={(event) => handleListDrop('right', event)}

@@ -54,12 +54,12 @@ export const FloatingMenuGroupItem: React.FC<FloatingMenuGroupItemProps> = ({
 
   const { position: panelPosition, isPositionReady: isPanelPositionReady } =
     useFloatingOverlayPosition({
-    isOpen,
-    anchorRef: buttonRef,
-    overlayRef: panelRef,
-    positioningMode: 'autoFlip',
-    offset: 6,
-  });
+      isOpen,
+      anchorRef: buttonRef,
+      overlayRef: panelRef,
+      positioningMode: 'autoFlip',
+      offset: 6,
+    });
 
   const open = useCallback(() => {
     if (!hasMenu || disabled) {

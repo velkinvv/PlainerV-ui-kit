@@ -16,13 +16,7 @@ import { Badge } from '../Badge/Badge';
 import { Icon } from '../Icon/Icon';
 import { Tooltip } from '../Tooltip/Tooltip';
 import { useChipGroupContext } from './ChipContext';
-import {
-  ChipBadgeSlot,
-  ChipCloseButton,
-  ChipIconSlot,
-  ChipLabel,
-  ChipRoot,
-} from './Chip.style';
+import { ChipBadgeSlot, ChipCloseButton, ChipIconSlot, ChipLabel, ChipRoot } from './Chip.style';
 import {
   chipLengthToCss,
   getChipGeometry,
@@ -108,8 +102,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(
     const clickable = Boolean(onClick || isGroupSelectable) && !disabled;
     /** При `onClose` корень не может быть `<button>` — внутри уже кнопка удаления */
     const useNativeButton =
-      asProp === 'button' ||
-      (asProp == null && !onClose && (clickable || isInSelectionGroup));
+      asProp === 'button' || (asProp == null && !onClose && (clickable || isInSelectionGroup));
     const rootElement = asProp ?? (useNativeButton ? 'button' : 'span');
 
     const labelRef = useRef<HTMLSpanElement>(null);
@@ -193,10 +186,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(
           (keyboardEvent.key === 'ArrowRight' || keyboardEvent.key === 'ArrowLeft')
         ) {
           keyboardEvent.preventDefault();
-          groupContext.focusChipByOffset(
-            value,
-            keyboardEvent.key === 'ArrowRight' ? 1 : -1,
-          );
+          groupContext.focusChipByOffset(value, keyboardEvent.key === 'ArrowRight' ? 1 : -1);
           return;
         }
 
@@ -222,11 +212,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(
 
     const tabIndex =
       tabIndexProp ??
-      (disabled
-        ? -1
-        : isGroupSelectable || (clickable && !useNativeButton)
-          ? 0
-          : undefined);
+      (disabled ? -1 : isGroupSelectable || (clickable && !useNativeButton) ? 0 : undefined);
 
     const showBadge = shouldShowChipBadge(badge);
     const showRightIcon = Boolean(rightIcon) && !onClose;
@@ -239,10 +225,8 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(
     /** Обрезка текста всегда: корень ограничен max-width (по умолчанию 100%) */
     const ellipsisActive = true;
 
-    const ariaChecked =
-      selectionMode === 'single' && isInSelectionGroup ? selected : undefined;
-    const ariaPressed =
-      selectionMode === 'multiple' && isInSelectionGroup ? selected : undefined;
+    const ariaChecked = selectionMode === 'single' && isInSelectionGroup ? selected : undefined;
+    const ariaPressed = selectionMode === 'multiple' && isInSelectionGroup ? selected : undefined;
 
     const chipInner = (
       <ChipRoot
@@ -274,7 +258,11 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(
       >
         {leftIcon ? <ChipIconSlot aria-hidden>{leftIcon}</ChipIconSlot> : null}
         {children != null && children !== false ? (
-          <ChipLabel ref={labelRef} $ellipsis={ellipsisActive} title={typeof children === 'string' ? children : undefined}>
+          <ChipLabel
+            ref={labelRef}
+            $ellipsis={ellipsisActive}
+            title={typeof children === 'string' ? children : undefined}
+          >
             {children}
           </ChipLabel>
         ) : null}

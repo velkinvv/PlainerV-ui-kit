@@ -5,10 +5,7 @@ import {
   getCarouselSlideOverlayFlexAlignment,
   resolveCarouselSlideOverlayContent,
 } from '../../../handlers/carouselSlideOverlayHandlers';
-import {
-  CarouselSlideOverlayLayer,
-  CarouselSlideOverlayZone,
-} from './CarouselSlideOverlay.style';
+import { CarouselSlideOverlayLayer, CarouselSlideOverlayZone } from './CarouselSlideOverlay.style';
 import { CarouselParallaxLayer } from './CarouselParallaxLayer';
 
 /** Пропсы слоя оверлеев слайда */

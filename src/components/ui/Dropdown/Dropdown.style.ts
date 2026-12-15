@@ -7,7 +7,11 @@ import {
   getDropdownItemStyles,
   getDropdownAnimations,
 } from '../../../handlers/dropdownThemeHandlers';
-import { overlayPanelBoxShadowFromTheme, overlayPanelBackgroundFromTheme, overlayPanelBackdropFilterFromTheme } from '../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelBackgroundFromTheme,
+  overlayPanelBackdropFilterFromTheme,
+} from '../../../handlers/overlayPanelShadowHandlers';
 import {
   buildHoverPressMotionCss,
   buildFloatingOverlayMotionTransitionCss,
@@ -273,8 +277,7 @@ export const DropdownMenuTreeExpandButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: ${({ theme }) =>
-      `color-mix(in srgb, ${theme.colors.text} 6%, transparent)`};
+    background: ${({ theme }) => `color-mix(in srgb, ${theme.colors.text} 6%, transparent)`};
   }
 
   &:active {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { clsx } from 'clsx';
 import type { ControlColor, TransferListItem, TransferListSide } from '../../../types/ui';
-import { Size } from '../../../types/sizes';
+import type { Size } from '../../../types/sizes';
 import { Checkbox } from '../Checkbox/Checkbox';
 import {
   TransferListItemContent,

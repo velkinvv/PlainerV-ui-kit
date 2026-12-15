@@ -34,8 +34,12 @@ describe('carouselParallaxHandlers', () => {
   });
 
   it('resolveCarouselParallaxRatio поддерживает явный коэффициент', () => {
-    expect(resolveCarouselParallaxRatio(false, 0.42, CAROUSEL_PARALLAX_BACKGROUND_RATIO)).toBe(0.42);
-    expect(resolveCarouselParallaxRatio(true, false, CAROUSEL_PARALLAX_BACKGROUND_RATIO)).toBeNull();
+    expect(resolveCarouselParallaxRatio(false, 0.42, CAROUSEL_PARALLAX_BACKGROUND_RATIO)).toBe(
+      0.42,
+    );
+    expect(
+      resolveCarouselParallaxRatio(true, false, CAROUSEL_PARALLAX_BACKGROUND_RATIO),
+    ).toBeNull();
   });
 
   it('getCarouselParallaxLayerTransform замедляет фон относительно слайда', () => {

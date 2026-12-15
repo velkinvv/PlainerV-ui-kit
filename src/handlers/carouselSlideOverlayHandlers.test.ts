@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  CarouselSlideOverlayAlign,
-  CarouselSlideOverlayPlacement,
-} from '../types/ui';
+import { CarouselSlideOverlayAlign, CarouselSlideOverlayPlacement } from '../types/ui';
 import { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from './carouselSlideOverlayHandlers';
 import {
   getCarouselSlideOverlayFlexAlignment,
@@ -15,10 +12,7 @@ import {
 describe('carouselSlideOverlayHandlers', () => {
   it('splitCarouselSlideChildren отделяет оверлеи от контента', () => {
     const slideChildren = [
-      React.createElement(
-        { displayName: 'CarouselImage' },
-        { src: 'image.jpg', alt: 'Фото' },
-      ),
+      React.createElement({ displayName: 'CarouselImage' }, { src: 'image.jpg', alt: 'Фото' }),
       React.createElement(
         { displayName: CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME },
         { placement: CarouselSlideOverlayPlacement.TOP, align: CarouselSlideOverlayAlign.START },
@@ -58,10 +52,14 @@ describe('carouselSlideOverlayHandlers', () => {
 
     expect(zoneGroups).toHaveLength(2);
     expect(
-      zoneGroups.find((group) => group.zoneKey === getCarouselSlideOverlayZoneKey(
-        CarouselSlideOverlayPlacement.LEFT,
-        CarouselSlideOverlayAlign.CENTER,
-      ))?.overlayElements,
+      zoneGroups.find(
+        (group) =>
+          group.zoneKey ===
+          getCarouselSlideOverlayZoneKey(
+            CarouselSlideOverlayPlacement.LEFT,
+            CarouselSlideOverlayAlign.CENTER,
+          ),
+      )?.overlayElements,
     ).toHaveLength(2);
   });
 
@@ -77,7 +75,9 @@ describe('carouselSlideOverlayHandlers', () => {
   });
 
   it('getCarouselSlideOverlayFlexAlignment возвращает flex значения', () => {
-    expect(getCarouselSlideOverlayFlexAlignment(CarouselSlideOverlayAlign.START)).toBe('flex-start');
+    expect(getCarouselSlideOverlayFlexAlignment(CarouselSlideOverlayAlign.START)).toBe(
+      'flex-start',
+    );
     expect(getCarouselSlideOverlayFlexAlignment(CarouselSlideOverlayAlign.CENTER)).toBe('center');
     expect(getCarouselSlideOverlayFlexAlignment(CarouselSlideOverlayAlign.END)).toBe('flex-end');
   });

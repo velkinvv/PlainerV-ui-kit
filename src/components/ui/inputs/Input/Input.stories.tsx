@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Input } from './Input';
+import type { Input } from './Input';
 import legacyMeta, {
   AdditionalLabelDemo,
   AllVariants,

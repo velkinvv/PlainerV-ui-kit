@@ -34,8 +34,7 @@ export function useCarouselAutoplayProgress({
   const cycleResumeTimestampRef = useRef<number | null>(null);
   const animationFrameRef = useRef<number | null>(null);
 
-  const isProgressActive =
-    autoplay && autoplayRunning && !autoplayPaused && autoplayInterval > 0;
+  const isProgressActive = autoplay && autoplayRunning && !autoplayPaused && autoplayInterval > 0;
 
   useEffect(() => {
     cycleElapsedMillisecondsRef.current = 0;
@@ -50,7 +49,12 @@ export function useCarouselAutoplayProgress({
         animationFrameRef.current = null;
       }
 
-      if (autoplay && autoplayRunning && autoplayPaused && cycleResumeTimestampRef.current !== null) {
+      if (
+        autoplay &&
+        autoplayRunning &&
+        autoplayPaused &&
+        cycleResumeTimestampRef.current !== null
+      ) {
         cycleElapsedMillisecondsRef.current += performance.now() - cycleResumeTimestampRef.current;
         cycleResumeTimestampRef.current = null;
       }
@@ -94,14 +98,7 @@ export function useCarouselAutoplayProgress({
         cycleResumeTimestampRef.current = null;
       }
     };
-  }, [
-    activeIndex,
-    autoplay,
-    autoplayInterval,
-    autoplayPaused,
-    autoplayRunning,
-    isProgressActive,
-  ]);
+  }, [activeIndex, autoplay, autoplayInterval, autoplayPaused, autoplayRunning, isProgressActive]);
 
   return {
     progressRatio,

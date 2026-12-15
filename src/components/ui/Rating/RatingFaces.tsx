@@ -47,13 +47,10 @@ export const RatingFaces: React.FC<RatingVisualSlotProps> = ({
     >
       {faceComponents.map((FaceComponent, index) => {
         const stepValue = index + 1;
-        const isExact =
-          displayValue != null && Math.round(displayValue) === stepValue;
-        const isInRange =
-          displayValue != null && stepValue <= displayValue + 1e-9;
+        const isExact = displayValue != null && Math.round(displayValue) === stepValue;
+        const isInRange = displayValue != null && stepValue <= displayValue + 1e-9;
         const isActive = highlightSelectedOnly ? isExact : isInRange;
-        const isMuted =
-          highlightSelectedOnly && displayValue != null && !isExact;
+        const isMuted = highlightSelectedOnly && displayValue != null && !isExact;
 
         return (
           <RatingFaceButton

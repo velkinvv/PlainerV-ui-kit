@@ -149,7 +149,12 @@ export const Showcase: Story = {
       <section>
         <MultiButtonStoriesSectionTitle>Appearance</MultiButtonStoriesSectionTitle>
         <MultiButtonStoriesRow>
-          <MultiButton items={sampleItems} appearance="primary" onMainButtonClick={fn()} onSelectItem={fn()}>
+          <MultiButton
+            items={sampleItems}
+            appearance="primary"
+            onMainButtonClick={fn()}
+            onSelectItem={fn()}
+          >
             Primary
           </MultiButton>
           <MultiButton
@@ -160,7 +165,12 @@ export const Showcase: Story = {
           >
             Secondary
           </MultiButton>
-          <MultiButton items={sampleItems} appearance="outline" onMainButtonClick={fn()} onSelectItem={fn()}>
+          <MultiButton
+            items={sampleItems}
+            appearance="outline"
+            onMainButtonClick={fn()}
+            onSelectItem={fn()}
+          >
             Outline
           </MultiButton>
         </MultiButtonStoriesRow>
@@ -168,13 +178,28 @@ export const Showcase: Story = {
       <section>
         <MultiButtonStoriesSectionTitle>Sizes</MultiButtonStoriesSectionTitle>
         <MultiButtonStoriesRow>
-          <MultiButton items={sampleItems} size={Size.SM} onMainButtonClick={fn()} onSelectItem={fn()}>
+          <MultiButton
+            items={sampleItems}
+            size={Size.SM}
+            onMainButtonClick={fn()}
+            onSelectItem={fn()}
+          >
             SM
           </MultiButton>
-          <MultiButton items={sampleItems} size={Size.MD} onMainButtonClick={fn()} onSelectItem={fn()}>
+          <MultiButton
+            items={sampleItems}
+            size={Size.MD}
+            onMainButtonClick={fn()}
+            onSelectItem={fn()}
+          >
             MD
           </MultiButton>
-          <MultiButton items={sampleItems} size={Size.LG} onMainButtonClick={fn()} onSelectItem={fn()}>
+          <MultiButton
+            items={sampleItems}
+            size={Size.LG}
+            onMainButtonClick={fn()}
+            onSelectItem={fn()}
+          >
             LG
           </MultiButton>
         </MultiButtonStoriesRow>

@@ -1,9 +1,6 @@
 import React, { useMemo } from 'react';
 import type { SliderSideIconsWhenDisabled } from '../../../types/ui';
-import {
-  resolveSliderSideIconVisibility,
-  type SliderSideIconSide,
-} from './sliderSideIconHandlers';
+import { resolveSliderSideIconVisibility, type SliderSideIconSide } from './sliderSideIconHandlers';
 import { SliderSideIconSlot } from './SliderSideIconSlot';
 import { SliderTrackSideIconsRow, SliderTrackSideIconsTrack } from './Slider.style';
 

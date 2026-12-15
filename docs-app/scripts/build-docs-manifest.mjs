@@ -15,7 +15,7 @@ const PROJECT_ROOT = path.resolve(DOCS_APP_ROOT, '..');
 const SOURCE_ROOT = path.resolve(PROJECT_ROOT, 'src');
 const DIST_TYPES_FILE = path.resolve(PROJECT_ROOT, 'dist/index.d.ts');
 const CACHE_FILE = path.resolve(DOCS_APP_ROOT, '.cache/docs-manifest-cache.json');
-const CACHE_VERSION = 6;
+const CACHE_VERSION = 18;
 
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
@@ -27,7 +27,12 @@ const llmsTxtPath = path.resolve(DOCS_APP_ROOT, config.llmsTxt);
 const llmsFullTxtPath = path.resolve(DOCS_APP_ROOT, config.llmsFullTxt);
 
 const isIdentifier = (node, text) => ts.isIdentifier(node) && node.text === text;
-const slugify = (value) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const slugify = (value) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 const hashText = (value) => crypto.createHash('sha1').update(value).digest('hex');
 
 const walkDocsFiles = (dir) => {
@@ -51,7 +56,10 @@ const getObjectProperty = (obj, key) =>
 const getString = (obj, key) => {
   const prop = getObjectProperty(obj, key);
   if (!prop) return undefined;
-  if (ts.isStringLiteral(prop.initializer) || ts.isNoSubstitutionTemplateLiteral(prop.initializer)) {
+  if (
+    ts.isStringLiteral(prop.initializer) ||
+    ts.isNoSubstitutionTemplateLiteral(prop.initializer)
+  ) {
     return prop.initializer.text;
   }
   return undefined;
@@ -122,7 +130,10 @@ const resolveImportFilePath = (fromFilePath, specifier) => {
 const findImportedComponentPath = (sourceFile, docsFilePath, componentName) => {
   for (const statement of sourceFile.statements) {
     if (!ts.isImportDeclaration(statement)) continue;
-    if (!statement.importClause?.namedBindings || !ts.isNamedImports(statement.importClause.namedBindings)) {
+    if (
+      !statement.importClause?.namedBindings ||
+      !ts.isNamedImports(statement.importClause.namedBindings)
+    ) {
       continue;
     }
 
@@ -141,8 +152,21 @@ const findImportedComponentPath = (sourceFile, docsFilePath, componentName) => {
   return null;
 };
 
+const pickPropsTypeReference = (typeNode) => {
+  if (!typeNode) return null;
+  if (ts.isTypeReferenceNode(typeNode)) return typeNode;
+  if (ts.isIntersectionTypeNode(typeNode)) {
+    for (const memberType of typeNode.types) {
+      const found = pickPropsTypeReference(memberType);
+      if (found) return found;
+    }
+  }
+  return null;
+};
+
 const findComponentTypeReference = (sourceFile, componentName) => {
   let result = null;
+  let fallbackResult = null;
 
   const visit = (node) => {
     if (result) return;
@@ -165,15 +189,46 @@ const findComponentTypeReference = (sourceFile, componentName) => {
       }
 
       if (
-        matchesComponent &&
         node.initializer &&
         ts.isCallExpression(node.initializer) &&
         ts.isIdentifier(node.initializer.expression) &&
         node.initializer.expression.text === 'forwardRef' &&
         node.initializer.typeArguments?.length === 2
       ) {
-        result = node.initializer.typeArguments[1];
-        return;
+        if (matchesComponent) {
+          result = node.initializer.typeArguments[1];
+          return;
+        }
+
+        // Компонент может быть обёрнут: memo(forwardRef<El, XProps>(...)).
+        // Тогда имя объявления не совпадает с именем компонента — берём тип
+        // по имени `${componentName}Props`.
+        const candidate = node.initializer.typeArguments[1];
+
+        if (
+          !fallbackResult &&
+          ts.isTypeReferenceNode(candidate) &&
+          ts.isIdentifier(candidate.typeName) &&
+          candidate.typeName.text === `${componentName}Props`
+        ) {
+          fallbackResult = candidate;
+        }
+      }
+
+      if (
+        matchesComponent &&
+        node.initializer &&
+        ts.isAsExpression(node.initializer) &&
+        ts.isFunctionTypeNode(node.initializer.type)
+      ) {
+        const propsTypeReference = pickPropsTypeReference(
+          node.initializer.type.parameters?.[0]?.type,
+        );
+
+        if (propsTypeReference) {
+          result = propsTypeReference;
+          return;
+        }
       }
     }
 
@@ -181,7 +236,7 @@ const findComponentTypeReference = (sourceFile, componentName) => {
   };
 
   visit(sourceFile);
-  return result;
+  return result ?? fallbackResult;
 };
 
 const collectDefaultPropValues = (sourceFile, componentName) => {
@@ -257,7 +312,8 @@ const mapPropsFromType = (checker, propsType, defaultValues = new Map(), filterS
     });
 
 const isOwnKitPropSymbol = (symbol) => {
-  const declarations = symbol.declarations ?? (symbol.valueDeclaration ? [symbol.valueDeclaration] : []);
+  const declarations =
+    symbol.declarations ?? (symbol.valueDeclaration ? [symbol.valueDeclaration] : []);
   if (declarations.length === 0) return true;
 
   return declarations.some((declaration) => {
@@ -272,7 +328,8 @@ const isOwnKitPropSymbol = (symbol) => {
  * (`style`, `className`, `onClick` и сотни других).
  */
 const isPackagePropSymbol = (symbol) => {
-  const declarations = symbol.declarations ?? (symbol.valueDeclaration ? [symbol.valueDeclaration] : []);
+  const declarations =
+    symbol.declarations ?? (symbol.valueDeclaration ? [symbol.valueDeclaration] : []);
   if (declarations.length === 0) return true;
 
   const normalizedDist = `${path.resolve(path.dirname(DIST_TYPES_FILE))}${path.sep}`;
@@ -320,6 +377,8 @@ const extractComponentPropsFromSource = (componentFilePath, componentName) => {
     allowJs: true,
     skipLibCheck: true,
     noResolve: false,
+    baseUrl: PROJECT_ROOT,
+    paths: { '@/*': ['src/*'] },
   });
 
   const sourceFile = program.getSourceFile(componentFilePath);
@@ -457,7 +516,13 @@ const findDefineCall = (sourceFile) => {
 
 const parseDocsFile = (filePath) => {
   const source = fs.readFileSync(filePath, 'utf8');
-  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const sourceFile = ts.createSourceFile(
+    filePath,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
   const defineCall = findDefineCall(sourceFile);
   if (!defineCall) return null;
 
@@ -471,8 +536,8 @@ const parseDocsFile = (filePath) => {
   const componentName = getString(meta, 'name');
   if (!componentName) return null;
 
-  const examples = getObjectArray(root, 'examples').map((example) => ({
-    id: getString(example, 'id') ?? 'example',
+  const examples = getObjectArray(root, 'examples').map((example, index) => ({
+    id: getString(example, 'id') ?? `example-${index + 1}`,
     title: getString(example, 'title') ?? 'Example',
     description: getString(example, 'description') ?? '',
     code: getString(example, 'code') ?? '',
@@ -481,12 +546,12 @@ const parseDocsFile = (filePath) => {
     showCode: getBoolean(example, 'showCode') ?? true,
   }));
 
-  const variants = getObjectArray(root, 'variants').map((variantGroup) => ({
-    id: getString(variantGroup, 'id') ?? 'variant-group',
+  const variants = getObjectArray(root, 'variants').map((variantGroup, groupIndex) => ({
+    id: getString(variantGroup, 'id') ?? `variant-group-${groupIndex + 1}`,
     title: getString(variantGroup, 'title') ?? 'Variants',
     columns: getNumber(variantGroup, 'columns') ?? 3,
-    items: getObjectArray(variantGroup, 'items').map((variantItem) => ({
-      id: getString(variantItem, 'id') ?? 'variant-item',
+    items: getObjectArray(variantGroup, 'items').map((variantItem, itemIndex) => ({
+      id: getString(variantItem, 'id') ?? `variant-item-${groupIndex + 1}-${itemIndex + 1}`,
       title: getString(variantItem, 'title') ?? 'Variant',
       code: getString(variantItem, 'code') ?? '',
       description: getString(variantItem, 'description') ?? '',
@@ -555,7 +620,11 @@ const buildManifest = () => {
   // См. build-content-manifest.mjs: `generatedAt` делал артефакт нестабильным.
   return {
     version: packageJson.version,
-    groups: Array.from(groupsMap.entries()).map(([title, items]) => ({ id: slugify(title), title, items })),
+    groups: Array.from(groupsMap.entries()).map(([title, items]) => ({
+      id: slugify(title),
+      title,
+      items,
+    })),
     components,
     cache: nextCache,
   };
@@ -567,18 +636,34 @@ const writeManifestArtifacts = (manifest) => {
   fs.mkdirSync(path.dirname(llmsTxtPath), { recursive: true });
   fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
 
-  const payload = { version: manifest.version, groups: manifest.groups, components: manifest.components };
+  const payload = {
+    version: manifest.version,
+    groups: manifest.groups,
+    components: manifest.components,
+  };
   fs.writeFileSync(outputJson, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  fs.writeFileSync(outputTs, `export const docsManifest = ${JSON.stringify(payload, null, 2)} as const;\n`, 'utf8');
+  fs.writeFileSync(
+    outputTs,
+    `export const docsManifest = ${JSON.stringify(payload, null, 2)} as const;\n`,
+    'utf8',
+  );
 
-  const llmsItems = payload.components.map((item) => `- ${item.name}: ${config.componentBaseRoute}/${item.slug}`);
+  const llmsItems = payload.components.map(
+    (item) => `- ${item.name}: ${config.componentBaseRoute}/${item.slug}`,
+  );
   fs.writeFileSync(llmsTxtPath, `# PlainerV docs\n${llmsItems.join('\n')}\n`, 'utf8');
 
   const llmsFullItems = payload.components.map((item) => {
-    const examples = item.examples.map((example) => `  - ${example.title}: ${example.description}`).join('\n');
+    const examples = item.examples
+      .map((example) => `  - ${example.title}: ${example.description}`)
+      .join('\n');
     return `## ${item.name}\nStatus: ${item.status}\nSince: ${item.since}\nDescription: ${item.description}\n${examples}`;
   });
-  fs.writeFileSync(llmsFullTxtPath, `# PlainerV docs full\n\n${llmsFullItems.join('\n\n')}\n`, 'utf8');
+  fs.writeFileSync(
+    llmsFullTxtPath,
+    `# PlainerV docs full\n\n${llmsFullItems.join('\n\n')}\n`,
+    'utf8',
+  );
   fs.writeFileSync(CACHE_FILE, `${JSON.stringify(manifest.cache, null, 2)}\n`, 'utf8');
 };
 

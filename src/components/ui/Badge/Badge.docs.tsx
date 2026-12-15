@@ -40,10 +40,8 @@ export default defineComponentDocs({
       code: '<><Badge size={Size.XS}>XS</Badge><Badge size={Size.SM}>SM</Badge><Badge size={Size.MD}>MD</Badge><Badge size={Size.LG}>LG</Badge></>',
       render: () => (
         <>
-          <Badge size={Size.XS}>XS</Badge>{' '}
-          <Badge size={Size.SM}>SM</Badge>{' '}
-          <Badge size={Size.MD}>MD</Badge>{' '}
-          <Badge size={Size.LG}>LG</Badge>
+          <Badge size={Size.XS}>XS</Badge> <Badge size={Size.SM}>SM</Badge>{' '}
+          <Badge size={Size.MD}>MD</Badge> <Badge size={Size.LG}>LG</Badge>
         </>
       ),
       showCode: true,

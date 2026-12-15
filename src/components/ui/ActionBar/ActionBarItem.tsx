@@ -49,12 +49,7 @@ export const ActionBarItemWithTooltip = forwardRef<
   HTMLButtonElement,
   ActionBarItemProps & { tooltipText: string }
 >(({ tooltipText, showTooltip = true, ...itemProps }, ref) => (
-  <ActionBarItem
-    ref={ref}
-    showTooltip={showTooltip}
-    tooltipText={tooltipText}
-    {...itemProps}
-  />
+  <ActionBarItem ref={ref} showTooltip={showTooltip} tooltipText={tooltipText} {...itemProps} />
 ));
 
 ActionBarItemWithTooltip.displayName = 'ActionBarItemWithTooltip';

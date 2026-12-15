@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import type { InputLabelVariant } from '../../../../types/ui';
-import { Size } from '../../../../types/sizes';
+import type { Size } from '../../../../types/sizes';
 import { resolveInputLabelVariant } from '../../../../handlers/inputFieldCaptionHandlers';
 import { AdditionalLabel, Label, RequiredIndicator } from './InputStyles';
 import {

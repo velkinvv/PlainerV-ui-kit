@@ -8,7 +8,8 @@ export default defineComponentDocs({
     platform: 'web',
     since: '0.3.4',
     status: 'stable',
-    description: 'Выдвижная панель с оверлеем: размещение по сторонам, focus trap и управление закрытием.',
+    description:
+      'Выдвижная панель с оверлеем: размещение по сторонам, focus trap и управление закрытием.',
   },
   examples: [
     {
@@ -31,13 +32,7 @@ export default defineComponentDocs({
       description: 'Drawer внизу с ограничением по высоте.',
       code: '<Drawer isOpen onClose={() => undefined} placement="bottom" height="40vh" title="История">Контент</Drawer>',
       render: () => (
-        <Drawer
-          isOpen
-          onClose={() => undefined}
-          placement="bottom"
-          height="40vh"
-          title="История"
-        >
+        <Drawer isOpen onClose={() => undefined} placement="bottom" height="40vh" title="История">
           <p>Контент нижней панели</p>
         </Drawer>
       ),
@@ -62,9 +57,7 @@ export default defineComponentDocs({
           id: 'right',
           title: 'Right',
           code: '<Drawer isOpen onClose={() => undefined} placement="right" title="Right" />',
-          render: () => (
-            <Drawer isOpen onClose={() => undefined} placement="right" title="Right" />
-          ),
+          render: () => <Drawer isOpen onClose={() => undefined} placement="right" title="Right" />,
         },
       ],
     },

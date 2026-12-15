@@ -13,11 +13,7 @@ import {
   resolveActionBarLayoutOptions,
 } from '@/handlers/actionBarOrientationHandlers';
 import { ACTION_BAR_SIZE_ANIMATION_RELEASE_MS } from '@/handlers/actionBarItemPresenceHandlers';
-import {
-  ActionBarRoot,
-  ActionBarVerticalRoot,
-  ActionBarMotionRoot,
-} from './ActionBar.style';
+import { ActionBarRoot, ActionBarVerticalRoot, ActionBarMotionRoot } from './ActionBar.style';
 import { ActionBarDivider } from './ActionBarDivider';
 import { ActionBarDropMenuItem } from './ActionBarDropMenuItem';
 import { ActionBarItem, ActionBarItemWithTooltip } from './ActionBarItem';
@@ -71,10 +67,8 @@ export const ActionBar: React.FC<ActionBarProps> & {
   });
 
   const insetPx = dynamicHeightInsetPx ?? dynamicSizeInsetPx;
-  const isHorizontalStatic =
-    orientation === ActionBarOrientation.HORIZONTAL && !dynamicSize;
-  const isVerticalStatic =
-    orientation === ActionBarOrientation.VERTICAL && !dynamicSize;
+  const isHorizontalStatic = orientation === ActionBarOrientation.HORIZONTAL && !dynamicSize;
+  const isVerticalStatic = orientation === ActionBarOrientation.VERTICAL && !dynamicSize;
 
   const itemSizePx = getActionBarItemSizePx(size);
   const dividerSlotWidthPx = getActionBarDividerSlotWidthPx();
@@ -181,7 +175,11 @@ export const ActionBar: React.FC<ActionBarProps> & {
     </>
   );
 
-  const renderVisibleItem = (item: ActionBarItemDefinition, itemIndex: number, itemsList: ActionBarItemDefinition[]) => {
+  const renderVisibleItem = (
+    item: ActionBarItemDefinition,
+    itemIndex: number,
+    itemsList: ActionBarItemDefinition[],
+  ) => {
     if (dynamicSize) {
       return (
         <ActionBarVisibleItemMotion
@@ -194,9 +192,7 @@ export const ActionBar: React.FC<ActionBarProps> & {
       );
     }
 
-    return (
-      <React.Fragment key={item.itemId}>{renderVisibleItemContent(item)}</React.Fragment>
-    );
+    return <React.Fragment key={item.itemId}>{renderVisibleItemContent(item)}</React.Fragment>;
   };
 
   const visibleItemsContent = dynamicSize ? (

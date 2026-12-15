@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -11,6 +12,37 @@ const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
 const errors = [];
 const warnings = [];
+
+/**
+ * Ветки репозитория, которым соответствуют версии документации.
+ *
+ * Источник правды — origin: версия, для которой в origin есть ветка, но нет
+ * в конфиге, потерялась бы молча. Локальные ветки игнорируются: они могут
+ * быть экспериментальными.
+ *
+ * @returns массив идентификаторов версий или пустой массив, если ветки недоступны
+ */
+const readRemoteVersionBranches = () => {
+  let output = '';
+
+  try {
+    output = execFileSync('git', ['ls-remote', '--heads', 'origin'], {
+      cwd: PROJECT_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return [];
+  }
+
+  const branchNames = output
+    .split(/\r?\n/)
+    .map((line) => line.split(/\s+/)[1] ?? '')
+    .filter(Boolean)
+    .map((reference) => reference.replace(/^refs\/heads\//, ''));
+
+  return branchNames.filter((branchName) => /^v_\d/.test(branchName));
+};
 
 const rootPackage = readJson(path.resolve(PROJECT_ROOT, 'package.json'));
 const docsVersioning = readJson(path.resolve(DOCS_APP_ROOT, 'docs-versioning.config.json'));
@@ -111,6 +143,40 @@ for (const [localeId, presentVersions] of contentVersionsByLocale) {
       `в локали ${localeId} нет контента для версий: ${missing.join(', ')} (страницы версии будут без руководств)`,
     );
   }
+}
+
+// Сверка с ветками origin: версия, для которой в origin есть ветка, но нет
+// в конфиге, иначе потерялась бы молча — как случилось с v_0.1.4.
+const remoteVersionBranches = readRemoteVersionBranches();
+
+if (remoteVersionBranches.length > 0) {
+  const missingInConfig = remoteVersionBranches.filter(
+    (branchName) => !versionIds.includes(branchName),
+  );
+
+  if (missingInConfig.length > 0) {
+    errors.push(
+      `в origin есть ветки версий, которых нет в конфиге: ${missingInConfig.join(', ')} — добавьте их в versions[] и синхронизируйте контент`,
+    );
+  }
+
+  const contentVersionIds = new Set(
+    Array.from(contentVersionsByLocale.values()).flatMap((present) => present),
+  );
+
+  const missingContent = remoteVersionBranches.filter(
+    (branchName) => versionIds.includes(branchName) && !contentVersionIds.has(branchName),
+  );
+
+  if (missingContent.length > 0) {
+    errors.push(
+      `в origin есть ветки версий, для которых нет контента: ${missingContent.join(', ')} — выполните sync:github-docs -- --version <version>`,
+    );
+  }
+} else {
+  warnings.push(
+    'не удалось получить список веток origin — сверка конфига с ветками репозитория пропущена',
+  );
 }
 
 for (const warning of warnings) {

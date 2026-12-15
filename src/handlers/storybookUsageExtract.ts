@@ -1,4 +1,4 @@
-import { extractCodeFromRenderText } from './storybookRenderSnippet.mjs';
+import { extractCodeFromRenderText } from './storybookRenderSnippet.js';
 
 /**
  * Извлечение примеров использования компонента из исходника CSF-сторис (render/return).

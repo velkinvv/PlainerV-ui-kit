@@ -5,10 +5,7 @@ import type {
   CarouselSlideInfo,
   CarouselSlideProps,
 } from '../types/ui';
-import {
-  getNextCarouselIndex,
-  getPreviousCarouselIndex,
-} from './carouselNavigationHandlers';
+import { getNextCarouselIndex, getPreviousCarouselIndex } from './carouselNavigationHandlers';
 import { findCarouselImageElement } from './carouselThumbnailHandlers';
 
 /** Маркер типа подписи слайда */

@@ -313,6 +313,19 @@ describe('Progress handlers', () => {
       expect(props['aria-busy']).toBe(true);
     });
 
+    it('должен озвучивать статус через aria-valuetext', () => {
+      const successProps = getAccessibilityProps(75, 100, undefined, undefined, 'success', false);
+      expect(successProps['aria-valuetext']).toBe('75% — Завершено');
+
+      const errorProps = getAccessibilityProps(50, 200, undefined, undefined, 'error', false);
+      expect(errorProps['aria-valuetext']).toBe('50 из 200 — Ошибка');
+    });
+
+    it('должен оставлять в aria-valuetext только значение при статусе loading', () => {
+      const props = getAccessibilityProps(30, 100, undefined, undefined, 'loading', false);
+      expect(props['aria-valuetext']).toBe('30%');
+    });
+
     it('должен устанавливать aria-labelledby если labelId передан', () => {
       const props = getAccessibilityProps(
         50,

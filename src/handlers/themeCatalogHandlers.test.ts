@@ -84,15 +84,15 @@ describe('themeCatalogHandlers', () => {
     expect(findThemeModeByColorScheme(resolved, ThemeColorScheme.DARK, ThemeVariant.kidsBoys)).toBe(
       ThemeMode.kidsBoysDark,
     );
-    expect(findThemeModeByColorScheme(resolved, ThemeColorScheme.LIGHT, ThemeVariant.kidsBoys)).toBe(
-      ThemeMode.kidsBoysLight,
-    );
-    expect(findThemeModeByColorScheme(resolved, ThemeColorScheme.DARK, ThemeVariant.kidsGirls)).toBe(
-      ThemeMode.kidsGirlsDark,
-    );
-    expect(findThemeModeByColorScheme(resolved, ThemeColorScheme.LIGHT, ThemeVariant.kidsGirls)).toBe(
-      ThemeMode.kidsGirlsLight,
-    );
+    expect(
+      findThemeModeByColorScheme(resolved, ThemeColorScheme.LIGHT, ThemeVariant.kidsBoys),
+    ).toBe(ThemeMode.kidsBoysLight);
+    expect(
+      findThemeModeByColorScheme(resolved, ThemeColorScheme.DARK, ThemeVariant.kidsGirls),
+    ).toBe(ThemeMode.kidsGirlsDark);
+    expect(
+      findThemeModeByColorScheme(resolved, ThemeColorScheme.LIGHT, ThemeVariant.kidsGirls),
+    ).toBe(ThemeMode.kidsGirlsLight);
     expect(findThemeModeByColorScheme(resolved, ThemeColorScheme.DARK, ThemeVariant.kids)).toBe(
       ThemeMode.kidsBoysDark,
     );

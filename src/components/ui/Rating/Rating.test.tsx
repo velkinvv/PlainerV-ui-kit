@@ -11,8 +11,7 @@ import { RatingVariant } from '@/types/ui';
  * Обёртка с темой для тестов Rating.
  * @param ui — дерево React
  */
-const renderWithTheme = (ui: React.ReactElement) =>
-  render(<ThemeProvider>{ui}</ThemeProvider>);
+const renderWithTheme = (ui: React.ReactElement) => render(<ThemeProvider>{ui}</ThemeProvider>);
 
 describe('Rating', () => {
   it('icons: клик вызывает onChange', () => {

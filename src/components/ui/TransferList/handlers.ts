@@ -66,9 +66,7 @@ export const resolveTransferListPanels = (options: {
     );
     const leftSet = new Set(leftFromProp);
     // Пункты каталога, не попавшие никуда — влево в порядке items
-    const leftovers = itemsOrder.filter(
-      (value) => !rightSet.has(value) && !leftSet.has(value),
-    );
+    const leftovers = itemsOrder.filter((value) => !rightSet.has(value) && !leftSet.has(value));
     return {
       leftValue: [...leftFromProp, ...leftovers],
       rightValue,
@@ -196,9 +194,7 @@ export const resolveTransferListSelectAllState = (options: {
   checkedValues: Set<string> | string[];
 }): { checked: boolean; indeterminate: boolean } => {
   const checkedSet =
-    options.checkedValues instanceof Set
-      ? options.checkedValues
-      : new Set(options.checkedValues);
+    options.checkedValues instanceof Set ? options.checkedValues : new Set(options.checkedValues);
   const selectable = options.visibleItems.filter((item) => !item.disabled);
   if (selectable.length === 0) {
     return { checked: false, indeterminate: false };
@@ -297,10 +293,7 @@ export const serializeTransferListDragPayload = (payload: TransferListDragPayloa
 export const parseTransferListDragPayload = (raw: string): TransferListDragPayload | null => {
   try {
     const parsed = JSON.parse(raw) as TransferListDragPayload;
-    if (
-      (parsed?.side === 'left' || parsed?.side === 'right') &&
-      Array.isArray(parsed?.values)
-    ) {
+    if ((parsed?.side === 'left' || parsed?.side === 'right') && Array.isArray(parsed?.values)) {
       return {
         side: parsed.side,
         values: parsed.values.filter((value): value is string => typeof value === 'string'),

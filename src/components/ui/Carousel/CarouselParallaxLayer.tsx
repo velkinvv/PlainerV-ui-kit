@@ -32,7 +32,11 @@ export const CarouselParallaxLayer: React.FC<CarouselParallaxLayerProps> = ({
 
   const parallaxRatio = useMemo(() => {
     if (!parallaxContext?.enabled) {
-      return resolveCarouselParallaxRatio(false, parallax, getCarouselParallaxPresetRatio(layerPreset));
+      return resolveCarouselParallaxRatio(
+        false,
+        parallax,
+        getCarouselParallaxPresetRatio(layerPreset),
+      );
     }
 
     return resolveCarouselParallaxRatio(

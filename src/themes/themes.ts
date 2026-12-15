@@ -135,10 +135,7 @@ export const glassLightTheme = mergeTheme(lightTheme, createGlassThemeOverride('
 export const glassDarkTheme = mergeTheme(darkTheme, createGlassThemeOverride('dark'));
 
 /** Kids (мальчики) на светлой палитре — яркая детская тема 8–11 лет */
-export const kidsBoysLightTheme = mergeTheme(
-  lightTheme,
-  createKidsThemeOverride('boys', 'light'),
-);
+export const kidsBoysLightTheme = mergeTheme(lightTheme, createKidsThemeOverride('boys', 'light'));
 
 /** Kids (мальчики) на тёмной палитре */
 export const kidsBoysDarkTheme = mergeTheme(darkTheme, createKidsThemeOverride('boys', 'dark'));
@@ -150,10 +147,7 @@ export const kidsGirlsLightTheme = mergeTheme(
 );
 
 /** Kids (девочки) на тёмной палитре */
-export const kidsGirlsDarkTheme = mergeTheme(
-  darkTheme,
-  createKidsThemeOverride('girls', 'dark'),
-);
+export const kidsGirlsDarkTheme = mergeTheme(darkTheme, createKidsThemeOverride('girls', 'dark'));
 
 /** @deprecated Используйте {@link kidsBoysLightTheme} */
 export const kidsLightTheme = kidsBoysLightTheme;

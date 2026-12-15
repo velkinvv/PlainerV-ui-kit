@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { DataGrid } from './DataGrid';
+import type { DataGrid } from './DataGrid';
 import legacyMeta, { ExcelExport, ServerPaginationMode } from './DataGrid.stories.legacy';
 
 const meta: Meta<typeof DataGrid> = {

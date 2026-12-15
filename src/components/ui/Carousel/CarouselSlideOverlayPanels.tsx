@@ -38,7 +38,9 @@ export const CarouselSlideOverlayPanels: React.FC<CarouselSlideOverlayPanelsProp
   return (
     <CarouselSlideOverlayPanelLayer data-carousel-overlay-panel-layer="">
       {overlayPanelElements.map((overlayPanelElement, overlayPanelIndex) => {
-        const placement = resolveCarouselSlideOverlayPanelPlacement(overlayPanelElement.props?.placement);
+        const placement = resolveCarouselSlideOverlayPanelPlacement(
+          overlayPanelElement.props?.placement,
+        );
         const align = overlayPanelElement.props?.align ?? OverlayAlignEnum.START;
         const gradient = resolveCarouselSlideOverlayPanelGradient(
           overlayPanelElement.props?.gradient,
@@ -60,8 +62,14 @@ export const CarouselSlideOverlayPanels: React.FC<CarouselSlideOverlayPanelsProp
             $crossAxisAlignment={panelLayout.crossAxisAlignment}
             $textAlignment={panelLayout.textAlignment}
           >
-            <CarouselParallaxLayer parallax={overlayPanelElement.props?.parallax} layer="overlayPanel">
-              {resolveCarouselSlideOverlayPanelContent(overlayPanelElement.props?.children, slideInfo)}
+            <CarouselParallaxLayer
+              parallax={overlayPanelElement.props?.parallax}
+              layer="overlayPanel"
+            >
+              {resolveCarouselSlideOverlayPanelContent(
+                overlayPanelElement.props?.children,
+                slideInfo,
+              )}
             </CarouselParallaxLayer>
           </CarouselSlideOverlayPanelRoot>
         );

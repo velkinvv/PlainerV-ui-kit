@@ -30,12 +30,7 @@ export type UseValuePulseMotionOptions = {
  * @param options — ключ содержимого и флаги анимации
  */
 export function useValuePulseMotion(options: UseValuePulseMotionOptions) {
-  const {
-    contentKey,
-    motionEnabled = true,
-    interactive = false,
-    layoutEnabled = false,
-  } = options;
+  const { contentKey, motionEnabled = true, interactive = false, layoutEnabled = false } = options;
 
   const reducedMotion = useReducedMotion();
   const controls = useAnimationControls();

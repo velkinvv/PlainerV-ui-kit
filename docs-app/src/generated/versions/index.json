@@ -22,6 +22,13 @@
       "components": 7
     },
     {
+      "id": "v_0.1.4",
+      "packageVersion": "0.1.4",
+      "source": "npm:@velkinvv/plainerv@0.1.4",
+      "generatedAt": "2026-10-21T09:29:13.054Z",
+      "components": 7
+    },
+    {
       "id": "v_0.1.5",
       "packageVersion": "0.1.5",
       "source": "npm:@velkinvv/plainerv@0.1.5",

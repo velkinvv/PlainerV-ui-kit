@@ -14,7 +14,8 @@
           "label": "v0.3.4",
           "live": true,
           "gitReference": "v_0.3.4",
-          "sourceFiles": ["README.md", "CHANGELOG.md"]
+          "sourceFiles": ["README.md", "CHANGELOG.md"],
+          "manualPages": ["theming", "hooks"]
         },
         {
           "id": "v_0.3.3",
@@ -147,6 +148,13 @@
           "label": "v0.1.5",
           "live": false,
           "gitReference": "v_0.1.5",
+          "sourceFiles": ["README.md", "CHANGELOG.md"]
+        },
+        {
+          "id": "v_0.1.4",
+          "label": "v0.1.4",
+          "live": false,
+          "gitReference": "v_0.1.4",
           "sourceFiles": ["README.md", "CHANGELOG.md"]
         },
         {

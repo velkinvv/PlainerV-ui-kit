@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Dropdown } from './Dropdown';
+import type { Dropdown } from './Dropdown';
 import legacyMeta, {
   MultiSelection,
   MultiSelectionWithDisabled,

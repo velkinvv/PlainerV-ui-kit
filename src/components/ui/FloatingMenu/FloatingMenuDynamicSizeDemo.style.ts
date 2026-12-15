@@ -40,8 +40,7 @@ export const FloatingMenuDynamicSizeDemoButton = styled.button<{ $active?: boole
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid
-    ${({ theme, $active }) =>
-      $active ? theme.colors.primary : theme.colors.borderSecondary};
+    ${({ theme, $active }) => ($active ? theme.colors.primary : theme.colors.borderSecondary)};
   background: ${({ theme, $active }) =>
     $active ? theme.colors.backgroundSecondary : theme.colors.background};
   color: ${({ theme, $active }) => ($active ? theme.colors.primary : theme.colors.text)};
@@ -70,7 +69,9 @@ export const FloatingMenuDynamicSizeDemoStatus = styled.output`
  * Сцена с ограниченным размером для демо ориентации.
  * @property $orientation — для vertical ограничиваем высоту, для horizontal — ширину
  */
-export const FloatingMenuDynamicSizeDemoStage = styled.div<{ $orientation: FloatingMenuOrientation }>`
+export const FloatingMenuDynamicSizeDemoStage = styled.div<{
+  $orientation: FloatingMenuOrientation;
+}>`
   position: relative;
   padding: 16px;
   border-radius: 16px;

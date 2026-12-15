@@ -35,7 +35,10 @@ export function getCarouselAutoplayRemainingSeconds(
   progressRatio: number,
   autoplayInterval: number,
 ): number {
-  return Math.max(0, Math.ceil(getCarouselAutoplayRemainingMilliseconds(progressRatio, autoplayInterval) / 1000));
+  return Math.max(
+    0,
+    Math.ceil(getCarouselAutoplayRemainingMilliseconds(progressRatio, autoplayInterval) / 1000),
+  );
 }
 
 /**

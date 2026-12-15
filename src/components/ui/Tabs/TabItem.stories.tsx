@@ -5,10 +5,7 @@ import { TabItem, TabItemGroupList } from './TabItem';
 import { TabItemTextOrientation, TabItemTextPosition, TabsDirection } from '../../../types/ui';
 import { Icon } from '../Icon/Icon';
 import { DOC_TAB_ITEM } from '@/components/ui/storyDocs/uiKitDocs';
-import {
-  TabItemStoriesIconLabelRow,
-  TabItemStoriesPanelContent,
-} from './TabItem.stories.styles';
+import { TabItemStoriesIconLabelRow, TabItemStoriesPanelContent } from './TabItem.stories.styles';
 
 const meta: Meta<typeof TabItem> = {
   title: 'UI Kit/Navigation/Tabs/TabItem',
@@ -196,7 +193,10 @@ export const VerticalTextRight: Story = {
 export const WithIcons: Story = {
   render: () => (
     <Tabs>
-      <TabItem value="home" label={<TabItemStoriesIconLabelRow>🏠 Home</TabItemStoriesIconLabelRow>}>
+      <TabItem
+        value="home"
+        label={<TabItemStoriesIconLabelRow>🏠 Home</TabItemStoriesIconLabelRow>}
+      >
         <TabItemStoriesPanelContent>
           <h3>Home</h3>
           <p>Welcome to the home page using TabItem!</p>

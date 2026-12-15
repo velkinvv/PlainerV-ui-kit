@@ -127,29 +127,29 @@ export const FloatButtonGroup: React.FC<FloatButtonGroupProps> = ({
   const useChildren = partitioned.trigger != null;
   const actionItems = items ?? [];
 
-  const triggerNode = useChildren ? (
-    partitioned.trigger
-  ) : triggerItem != null ? (
-    renderFloatButtonFromItem(
-      {
-        id: triggerItem.id ?? 'float-button-trigger',
-        icon: triggerItem.icon,
-        label: triggerItem.label,
-        ariaLabel: triggerItem.ariaLabel,
-        tooltip: triggerItem.tooltip,
-        badge: triggerItem.badge,
-        href: triggerItem.href,
-        disabled: triggerItem.disabled,
-        onClick: (event) => {
-          triggerItem.onClick?.(event);
-          if (trigger === 'click') {
-            setOpenState(!isOpen);
-          }
-        },
-      },
-      { shape, variant, color, size },
-    )
-  ) : null;
+  const triggerNode = useChildren
+    ? partitioned.trigger
+    : triggerItem != null
+      ? renderFloatButtonFromItem(
+          {
+            id: triggerItem.id ?? 'float-button-trigger',
+            icon: triggerItem.icon,
+            label: triggerItem.label,
+            ariaLabel: triggerItem.ariaLabel,
+            tooltip: triggerItem.tooltip,
+            badge: triggerItem.badge,
+            href: triggerItem.href,
+            disabled: triggerItem.disabled,
+            onClick: (event) => {
+              triggerItem.onClick?.(event);
+              if (trigger === 'click') {
+                setOpenState(!isOpen);
+              }
+            },
+          },
+          { shape, variant, color, size },
+        )
+      : null;
 
   const actionNodes = useChildren
     ? partitioned.actions
@@ -167,7 +167,12 @@ export const FloatButtonGroup: React.FC<FloatButtonGroupProps> = ({
 
   const fan =
     isOpen && actionNodes.length > 0 ? (
-      <FloatButtonFan role="menu" aria-label={ariaLabel} $expandPlacement={expandPlacement} data-expand={expandPlacement}>
+      <FloatButtonFan
+        role="menu"
+        aria-label={ariaLabel}
+        $expandPlacement={expandPlacement}
+        data-expand={expandPlacement}
+      >
         <FloatButtonGroupProvider
           value={{
             inGroup: true,

@@ -95,7 +95,9 @@ export interface ResolveTimePickerDraftOptions {
  * Применяет модификатор и уведомляет `onPickerChange`; возвращает итоговое время пикера.
  * @param options — черновик, колбэки и контекст
  */
-export function resolveTimePickerDraft(options: ResolveTimePickerDraftOptions): TimePickerDraftTimes {
+export function resolveTimePickerDraft(
+  options: ResolveTimePickerDraftOptions,
+): TimePickerDraftTimes {
   const context: TimePickerDraftContext = {
     phase: options.phase,
     range: options.range,

@@ -10,7 +10,6 @@ import {
   useState,
 } from 'react';
 import {
-  Alert,
   Button,
   Card,
   List,
@@ -39,6 +38,7 @@ import { ClientOnly } from './components/ClientOnly';
 import { DocsSearch } from './components/DocsSearch';
 import { VersionSwitcher } from './components/VersionSwitcher';
 import { ArchivedPreview } from './components/ArchivedPreview';
+import { InlineMarkup } from './components/InlineMarkup';
 import { ComponentPreview } from './components/ComponentPreview';
 import { MdxProviders } from './components/MdxComponents';
 import { ComponentStatusBadge } from './components/ComponentStatusBadge';
@@ -147,7 +147,9 @@ const DocsMain = ({ children, className }: { children: ReactNode; className?: st
 };
 
 const defaultLocale =
-  docsVersioning.locales.find((locale) => locale.default)?.id ?? docsVersioning.locales[0]?.id ?? 'ru';
+  docsVersioning.locales.find((locale) => locale.default)?.id ??
+  docsVersioning.locales[0]?.id ??
+  'ru';
 const defaultPlatform = docsVersioning.platforms[0]?.id ?? 'web';
 const defaultVersion = docsVersioning.platforms[0]?.defaultVersionId ?? 'latest';
 const supportedLocales = new Set(docsVersioning.locales.map((locale) => locale.id));
@@ -175,9 +177,7 @@ const resolveRouteState = (params: DocsRouteParams) => {
 
   const versions = resolveVersionIds(platform);
   const isValid =
-    supportedLocales.has(locale) &&
-    supportedPlatforms.has(platform) &&
-    versions.includes(version);
+    supportedLocales.has(locale) && supportedPlatforms.has(platform) && versions.includes(version);
 
   return {
     locale,
@@ -218,13 +218,16 @@ const RouteSwitchers = ({
             value: item.id,
             label: item.label,
           }))}
-          onChange={(nextValue) =>
-            navigate(`/${nextValue}/${platform}/${version}${routeSuffix}`)
-          }
+          onChange={(nextValue) => navigate(`/${nextValue}/${platform}/${version}${routeSuffix}`)}
         />
       </div>
 
-      <VersionSwitcher locale={locale} platform={platform} version={version} routeSuffix={routeSuffix} />
+      <VersionSwitcher
+        locale={locale}
+        platform={platform}
+        version={version}
+        routeSuffix={routeSuffix}
+      />
     </div>
   );
 };
@@ -294,9 +297,8 @@ const DocsSidebar = ({
         {docsManifest.groups.map((group) => {
           const items = group.items
             .map((slug) => docsManifest.components.find((component) => component.slug === slug))
-            .filter(
-              (component): component is (typeof docsManifest.components)[number] =>
-                Boolean(component),
+            .filter((component): component is (typeof docsManifest.components)[number] =>
+              Boolean(component),
             )
             .map((component) => ({
               id: component.slug,
@@ -418,7 +420,9 @@ const ComponentListPage = () => {
             {docsManifest.groups.map((group) => {
               const groupComponents = group.items
                 .map((slug) => components.find((component) => component.slug === slug))
-                .filter((component): component is (typeof components)[number] => Boolean(component));
+                .filter((component): component is (typeof components)[number] =>
+                  Boolean(component),
+                );
 
               if (groupComponents.length === 0) {
                 return null;
@@ -445,9 +449,12 @@ const ComponentListPage = () => {
                                 since={component.since}
                               />
                             </span>
-                            <span className="docs-tile-text">{component.description}</span>
+                            <span className="docs-tile-text">
+                              <InlineMarkup text={component.description} />
+                            </span>
                             <span className="docs-tile-meta">
-                              {component.examples.length} примера · {component.props.items.length} пропсов
+                              {component.examples.length} примера · {component.props.items.length}{' '}
+                              пропсов
                             </span>
                           </span>
                           <span className="docs-tile-arrow" aria-hidden="true">
@@ -484,10 +491,7 @@ const ComponentPage = ({
   const component = docsManifest.components.find((item) => item.slug === params.slug);
   if (!component) {
     return (
-      <Navigate
-        to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}
-        replace
-      />
+      <Navigate to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`} replace />
     );
   }
 
@@ -521,17 +525,15 @@ const ComponentPage = ({
           <h1>{component.name}</h1>
           <ComponentStatusBadge status={component.status} since={component.since} />
         </header>
-        <p>{component.description}</p>
+        <p>
+          <InlineMarkup text={component.description} />
+        </p>
 
         {isArchived ? (
-          <Alert
-            severity="warning"
-            variant="outlined"
-            title={`Архивная версия ${routeState.version}`}
-          >
-            Примеры показаны статичными превью и кодом, Playground и переключатель тем доступны
-            только в актуальной версии.
-          </Alert>
+          <div className="docs-archive-notice" role="note">
+            Архивная версия {routeState.version}: примеры показаны статичными превью и кодом,
+            Playground и переключатель тем доступны только в актуальной версии.
+          </div>
         ) : (
           <ThemeAxisSwitcher
             state={themeAxes}
@@ -568,8 +570,8 @@ const ComponentPage = ({
                   component.slug === 'datagrid'
                     ? 420
                     : component.slug === 'dateinput'
-                    ? 240
-                    : undefined
+                      ? 240
+                      : undefined
                 }
               />
             ),
@@ -635,7 +637,8 @@ const GuidePage = () => {
   const guide = guides.find((item) => item.slug === guideSlug) ?? null;
   const guideIndex = guide ? guides.findIndex((item) => item.slug === guide.slug) : -1;
   const previousGuide = guideIndex > 0 ? guides[guideIndex - 1] : null;
-  const nextGuide = guideIndex >= 0 && guideIndex < guides.length - 1 ? guides[guideIndex + 1] : null;
+  const nextGuide =
+    guideIndex >= 0 && guideIndex < guides.length - 1 ? guides[guideIndex + 1] : null;
 
   // Контент грузим через `lazy`, а не в `useEffect`: пререндер идёт потоковым
   // рендером с `onAllReady`, и только Suspense-граница даёт ему дождаться
@@ -723,7 +726,9 @@ const GuidePage = () => {
   }
 
   if (!guide || !GuideContent) {
-    return <Navigate to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`} replace />;
+    return (
+      <Navigate to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`} replace />
+    );
   }
 
   return (
@@ -737,14 +742,19 @@ const GuidePage = () => {
 
       <DocsMain className="docs-guide-page">
         <nav className="docs-breadcrumbs" aria-label="breadcrumbs">
-          <Link to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}>Материалы</Link>
+          <Link to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}>
+            Материалы
+          </Link>
           <span>/</span>
           <span>Guides</span>
           <span>/</span>
           <span>{guide.title}</span>
         </nav>
 
-        <Link className="docs-back" to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}>
+        <Link
+          className="docs-back"
+          to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}
+        >
           ← Все материалы
         </Link>
 
@@ -782,16 +792,24 @@ const GuidePage = () => {
         {previousGuide || nextGuide ? (
           <section className="docs-guide-pager">
             {previousGuide ? (
-              <Link to={`/${routeState.locale}/${routeState.platform}/${routeState.version}/guides/${previousGuide.slug}`}>
+              <Link
+                to={`/${routeState.locale}/${routeState.platform}/${routeState.version}/guides/${previousGuide.slug}`}
+              >
                 ← {previousGuide.title}
               </Link>
-            ) : <span />}
+            ) : (
+              <span />
+            )}
 
             {nextGuide ? (
-              <Link to={`/${routeState.locale}/${routeState.platform}/${routeState.version}/guides/${nextGuide.slug}`}>
+              <Link
+                to={`/${routeState.locale}/${routeState.platform}/${routeState.version}/guides/${nextGuide.slug}`}
+              >
                 {nextGuide.title} →
               </Link>
-            ) : <span />}
+            ) : (
+              <span />
+            )}
           </section>
         ) : null}
       </DocsMain>
@@ -806,7 +824,9 @@ export const DocsAppContent = ({
   themeAxes: ThemeAxisState;
   onThemeAxesChange: (next: ThemeAxisState) => void;
 }) => (
-  <DocsShell className={`docs-density-${themeAxes.density} docs-radius-${themeAxes.radius} docs-palette-${themeAxes.palette}`}>
+  <DocsShell
+    className={`docs-density-${themeAxes.density} docs-radius-${themeAxes.radius} docs-palette-${themeAxes.palette}`}
+  >
     <DocsToolbar>
       <DocsSearch fallbackLocale={defaultLocale} />
       <Button
@@ -824,17 +844,16 @@ export const DocsAppContent = ({
       <Routes>
         <Route
           path="/"
-          element={<Navigate to={`/${defaultLocale}/${defaultPlatform}/${defaultVersion}`} replace />}
+          element={
+            <Navigate to={`/${defaultLocale}/${defaultPlatform}/${defaultVersion}`} replace />
+          }
         />
         <Route path="/:locale/:platform/:version" element={<ComponentListPage />} />
         <Route
           path="/:locale/:platform/:version/components/:slug"
           element={<ComponentPage themeAxes={themeAxes} onThemeAxesChange={onThemeAxesChange} />}
         />
-        <Route
-          path="/:locale/:platform/:version/guides/:slug"
-          element={<GuidePage />}
-        />
+        <Route path="/:locale/:platform/:version/guides/:slug" element={<GuidePage />} />
       </Routes>
     </MdxProviders>
   </DocsShell>

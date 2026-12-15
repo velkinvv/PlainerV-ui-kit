@@ -264,7 +264,12 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
               </Label>
             ) : null}
             {additionalLabel ? <AdditionalLabel>{additionalLabel}</AdditionalLabel> : null}
-            <TextAreaSkeleton fullWidth={fullWidth} autoWidth={autoWidth} $rows={rows} role="presentation" />
+            <TextAreaSkeleton
+              fullWidth={fullWidth}
+              autoWidth={autoWidth}
+              $rows={rows}
+              role="presentation"
+            />
           </InputControlStack>
         </InputContainer>
       );

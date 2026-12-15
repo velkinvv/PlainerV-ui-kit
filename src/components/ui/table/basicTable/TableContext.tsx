@@ -1,5 +1,10 @@
 ﻿import React, { createContext, useContext } from 'react';
-import type { TableCellVariant, TableColumnColorMap, TableRowColorMap, TableSize } from '@/types/ui';
+import type {
+  TableCellVariant,
+  TableColumnColorMap,
+  TableRowColorMap,
+  TableSize,
+} from '@/types/ui';
 
 /** Секция таблицы: влияет на тег ячеек по умолчанию (`th` в шапке). */
 export type TableSection = 'head' | 'body' | 'footer';
@@ -24,7 +29,7 @@ const TableRootContext = createContext<TableRootContextValue | null>(null);
 const TableSectionContext = createContext<TableSection>('body');
 
 /**
- * ╨Ъ╨╛╨╜╤В╨╡╨║╤Б╤В ╨║╨╛╤А╨╜╨╡╨▓╨╛╨╣ ╤В╨░╨▒╨╗╨╕╤Ж╤Л: ╤А╨░╨╖╨╝╨╡╤А, ╨╖╨╡╨▒╤А╨░, ╨╗╨╕╨┐╨║╨░╤П ╤И╨░╨┐╨║╨░.
+ * Контекст корневой таблицы: размер, зебра, липкая шапка.
  */
 export function TableRootProvider<
   RowColorKey extends string = string,
@@ -51,7 +56,7 @@ export function useTableRootContext<
 }
 
 /**
- * ╨Я╤А╨╛╨▓╨░╨╣╨┤╨╡╤А ╤Б╨╡╨║╤Ж╨╕╨╕ (`thead` / `tbody` / `tfoot`).
+ * Провайдер секции (`thead` / `tbody` / `tfoot`).
  */
 export function TableSectionProvider({
   section,
@@ -64,14 +69,14 @@ export function TableSectionProvider({
 }
 
 /**
- * ╨в╨╡╨║╤Г╤Й╨░╤П ╤Б╨╡╨║╤Ж╨╕╤П ╤В╨░╨▒╨╗╨╕╤Ж╤Л ╨┤╨╗╤П ╨╜╨░╤Б╨╗╨╡╨┤╨╛╨▓╨░╨╜╨╕╤П `th`/`td`.
+ * Текущая секция таблицы для наследования `th`/`td`.
  */
 export function useTableSection(): TableSection {
   return useContext(TableSectionContext);
 }
 
 /**
- * ╨б╨▓╨╛╨┤╨║╨░ ╨┤╨╗╤П `TableCell`: ╤Б╨╡╨║╤Ж╨╕╤П + ╤П╨▓╨╜╤Л╨╣ `variant` ╨╕╨╖ ╨┐╤А╨╛╨┐╤Б╨╛╨▓.
+ * Сводка для `TableCell`: секция + явный `variant` из пропсов.
  */
 export function resolveTableCellVariant(
   section: TableSection,

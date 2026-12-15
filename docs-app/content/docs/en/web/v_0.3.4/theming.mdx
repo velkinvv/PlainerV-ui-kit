@@ -1,0 +1,226 @@
+---
+title: Theming
+description: Theme catalog, ThemeVariant, ThemeColorScheme, mergeTheme and ThemeProvider in v0.3.4
+---
+
+# Theming
+
+The library supports:
+
+- **built-in** appearance variants (`standard`, `glass`, `kidsBoys`, `kidsGirls`) in **light** and **dark** rendering;
+- **any number** of custom themes (brand, "ocean", "midnight", …);
+- **type-safe** switching without string literals in code.
+
+## Three concepts: ThemeVariant, ThemeColorScheme and ThemeMode
+
+|                      | **ThemeVariant**                             | **ThemeColorScheme**                    | **ThemeMode**                                  |
+| -------------------- | -------------------------------------------- | --------------------------------------- | ---------------------------------------------- |
+| Purpose              | **Appearance variant** (standard, glass, …)  | **Token palette** (light / dark base)   | **Id of the active theme** in the catalog      |
+| Examples             | `standard`, `glass`, `kidsBoys`, `kidsGirls` | `LIGHT`, `DARK`                         | `light`, `glassDark`, `kidsBoysLight`, `ocean` |
+| Switching            | `setThemeVariant(ThemeVariant.kidsBoys)`     | `setColorScheme(ThemeColorScheme.DARK)` | `setThemeMode(appThemes.themeMode.ocean)`      |
+| In styled-components | —                                            | `theme.mode === ThemeColorScheme.DARK`  | —                                              |
+
+Built-in themes are **two axes**, not four independent ids:
+
+```
+ThemeVariant (standard | glass | kidsBoys | kidsGirls)  ×  ThemeColorScheme (light | dark)  →  ThemeMode
+```
+
+| variant ↓ / palette → | light            | dark            |
+| --------------------- | ---------------- | --------------- |
+| **standard**          | `light`          | `dark`          |
+| **glass**             | `glassLight`     | `glassDark`     |
+| **kidsBoys**          | `kidsBoysLight`  | `kidsBoysDark`  |
+| **kidsGirls**         | `kidsGirlsLight` | `kidsGirlsDark` |
+
+**Do not confuse:** `setThemeMode(ThemeMode.dark)` always selects the **standard** dark theme. To switch only the palette while keeping kids or glass, use `setColorScheme`. For an exact custom theme, use `setThemeMode`.
+
+## Quick start
+
+```tsx
+import { ThemeProvider, ThemeToggle, ThemeVariantSelector, useTheme } from '@velkinvv/plainerv';
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <ThemeVariantSelector />
+      <ThemeToggle />
+      <YourApp />
+    </ThemeProvider>
+  );
+}
+```
+
+```tsx
+import { ThemeColorScheme, ThemeVariant, useTheme } from '@velkinvv/plainerv';
+
+function ThemeStatus() {
+  const { themeVariant, colorScheme, setThemeVariant, setColorScheme } = useTheme();
+
+  return (
+    <p>
+      Variant: {themeVariant}, palette: {colorScheme}
+      <button type="button" onClick={() => setThemeVariant(ThemeVariant.glass)}>
+        Glass
+      </button>
+      <button type="button" onClick={() => setColorScheme(ThemeColorScheme.DARK)}>
+        Dark
+      </button>
+    </p>
+  );
+}
+```
+
+## Catalog of N themes: `defineThemeCatalog`
+
+```tsx
+import {
+  ThemeProvider,
+  ThemeSelector,
+  defineThemeCatalog,
+  ThemeColorScheme,
+} from '@velkinvv/plainerv';
+
+const appThemes = defineThemeCatalog([
+  { id: 'light', label: 'Light', baseMode: ThemeColorScheme.LIGHT },
+  {
+    id: 'ocean',
+    label: 'Ocean',
+    baseMode: ThemeColorScheme.LIGHT,
+    override: { colors: { primary: '#0284C7', primaryHover: '#0369A1' } },
+  },
+  { id: 'dark', label: 'Dark', baseMode: ThemeColorScheme.DARK },
+] as const);
+
+type AppThemeMode = (typeof appThemes.themeModes)[number];
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider<AppThemeMode>
+      themes={appThemes.catalog}
+      defaultThemeMode={appThemes.themeMode.light}
+    >
+      <ThemeSelector label="Theme" />
+      {children}
+    </ThemeProvider>
+  );
+}
+```
+
+## API `useTheme`
+
+| Field                              | Description                                                             |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `themeMode` / `setThemeMode`       | Active theme (id from the catalog)                                      |
+| `themeVariant` / `setThemeVariant` | Appearance variant (`standard`, `glass`); `undefined` for custom themes |
+| `themeVariants`                    | Variants available in the current catalog                               |
+| `colorScheme` / `setColorScheme`   | Palette (`LIGHT` / `DARK`); keeps the variant                           |
+| `themeModes`                       | List of ids (`readonly`)                                                |
+| `themes`                           | `{ name, label, colorScheme, variant? }[]` for UI                       |
+| `isDarkColorScheme`                | Convenient dark palette check                                           |
+| `cycleTheme()`                     | Next theme in a circle                                                  |
+| `getThemeByMode(id)`               | Full theme object from the catalog                                      |
+
+Deprecated aliases for compatibility: `themeName`, `themeId`, `mode`, `setMode`, `toggle`.
+
+## Storage keys
+
+| Key                      | Value                               |
+| ------------------------ | ----------------------------------- |
+| `plainerv-theme-variant` | `standard` or `glass`               |
+| `plainerv-color-scheme`  | `light` or `dark`                   |
+| `plainerv-theme-id`      | Legacy id (`light`, `glassDark`, …) |
+
+On the first run after an upgrade the legacy `plainerv-theme-id` is split into the two axes.
+
+## Customization without a full catalog
+
+```tsx
+<ThemeProvider
+  themeOverrides={{
+    light: { colors: { primary: '#7C3AED' } },
+    dark: { colors: { primary: '#A78BFA' } },
+  }}
+>
+  {children}
+</ThemeProvider>
+```
+
+Ready-made theme objects through `mergeTheme`:
+
+```tsx
+import { mergeTheme, lightTheme } from '@velkinvv/plainerv';
+
+<ThemeProvider
+  customThemes={{
+    light: mergeTheme(lightTheme, { colors: { primary: '#0D9488' } }),
+  }}
+/>;
+```
+
+`customThemes` takes priority over `themeOverrides` for the same id.
+
+## `mergeTheme` and `useMergeTheme`
+
+Deep merge: missing tokens are taken from the base theme.
+
+```tsx
+import { mergeTheme, lightTheme } from '@velkinvv/plainerv';
+
+const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
+```
+
+```tsx
+import { useMergeTheme } from '@velkinvv/plainerv';
+
+// inside ThemeProvider the base comes from the active catalog theme
+const brandTheme = useMergeTheme({ colors: { border: '#94A3B8' } }, { themeMode: 'ocean' });
+```
+
+The second argument is `UseMergeThemeOptions`: `baseTheme`, `colorScheme`, `themeMode`. Memoize the override object (`useMemo`), otherwise `useMergeTheme` recomputes the theme on every render.
+
+## `ThemeProvider` parameters
+
+| Parameter           | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `themes`            | Catalog `{ [id]: { theme?, override?, baseMode?, variant?, label? } }` |
+| `defaultThemeMode`  | Default id (`light`)                                                   |
+| `initialThemeMode`  | Id on SSR / first render                                               |
+| `storageKey`        | Legacy id key in `localStorage` (default `plainerv-theme-id`)          |
+| `themeOverrides`    | Override for `light` / `dark`                                          |
+| `customThemes`      | Ready-made `light` / `dark`                                            |
+| `initialMode`       | `ThemeColorScheme` → first theme with this palette                     |
+| `applyGlobalStyles` | Global kit styles (default `true`)                                     |
+
+## UI components
+
+| Component                | When to use                                                        |
+| ------------------------ | ------------------------------------------------------------------ |
+| **ThemeVariantSelector** | Switch standard / glass / kidsBoys / kidsGirls (keeps the palette) |
+| **ThemeToggle**          | Switch light ↔ dark (keeps the variant)                            |
+| **ThemeSelector**        | Select for 3+ custom ids in the catalog                            |
+
+The recommended pair for built-in themes is **ThemeVariantSelector** + **ThemeToggle**.
+
+## Package exports
+
+- `ThemeProvider`, `useTheme`, `ThemeToggle`, `ThemeVariantSelector`, `ThemeSelector`
+- `defineThemeCatalog`, `mergeTheme`, `useMergeTheme`
+- `ThemeMode`, `ThemeVariant`, `ThemeColorScheme`, `lightTheme`, `darkTheme`, `glassLightTheme`, `glassDarkTheme`, `kidsBoysLightTheme`, `kidsBoysDarkTheme`, `kidsGirlsLightTheme`, `kidsGirlsDarkTheme`, `kidsLightTheme`, `kidsDarkTheme`
+- `resolveBuiltinThemeMode`, `parseThemeModeToAxes`, `themeVariantLabels`
+- types: `ThemeOverride`, `ThemeCatalog`, `DefinedThemeCatalog`
+
+## Practical guidance
+
+- one `ThemeProvider` per application;
+- for built-in themes use `setThemeVariant` + `setColorScheme` rather than `setThemeMode(ThemeMode.glassDark)`;
+- for branding add themes to the catalog with a `variant` field instead of nesting providers;
+- in styled-components read the **palette** (`ThemeColorScheme`) and switch variant and palette through the new API;
+- memoize the override object passed to `useMergeTheme`.
+
+## See also
+
+- [README](/docs/en/web/v_0.3.4/guides/readme)
+- [Hooks](/docs/en/web/v_0.3.4/guides/hooks)
+- [Card](/docs/en/web/v_0.3.4/components/card)
+- [Layout](/docs/en/web/v_0.3.4/components/layout)

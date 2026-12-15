@@ -19,10 +19,7 @@ import { CarouselSlideOverlayPlacement } from '../types/ui';
 describe('carouselSlideOverlayPanelHandlers', () => {
   it('splitCarouselSlideChildren отделяет OverlayPanel от контента и зон', () => {
     const slideChildren = [
-      React.createElement(
-        { displayName: 'CarouselImage' },
-        { src: 'image.jpg', alt: 'Фото' },
-      ),
+      React.createElement({ displayName: 'CarouselImage' }, { src: 'image.jpg', alt: 'Фото' }),
       React.createElement(
         { displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME },
         { placement: CarouselSlideOverlayPanelPlacement.BOTTOM },
@@ -44,11 +41,7 @@ describe('carouselSlideOverlayPanelHandlers', () => {
 
   it('extractCarouselSlideOverlayPanels возвращает только панели', () => {
     const slideChildren = [
-      React.createElement(
-        { displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME },
-        {},
-        'Панель',
-      ),
+      React.createElement({ displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME }, {}, 'Панель'),
       React.createElement('span', null, 'Контент'),
     ];
 
@@ -63,10 +56,7 @@ describe('carouselSlideOverlayPanelHandlers', () => {
 
   it('resolveCarouselSlideOverlayPanelGradient подбирает дефолт по placement', () => {
     expect(
-      resolveCarouselSlideOverlayPanelGradient(
-        undefined,
-        CarouselSlideOverlayPanelPlacement.TOP,
-      ),
+      resolveCarouselSlideOverlayPanelGradient(undefined, CarouselSlideOverlayPanelPlacement.TOP),
     ).toBe(CarouselSlideOverlayPanelGradient.TOP);
 
     expect(

@@ -133,7 +133,7 @@ export function getCarouselParallaxLayerTransform(
   motionIndex: number,
   viewportPrimarySize: number,
   parallaxRatio: number,
-  orientation: CarouselOrientation = CarouselOrientation.HORIZONTAL,
+  _orientation: CarouselOrientation = CarouselOrientation.HORIZONTAL,
 ): CarouselParallaxLayerTransform {
   const displacementPx = getCarouselSlideDisplacementPx(
     slideIndex,

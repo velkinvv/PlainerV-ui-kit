@@ -1,9 +1,6 @@
 import type { Meta } from '@storybook/react';
-import { Sidemenu } from './Sidemenu';
-import legacyMeta, {
-  DynamicHeight,
-  DynamicHeightRemoveSelected,
-} from './Sidemenu.stories.legacy';
+import type { Sidemenu } from './Sidemenu';
+import legacyMeta, { DynamicHeight, DynamicHeightRemoveSelected } from './Sidemenu.stories.legacy';
 
 const meta: Meta<typeof Sidemenu> = {
   ...(legacyMeta as Meta<typeof Sidemenu>),

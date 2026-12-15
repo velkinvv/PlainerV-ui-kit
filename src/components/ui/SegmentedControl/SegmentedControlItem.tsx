@@ -52,10 +52,7 @@ export const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedContro
   ) => {
     const groupContext = useSegmentedControlContext();
     const theme = useTheme();
-    const standaloneAccent = useMemo(
-      () => resolveControlAccentColors(theme, 'primary'),
-      [theme],
-    );
+    const standaloneAccent = useMemo(() => resolveControlAccentColors(theme, 'primary'), [theme]);
     const accentColor = groupContext?.accentColor ?? standaloneAccent.checked;
     const focusRingColor = groupContext?.accentFocusRingColor ?? standaloneAccent.focusRing;
     const generatedId = useId();
@@ -97,9 +94,7 @@ export const SegmentedControlItem = forwardRef<HTMLInputElement, SegmentedContro
           name={groupContext?.name}
           value={value}
           checked={isInsideGroup || checkedProp !== undefined ? checked : undefined}
-          defaultChecked={
-            isInsideGroup || checkedProp !== undefined ? undefined : defaultChecked
-          }
+          defaultChecked={isInsideGroup || checkedProp !== undefined ? undefined : defaultChecked}
           disabled={isDisabled}
           onChange={handleChange}
         />

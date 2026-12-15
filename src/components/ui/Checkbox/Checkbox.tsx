@@ -98,10 +98,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     ref,
   ) => {
     const theme = useTheme();
-    const accentColors = useMemo(
-      () => resolveControlAccentColors(theme, color),
-      [color, theme],
-    );
+    const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
     const checkboxIdStable = useId();
     const checkboxDomId = idProp ?? checkboxIdStable;
     const checkboxErrorDomIdentifier = useId();

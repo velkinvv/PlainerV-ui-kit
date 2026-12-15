@@ -1,6 +1,9 @@
 ﻿import styled, { css } from 'styled-components';
 import { createStyledShouldForwardProp } from '../../../../handlers/styledComponentHandlers';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../../handlers/overlayPanelShadowHandlers';
 import { getInputFieldWidthCss } from '../../../../handlers/inputFieldLayoutHandlers';
 import { BorderRadiusHandler, TransitionHandler } from '../../../../handlers/uiHandlers';
 import { Size } from '../../../../types/sizes';

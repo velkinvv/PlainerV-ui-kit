@@ -6,13 +6,7 @@ import { Icon } from '../Icon/Icon';
 import { useTreeContext } from './TreeContext';
 import { TreeNodeControl } from './TreeNodeControl';
 import { wrapTreeItemOverlays } from './TreeItemOverlays';
-import {
-  TreeChevronButton,
-  TreeIconSlot,
-  TreeLabel,
-  TreeNodeList,
-  TreeRow,
-} from './Tree.style';
+import { TreeChevronButton, TreeIconSlot, TreeLabel, TreeNodeList, TreeRow } from './Tree.style';
 import { getTreeGeometry } from './handlers';
 
 type TreeItemViewProps = {
@@ -65,8 +59,7 @@ const TreeItemView = ({ item, level }: TreeItemViewProps) => {
   const isFocused = focusedId === item.id;
   const isDropTarget = dropTargetId === item.id;
   const itemDraggable = treeDraggable && item.draggable !== false && !isDisabled;
-  const controlAriaLabel =
-    typeof item.label === 'string' ? item.label : `Узел ${item.id}`;
+  const controlAriaLabel = typeof item.label === 'string' ? item.label : `Узел ${item.id}`;
 
   useEffect(() => {
     if (isFocused) {

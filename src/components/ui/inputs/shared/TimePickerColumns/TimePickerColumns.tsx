@@ -93,10 +93,7 @@ export const TimePickerColumns: React.FC<TimePickerColumnsProps> = ({
     [disabledSeconds, disabledTimes, timeFormat],
   );
 
-  const handleTimePartClick = (
-    partType: 'hour' | 'minute' | 'second',
-    partValue: number,
-  ) => {
+  const handleTimePartClick = (partType: 'hour' | 'minute' | 'second', partValue: number) => {
     let nextTime: Date;
 
     if (partType === 'hour') {

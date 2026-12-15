@@ -23,14 +23,14 @@
 </Accordion>
 ```
 
-| Проп | Описание |
-|------|----------|
-| `allowMultiple` | Несколько открытых секций одновременно |
-| `autoClose` | Закрывать остальные при открытии новой (приоритет над `allowMultiple`) |
-| `defaultOpen` | Открыта ли секция по умолчанию |
-| `firstItemBorderRadius` | Скругление верхних углов первого `Accordion.Item` (по умолчанию `true`) |
-| `lastItemBorderRadius` | Скругление нижних углов последнего `Accordion.Item` (по умолчанию `true`) |
-| `onChange` | Колбэк `(isOpen: boolean) => void` |
+| Проп                    | Описание                                                                  |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `allowMultiple`         | Несколько открытых секций одновременно                                    |
+| `autoClose`             | Закрывать остальные при открытии новой (приоритет над `allowMultiple`)    |
+| `defaultOpen`           | Открыта ли секция по умолчанию                                            |
+| `firstItemBorderRadius` | Скругление верхних углов первого `Accordion.Item` (по умолчанию `true`)   |
+| `lastItemBorderRadius`  | Скругление нижних углов последнего `Accordion.Item` (по умолчанию `true`) |
+| `onChange`              | Колбэк `(isOpen: boolean) => void`                                        |
 
 ### Accordion.Item
 
@@ -41,9 +41,9 @@
 </Accordion.Item>
 ```
 
-| Проп | Описание |
-|------|----------|
-| `value` | Уникальный id секции |
+| Проп       | Описание                                                     |
+| ---------- | ------------------------------------------------------------ |
+| `value`    | Уникальный id секции                                         |
 | `position` | `start` / `center` / `last` — радиусы и разделители в группе |
 
 ### Скругления первого и последнего элемента
@@ -88,12 +88,12 @@
 
 ## Файлы
 
-| Файл | Назначение |
-|------|------------|
-| `Accordion.tsx` | Логика и подкомпоненты |
-| `Accordion.style.ts` | Стили, glass-токены, скругления |
-| `accordionGlassHandlers.ts` | Glass-палитра |
-| `themes/accordion/` | Базовые темы light / dark |
-| `themes/glass/glassAccordionVariants.ts` | Glass override |
-| `Accordion.stories.tsx` | Storybook |
-| `storyDocs/uiKitDocs.ts` → `DOC_ACCORDION` | Документация UI Kit |
+| Файл                                       | Назначение                      |
+| ------------------------------------------ | ------------------------------- |
+| `Accordion.tsx`                            | Логика и подкомпоненты          |
+| `Accordion.style.ts`                       | Стили, glass-токены, скругления |
+| `accordionGlassHandlers.ts`                | Glass-палитра                   |
+| `themes/accordion/`                        | Базовые темы light / dark       |
+| `themes/glass/glassAccordionVariants.ts`   | Glass override                  |
+| `Accordion.stories.tsx`                    | Storybook                       |
+| `storyDocs/uiKitDocs.ts` → `DOC_ACCORDION` | Документация UI Kit             |

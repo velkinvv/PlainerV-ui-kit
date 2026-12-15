@@ -1,8 +1,5 @@
 import { CarouselOrientation } from '../types/ui';
-import {
-  getNextCarouselIndex,
-  getPreviousCarouselIndex,
-} from './carouselNavigationHandlers';
+import { getNextCarouselIndex, getPreviousCarouselIndex } from './carouselNavigationHandlers';
 import { isCarouselVerticalOrientation } from './carouselOrientationHandlers';
 
 /** Доля ширины/высоты viewport для переключения слайда при отпускании */
@@ -124,9 +121,7 @@ export function appendCarouselPointerVelocitySample(
  * Вычисляет скорость pointer по основной оси (px/ms).
  * @param samples — сэмплы координат
  */
-export function calculateCarouselPointerVelocity(
-  samples: CarouselPointerVelocitySample[],
-): number {
+export function calculateCarouselPointerVelocity(samples: CarouselPointerVelocitySample[]): number {
   if (samples.length < 2) {
     return 0;
   }

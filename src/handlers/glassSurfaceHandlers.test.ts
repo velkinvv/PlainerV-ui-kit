@@ -1,4 +1,4 @@
-import { ThemeColorScheme, ThemeMode } from '../types/theme';
+import { ThemeColorScheme } from '../types/theme';
 import { glassDarkTheme, glassLightTheme } from '../themes/themes';
 import { isGlassColorScheme } from './glassSurfaceHandlers';
 

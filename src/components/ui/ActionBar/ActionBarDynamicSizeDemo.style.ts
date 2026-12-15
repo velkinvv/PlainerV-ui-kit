@@ -69,8 +69,7 @@ export const ActionBarDynamicSizeDemoButton = styled.button<{ $active?: boolean 
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid
-    ${({ theme, $active }) =>
-      $active ? theme.colors.primary : theme.colors.borderSecondary};
+    ${({ theme, $active }) => ($active ? theme.colors.primary : theme.colors.borderSecondary)};
   background: ${({ theme, $active }) =>
     $active ? theme.colors.backgroundSecondary : theme.colors.background};
   color: ${({ theme, $active }) => ($active ? theme.colors.primary : theme.colors.text)};

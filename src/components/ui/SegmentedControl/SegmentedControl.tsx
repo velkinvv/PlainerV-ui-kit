@@ -7,10 +7,7 @@ import { resolveControlAccentColors } from '../../../handlers/controlAccentColor
 import { SegmentedControlProvider } from './SegmentedControlContext';
 import { SegmentedControlRoot } from './SegmentedControl.style';
 import { SegmentedControlItem } from './SegmentedControlItem';
-import {
-  getNextSegmentedControlValue,
-  getSegmentedControlGeometry,
-} from './handlers';
+import { getNextSegmentedControlValue, getSegmentedControlGeometry } from './handlers';
 
 type SegmentedControlComponent = React.ForwardRefExoticComponent<
   SegmentedControlProps & React.RefAttributes<HTMLFieldSetElement>
@@ -55,10 +52,7 @@ const SegmentedControlBase = forwardRef<HTMLFieldSetElement, SegmentedControlPro
     ref,
   ) => {
     const theme = useTheme();
-    const accentColors = useMemo(
-      () => resolveControlAccentColors(theme, color),
-      [color, theme],
-    );
+    const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
     const generatedName = useId();
     const name = nameProp ?? `segmented-control-${generatedName}`;
     const isValueControlled = valueProp !== undefined;
@@ -73,11 +67,7 @@ const SegmentedControlBase = forwardRef<HTMLFieldSetElement, SegmentedControlPro
     );
 
     const onSegmentChange = useCallback(
-      (
-        segmentValue: string,
-        nextChecked: boolean,
-        event: React.ChangeEvent<HTMLInputElement>,
-      ) => {
+      (segmentValue: string, nextChecked: boolean, event: React.ChangeEvent<HTMLInputElement>) => {
         const nextValue = getNextSegmentedControlValue(
           selectionMode,
           selectedValue,

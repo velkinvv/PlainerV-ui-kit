@@ -75,9 +75,7 @@ export function shouldIgnoreCarouselSwipePointerTarget(target: EventTarget | nul
     return false;
   }
 
-  return Boolean(
-    target.closest('button, a, input, textarea, select, [data-carousel-control]'),
-  );
+  return Boolean(target.closest('button, a, input, textarea, select, [data-carousel-control]'));
 }
 
 /**

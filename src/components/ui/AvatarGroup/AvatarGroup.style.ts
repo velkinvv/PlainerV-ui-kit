@@ -2,7 +2,10 @@ import styled, { css } from 'styled-components';
 import { motion } from 'framer-motion';
 import { AvatarGroupVariant } from '../../../types/ui';
 import { Size } from '../../../types/sizes';
-import { avatarOuterRingBoxShadow, avatarBorderToInsetBoxShadow } from '@/handlers/avatarBorderHandlers';
+import {
+  avatarOuterRingBoxShadow,
+  avatarBorderToInsetBoxShadow,
+} from '@/handlers/avatarBorderHandlers';
 
 /**
  * Контейнер группы аватаров
@@ -11,9 +14,9 @@ import { avatarOuterRingBoxShadow, avatarBorderToInsetBoxShadow } from '@/handle
  * @param spacing - отступ между аватарами (для row варианта)
  */
 export const AvatarGroupContainer = styled.div<{
-  variant?: AvatarGroupVariant;
-  size?: Size;
-  spacing?: number;
+  $variant?: AvatarGroupVariant;
+  $size?: Size;
+  $spacing?: number;
 }>`
   display: flex;
   align-items: center;
@@ -21,12 +24,11 @@ export const AvatarGroupContainer = styled.div<{
   position: relative;
   line-height: 0; /* Убираем влияние line-height на выравнивание */
 
-  ${({ variant, size, spacing, theme }) => {
-    const avatarSize = theme.avatars.sizes[size || Size.MD];
+  ${({ $variant, $size, $spacing, theme }) => {
+    const avatarSize = theme.avatars.sizes[$size || Size.MD];
     const groupTheme = theme.avatarGroups;
-    const resolvedSize = size || Size.MD;
-    const ringColor =
-      groupTheme.avatarBorder?.color || theme.cards.variants.elevated.background;
+    const resolvedSize = $size || Size.MD;
+    const ringColor = groupTheme.avatarBorder?.color || theme.cards.variants.elevated.background;
     const outerRing = avatarOuterRingBoxShadow(
       groupTheme.sizes[resolvedSize].borderWidth,
       ringColor,
@@ -48,7 +50,7 @@ export const AvatarGroupContainer = styled.div<{
           }
         `;
 
-    if (variant === AvatarGroupVariant.STACK) {
+    if ($variant === AvatarGroupVariant.STACK) {
       return css`
         /* Для stack варианта аватары накладываются друг на друга */
         .ui-avatar-wrapper {
@@ -97,9 +99,9 @@ export const AvatarGroupContainer = styled.div<{
           }
         }
       `;
-    } else if (variant === AvatarGroupVariant.ROW) {
+    } else if ($variant === AvatarGroupVariant.ROW) {
       // Для row варианта аватары выстраиваются в ряд
-      const margin = spacing !== undefined ? spacing : 8;
+      const margin = $spacing !== undefined ? $spacing : 8;
       return css`
         gap: ${margin}px;
 
@@ -140,8 +142,8 @@ export const AvatarGroupContainer = styled.div<{
  * @param variant - вариант отображения
  */
 export const AvatarCounter = styled(motion.div)<{
-  size?: Size;
-  variant?: AvatarGroupVariant;
+  $size?: Size;
+  $variant?: AvatarGroupVariant;
 }>`
   display: flex;
   align-items: center;
@@ -156,11 +158,11 @@ export const AvatarCounter = styled(motion.div)<{
   transition: ${({ theme }) => theme.avatarGroups.counter.transition};
   flex-shrink: ${({ theme }) => theme.avatarGroups.settings.flexShrink};
 
-  ${({ theme, size = Size.MD }) => {
+  ${({ theme, $size = Size.MD }) => {
     const ringColor =
       theme.avatarGroups.avatarBorder.color || theme.cards.variants.elevated.background;
     const outerRing = avatarOuterRingBoxShadow(
-      theme.avatarGroups.sizes[size].borderWidth,
+      theme.avatarGroups.sizes[$size].borderWidth,
       ringColor,
     );
     const counterBorder = theme.avatarGroups.counter.border;
@@ -185,24 +187,24 @@ export const AvatarCounter = styled(motion.div)<{
       : '';
   }}
 
-  ${({ theme, size = Size.MD }) => {
-    const avatarSize = theme.avatars.sizes[size];
+  ${({ theme, $size = Size.MD }) => {
+    const avatarSize = theme.avatars.sizes[$size];
     return css`
       width: ${avatarSize.width};
       height: ${avatarSize.height};
-      font-size: ${theme.avatarGroups.sizes[size].fontSize};
-      line-height: ${theme.avatarGroups.sizes[size].lineHeight};
+      font-size: ${theme.avatarGroups.sizes[$size].fontSize};
+      line-height: ${theme.avatarGroups.sizes[$size].lineHeight};
     `;
   }}
 
-  ${({ variant, theme }) => {
-    if (variant === AvatarGroupVariant.STACK) {
+  ${({ $variant, theme }) => {
+    if ($variant === AvatarGroupVariant.STACK) {
       return css`
         margin-left: ${theme.avatarGroups.variants.stack.marginLeft};
         z-index: ${theme.avatarGroups.variants.stack.zIndex.max +
         1}; /* Счетчик поверх всех аватаров */
       `;
-    } else if (variant === AvatarGroupVariant.GRID) {
+    } else if ($variant === AvatarGroupVariant.GRID) {
       return css`
         /* Для grid варианта убираем отступ, чтобы счетчик был в сетке */
         margin: 0;

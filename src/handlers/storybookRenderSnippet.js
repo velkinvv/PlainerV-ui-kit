@@ -62,7 +62,7 @@ const extractArrowRenderJsx = (source) => {
   return fragment.length > 0 ? fragment : null;
 };
 
-export const extractCodeFromRenderText = (renderText) => {
+const extractCodeFromRenderText = (renderText) => {
   const source = renderText.trim();
 
   return (
@@ -76,3 +76,5 @@ export const extractCodeFromRenderText = (renderText) => {
     source
   );
 };
+
+module.exports = { extractCodeFromRenderText };

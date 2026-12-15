@@ -7,7 +7,7 @@ import type {
   TreeSelectionControl,
   TreeSelectionMode,
 } from '../../../types/ui';
-import { Size } from '../../../types/sizes';
+import type { Size } from '../../../types/sizes';
 
 /** Значение контекста Tree */
 export type TreeContextValue = {
@@ -40,17 +40,11 @@ export type TreeContextValue = {
   ) => void;
   canDropItem: (args: TreeCanDropArgs) => boolean;
   beginDrag: (event: React.DragEvent<HTMLElement>, itemId: string) => void;
-  updateDropTarget: (
-    event: React.DragEvent<HTMLElement>,
-    targetId: string,
-  ) => void;
+  updateDropTarget: (event: React.DragEvent<HTMLElement>, targetId: string) => void;
   clearDropTarget: () => void;
   completeDrop: (event: React.DragEvent<HTMLElement>, targetId: string) => void;
   handleExternalDragOver: (event: React.DragEvent<HTMLElement>) => void;
-  handleExternalDrop: (
-    event: React.DragEvent<HTMLElement>,
-    targetId: string | null,
-  ) => void;
+  handleExternalDrop: (event: React.DragEvent<HTMLElement>, targetId: string | null) => void;
 };
 
 const TreeContext = createContext<TreeContextValue | null>(null);

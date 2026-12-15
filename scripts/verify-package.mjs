@@ -14,6 +14,7 @@ const requiredArtifactRelativePaths = [
   'styles.css',
   'styles/fonts.css',
   'styles/fonts/montserrat/Montserrat-Regular.ttf',
+  'styles/fonts/montserrat/Montserrat-Regular.woff2',
   'vite/index.js',
   'vite/index.d.ts',
   'vite/plainervVite.js',
@@ -83,6 +84,45 @@ async function verifyRequiredArtifacts() {
 /**
  * В dist/vite относительные импорты должны содержать .js — иначе Node ESM (vite.config) падает на Windows.
  */
+/**
+ * url() в styles.css и styles/fonts.css должны вести на существующие файлы
+ * внутри пакета: путь '../variables/fonts/...' выводил за пределы dist,
+ * и браузер получал 404 на шрифты.
+ */
+async function verifyCssRelativeUrls() {
+  const cssArtifactRelativePaths = ['styles.css', 'styles/fonts.css'];
+  const brokenUrlMessages = [];
+  const cssUrlPattern = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+  const absoluteUrlPattern = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
+
+  for (const cssRelativePath of cssArtifactRelativePaths) {
+    const cssAbsolutePath = path.join(distDirectoryPath, cssRelativePath);
+    const cssContent = await readFile(cssAbsolutePath, 'utf8');
+
+    for (const match of cssContent.matchAll(cssUrlPattern)) {
+      const url = match[2].trim();
+
+      if (!url || absoluteUrlPattern.test(url)) {
+        continue;
+      }
+
+      const urlPath = url.split(/[?#]/)[0];
+      const targetFilePath = path.resolve(path.dirname(cssAbsolutePath), urlPath);
+      const hasTargetFile = await fileExists(targetFilePath);
+
+      if (!hasTargetFile) {
+        brokenUrlMessages.push(`${cssRelativePath} -> ${url}`);
+      }
+    }
+  }
+
+  if (brokenUrlMessages.length === 0) {
+    return;
+  }
+
+  throw new Error(`Битые url() в CSS пакета: ${brokenUrlMessages.join('; ')}`);
+}
+
 async function verifyViteDistNodeEsmImports() {
   const viteJavaScriptFilePaths = await collectJavaScriptFilePaths(viteDistDirectoryPath);
   const invalidImportMessages = [];
@@ -116,9 +156,7 @@ async function verifyViteDistNodeEsmImports() {
     return;
   }
 
-  throw new Error(
-    `Некорректные ESM-импорты в dist/vite: ${invalidImportMessages.join('; ')}`,
-  );
+  throw new Error(`Некорректные ESM-импорты в dist/vite: ${invalidImportMessages.join('; ')}`);
 }
 
 async function verifyNoMissingRelativeImports() {
@@ -161,9 +199,7 @@ async function verifyNoMissingRelativeImports() {
     return;
   }
 
-  throw new Error(
-    `Найдены битые относительные импорты в dist: ${brokenImportMessages.join('; ')}`,
-  );
+  throw new Error(`Найдены битые относительные импорты в dist: ${brokenImportMessages.join('; ')}`);
 }
 
 /** ESM entry с диреективой use client для Next.js App Router. */
@@ -172,10 +208,7 @@ async function verifyEsmClientDirective() {
   const esmEntryContent = await readFile(esmEntryPath, 'utf8');
   const trimmedContent = esmEntryContent.trimStart();
 
-  if (
-    !trimmedContent.startsWith("'use client';") &&
-    !trimmedContent.startsWith('"use client";')
-  ) {
+  if (!trimmedContent.startsWith("'use client';") && !trimmedContent.startsWith('"use client";')) {
     throw new Error(
       'dist/index.esm.js должен начинаться с директивы use client (Next.js App Router)',
     );
@@ -226,7 +259,9 @@ async function verifyPublishReadme() {
   const hasReadmeFile = await fileExists(readmePath);
 
   if (!hasReadmeFile) {
-    throw new Error('Отсутствует README.md в корне пакета — npm покажет «This package does not have a README»');
+    throw new Error(
+      'Отсутствует README.md в корне пакета — npm покажет «This package does not have a README»',
+    );
   }
 
   const readmeContent = await readFile(readmePath, 'utf8');
@@ -262,6 +297,7 @@ async function runPackageVerification() {
   await verifyPublishReadme();
   await verifyPackageExports();
   await verifyRequiredArtifacts();
+  await verifyCssRelativeUrls();
   await verifyViteDistNodeEsmImports();
   await verifyNoMissingRelativeImports();
   await verifyEsmClientDirective();

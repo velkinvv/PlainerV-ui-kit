@@ -38,8 +38,7 @@ function getPaginationGlassSurfacePalette(
     barBorder: `1px solid ${borderSecondary}`,
     itemHoverBackground,
     activePageBackground: (accentColor) => withHexAlpha(accentColor, ACTIVE_PAGE_ALPHA),
-    activePageHoverBackground: (accentColor) =>
-      withHexAlpha(accentColor, ACTIVE_PAGE_HOVER_ALPHA),
+    activePageHoverBackground: (accentColor) => withHexAlpha(accentColor, ACTIVE_PAGE_HOVER_ALPHA),
     activePageRing: (accentColor) =>
       `0 0 0 1px ${withHexAlpha(accentColor, Math.min(ACTIVE_PAGE_ALPHA + 0.12, 1))}`,
     activePageGlow: (accentColor) => `0 4px 14px ${withHexAlpha(accentColor, 0.32)}`,

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Progress } from './Progress';
+import type { Progress } from './Progress';
 import legacyMeta, {
   CustomColors,
   CustomStyling,

@@ -63,7 +63,9 @@ function resolveFloatingMenuDemoItemLabel(itemId: string): string {
 }
 
 /** Placement по умолчанию для ориентации */
-function resolveFloatingMenuDemoPlacement(orientation: FloatingMenuOrientation): FloatingMenuPlacement {
+function resolveFloatingMenuDemoPlacement(
+  orientation: FloatingMenuOrientation,
+): FloatingMenuPlacement {
   return orientation === FloatingMenuOrientation.VERTICAL
     ? FloatingMenuPlacement.LEFT_CENTER
     : FloatingMenuPlacement.BOTTOM_CENTER;
@@ -196,7 +198,11 @@ export const FloatingMenuDynamicSizeDemo: React.FC<FloatingMenuDynamicSizeDemoPr
       </FloatingMenuDynamicSizeDemoOrientationToggle>
 
       <FloatingMenuDynamicSizeDemoControls>
-        <FloatingMenuDynamicSizeDemoButton type="button" onClick={handleAddItem} disabled={!canAddItem}>
+        <FloatingMenuDynamicSizeDemoButton
+          type="button"
+          onClick={handleAddItem}
+          disabled={!canAddItem}
+        >
           {addButtonLabel}
         </FloatingMenuDynamicSizeDemoButton>
         <FloatingMenuDynamicSizeDemoButton

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Progress } from './Progress';
+import type { Progress } from './Progress';
 import legacyMeta, {
   Circular,
   CircularWithCheckmark,
@@ -15,10 +15,4 @@ const meta: Meta<typeof Progress> = {
 
 export default meta;
 
-export {
-  Circular,
-  CircularWithCheckmark,
-  CircularWithInfo,
-  IndeterminateCircular,
-  WithGradient,
-};
+export { Circular, CircularWithCheckmark, CircularWithInfo, IndeterminateCircular, WithGradient };

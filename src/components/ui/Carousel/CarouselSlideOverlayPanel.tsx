@@ -32,7 +32,9 @@ export const CarouselSlideOverlayPanelTitle: React.FC<CarouselSlideOverlayPanelT
   children,
   className,
 }) => (
-  <CarouselSlideOverlayPanelTitleRoot className={clsx('ui-carousel-overlay-panel-title', className)}>
+  <CarouselSlideOverlayPanelTitleRoot
+    className={clsx('ui-carousel-overlay-panel-title', className)}
+  >
     {children}
   </CarouselSlideOverlayPanelTitleRoot>
 );

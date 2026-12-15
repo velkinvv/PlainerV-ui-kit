@@ -113,7 +113,8 @@ const meta: Meta<typeof Tabs> = {
     },
     color: {
       control: 'text',
-      description: 'Акцент активной вкладки / индикатора / focus-ring (ControlColor или CSS, default primary)',
+      description:
+        'Акцент активной вкладки / индикатора / focus-ring (ControlColor или CSS, default primary)',
       table: { type: { summary: 'ControlColor | string' } },
     },
     onChange: {

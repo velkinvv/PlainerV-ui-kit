@@ -1,4 +1,5 @@
 import { Size, Table, TableBody, TableCell, TableHead, TableRow, Tag } from '@velkinvv/plainerv';
+import { InlineMarkup } from './InlineMarkup';
 
 type PropItem = {
   name: string;
@@ -56,7 +57,9 @@ export const PropsTable = ({ items }: PropsTableProps) => {
               <TableCell>
                 <code>{item.defaultValue || '—'}</code>
               </TableCell>
-              <TableCell>{item.description || '—'}</TableCell>
+              <TableCell>
+                <InlineMarkup text={item.description || '—'} />
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

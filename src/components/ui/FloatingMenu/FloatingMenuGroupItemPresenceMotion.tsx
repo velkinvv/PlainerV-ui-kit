@@ -3,10 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import { getFloatingMenuItemPresenceMotionProps } from '@/handlers/floatingMenuItemPresenceHandlers';
 import { measureFloatingMenuItemSizePx } from '@/handlers/floatingMenuItemMeasureHandlers';
 import { useFloatingMenuRootContext } from './FloatingMenuContext';
-import {
-  FloatingMenuGroupItemPresence,
-  FloatingMenuGroupItemRoot,
-} from './FloatingMenu.style';
+import { FloatingMenuGroupItemPresence, FloatingMenuGroupItemRoot } from './FloatingMenu.style';
 
 /** Пропсы анимированного пункта группы */
 export type FloatingMenuGroupItemPresenceMotionProps = {

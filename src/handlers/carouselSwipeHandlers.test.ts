@@ -18,10 +18,16 @@ describe('carouselSwipeHandlers', () => {
 
   it('getCarouselPointerPrimaryCoordinate выбирает ось', () => {
     expect(
-      getCarouselPointerPrimaryCoordinate({ clientX: 10, clientY: 40 }, CarouselOrientation.HORIZONTAL),
+      getCarouselPointerPrimaryCoordinate(
+        { clientX: 10, clientY: 40 },
+        CarouselOrientation.HORIZONTAL,
+      ),
     ).toBe(10);
     expect(
-      getCarouselPointerPrimaryCoordinate({ clientX: 10, clientY: 40 }, CarouselOrientation.VERTICAL),
+      getCarouselPointerPrimaryCoordinate(
+        { clientX: 10, clientY: 40 },
+        CarouselOrientation.VERTICAL,
+      ),
     ).toBe(40);
   });
 

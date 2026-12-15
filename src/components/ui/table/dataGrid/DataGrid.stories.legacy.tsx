@@ -1673,8 +1673,8 @@ export const StickyCardHeaderSm: Story = {
   render: () => (
     <DataGridStoryBlock>
       <DataGridStoryHint>
-        Без внутреннего скролла: шапка не должна «съедать» первую строку, линия под заголовками колонок
-        читается на белом фоне `card`.
+        Без внутреннего скролла: шапка не должна «съедать» первую строку, линия под заголовками
+        колонок читается на белом фоне `card`.
       </DataGridStoryHint>
       <DataGrid<DataGridStoryDemoRow>
         tableId="story-data-grid-sticky-card-sm"
@@ -1706,8 +1706,8 @@ export const StickyCardHeaderSmToolbar: Story = {
   render: () => (
     <DataGridStoryBlock>
       <DataGridStoryHint>
-        Панель `headerToolbar` и заголовки колонок липнут отдельно; первая запись остаётся под шапкой с
-        видимым разделителем.
+        Панель `headerToolbar` и заголовки колонок липнут отдельно; первая запись остаётся под
+        шапкой с видимым разделителем.
       </DataGridStoryHint>
       <DataGrid<DataGridStoryDemoRow>
         tableId="story-data-grid-sticky-card-sm-toolbar"
@@ -2273,17 +2273,22 @@ export const RowBackgroundByRowColor: Story = {
     type StoryRow = DataGridRowWithColors<DataGridStoryDemoRow, StoryRowColorKey>;
 
     const rowColorMap: TableRowColorMap<StoryRowColorKey> = {
-      danger: (colors) =>
-        `color-mix(in srgb, ${colors.danger} 14%, ${colors.backgroundSecondary})`,
+      danger: (colors) => `color-mix(in srgb, ${colors.danger} 14%, ${colors.backgroundSecondary})`,
       success: (colors) =>
         `color-mix(in srgb, ${colors.success} 14%, ${colors.backgroundSecondary})`,
     };
 
-    const rowsWithColorKeys: StoryRow[] = TABLE_STORY_DEMO_ROWS.slice(0, 8).map((demoRow, rowIndex) => ({
-      ...demoRow,
-      rowColor:
-        rowIndex % 3 === 0 ? ('danger' as const) : rowIndex % 3 === 1 ? ('success' as const) : undefined,
-    }));
+    const rowsWithColorKeys: StoryRow[] = TABLE_STORY_DEMO_ROWS.slice(0, 8).map(
+      (demoRow, rowIndex) => ({
+        ...demoRow,
+        rowColor:
+          rowIndex % 3 === 0
+            ? ('danger' as const)
+            : rowIndex % 3 === 1
+              ? ('success' as const)
+              : undefined,
+      }),
+    );
 
     return (
       <DataGrid<StoryRow, StoryRowColorKey>
@@ -2315,8 +2320,7 @@ export const ColumnBackgroundByColumnColor: Story = {
     type StoryColumnColorKey = 'info' | 'warning';
 
     const columnColorMap: TableColumnColorMap<StoryColumnColorKey> = {
-      info: (colors) =>
-        `color-mix(in srgb, ${colors.info} 12%, ${colors.backgroundSecondary})`,
+      info: (colors) => `color-mix(in srgb, ${colors.info} 12%, ${colors.backgroundSecondary})`,
       warning: (colors) =>
         `color-mix(in srgb, ${colors.warning} 12%, ${colors.backgroundSecondary})`,
     };

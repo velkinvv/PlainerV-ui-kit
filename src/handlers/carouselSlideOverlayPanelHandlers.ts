@@ -42,7 +42,11 @@ export function getCarouselSlideOverlayPanelLayout(
         : 'flex-start';
 
   const textAlignment =
-    align === OverlayAlignEnum.CENTER ? 'center' : align === OverlayAlignEnum.END ? 'right' : 'left';
+    align === OverlayAlignEnum.CENTER
+      ? 'center'
+      : align === OverlayAlignEnum.END
+        ? 'right'
+        : 'left';
 
   if (placement === OverlayPanelPlacementEnum.CENTER) {
     return {

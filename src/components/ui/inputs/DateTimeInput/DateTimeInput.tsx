@@ -304,8 +304,7 @@ export const DateTimeInput = forwardRef<HTMLInputElement, DateTimeInputProps>(
           setTempRangeEnd(null);
         }
 
-        const shouldUpdateInputPreview =
-          options?.updateInputPreview ?? !shouldDeferPickerCommit;
+        const shouldUpdateInputPreview = options?.updateInputPreview ?? !shouldDeferPickerCommit;
 
         if (shouldUpdateInputPreview) {
           if (!range) {
@@ -325,14 +324,7 @@ export const DateTimeInput = forwardRef<HTMLInputElement, DateTimeInputProps>(
 
         return resolvedDates;
       },
-      [
-        range,
-        format,
-        modifyPickerValue,
-        onPickerChange,
-        shouldDeferPickerCommit,
-        formatDateTime,
-      ],
+      [range, format, modifyPickerValue, onPickerChange, shouldDeferPickerCommit, formatDateTime],
     );
 
     useEffect(() => {
@@ -761,7 +753,10 @@ export const DateTimeInput = forwardRef<HTMLInputElement, DateTimeInputProps>(
                 disabled={disabled}
                 readOnly={readOnly}
                 required={required}
-                placeholder={placeholder || (range ? 'ДД.ММ.ГГГГ ЧЧ:ММ — ДД.ММ.ГГГГ ЧЧ:ММ' : 'Выберите дату и время')}
+                placeholder={
+                  placeholder ||
+                  (range ? 'ДД.ММ.ГГГГ ЧЧ:ММ — ДД.ММ.ГГГГ ЧЧ:ММ' : 'Выберите дату и время')
+                }
                 textAlign={textAlign}
                 onSelect={
                   disableCopying
@@ -849,7 +844,9 @@ export const DateTimeInput = forwardRef<HTMLInputElement, DateTimeInputProps>(
               })}
             >
               {renderTopPanel ? (
-                <DateTimeInputPickerChrome $edge="bottom">{renderTopPanel()}</DateTimeInputPickerChrome>
+                <DateTimeInputPickerChrome $edge="bottom">
+                  {renderTopPanel()}
+                </DateTimeInputPickerChrome>
               ) : null}
 
               <DateTimePickerBody>
@@ -887,16 +884,28 @@ export const DateTimeInput = forwardRef<HTMLInputElement, DateTimeInputProps>(
               </DateTimePickerBody>
 
               <DateTimePopupFooter>
-                <Button variant={ButtonVariant.SECONDARY} size={size} type="button" onClick={handleClear}>
+                <Button
+                  variant={ButtonVariant.SECONDARY}
+                  size={size}
+                  type="button"
+                  onClick={handleClear}
+                >
                   Очистить
                 </Button>
-                <Button variant={ButtonVariant.PRIMARY} size={size} type="button" onClick={handleApply}>
+                <Button
+                  variant={ButtonVariant.PRIMARY}
+                  size={size}
+                  type="button"
+                  onClick={handleApply}
+                >
                   {range ? 'Применить' : 'OK'}
                 </Button>
               </DateTimePopupFooter>
 
               {renderBottomPanel ? (
-                <DateTimeInputPickerChrome $edge="top">{renderBottomPanel()}</DateTimeInputPickerChrome>
+                <DateTimeInputPickerChrome $edge="top">
+                  {renderBottomPanel()}
+                </DateTimeInputPickerChrome>
               ) : null}
             </DateTimePopup>,
             floatingPortalRoot,
@@ -960,7 +969,10 @@ DateTimeInput.displayName = 'DateTimeInput';
  */
 export const DateTimeInputRange = forwardRef<
   HTMLInputElement,
-  Omit<DateTimeInputProps, 'range'> & { value?: DateTimeRange; onChange?: (range: DateTimeRange) => void }
+  Omit<DateTimeInputProps, 'range'> & {
+    value?: DateTimeRange;
+    onChange?: (range: DateTimeRange) => void;
+  }
 >((props, ref) => <DateTimeInput {...props} range ref={ref} />);
 
 DateTimeInputRange.displayName = 'DateTimeInputRange';

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Button } from './Button';
+import type { Button } from './Button';
 import legacyMeta from './Button.stories.legacy';
 
 const meta: Meta<typeof Button> = {

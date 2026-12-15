@@ -18,14 +18,12 @@ export const DSL_RULES: DslRule[] = [
   {
     id: 'no-computed-keys',
     level: 'error',
-    description:
-      'Запрещены вычисляемые ключи в объекте документации и во вложенных секциях.',
+    description: 'Запрещены вычисляемые ключи в объекте документации и во вложенных секциях.',
   },
   {
     id: 'no-top-level-conditions',
     level: 'error',
-    description:
-      'Запрещены условные ветки и циклы на верхнем уровне DSL-файла.',
+    description: 'Запрещены условные ветки и циклы на верхнем уровне DSL-файла.',
   },
   {
     id: 'no-top-level-runtime-calls',

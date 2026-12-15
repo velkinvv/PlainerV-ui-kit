@@ -38,7 +38,8 @@ export const WithColorSchemeToggle: Story = {
         <ThemeToggle />
       </div>
       <Typography variant="body2" color="secondary">
-        Два независимых переключателя: вариант (standard / glass / kidsBoys / kidsGirls) и палитра (light / dark).
+        Два независимых переключателя: вариант (standard / glass / kidsBoys / kidsGirls) и палитра
+        (light / dark).
       </Typography>
       <Button variant="primary">Primary</Button>
       <Button variant="outline">Outline</Button>

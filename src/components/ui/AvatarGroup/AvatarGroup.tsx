@@ -6,6 +6,19 @@ import { Avatar } from '../Avatar/Avatar';
 import { AvatarWrapper, AvatarGroupContainer, AvatarCounter } from './AvatarGroup.style';
 import { ValueMotionPresence } from '../ValueMotion';
 
+/** Склонение слова «пользователь» по числу для подписи счётчика */
+const pluralizeUsers = (count: number): string => {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) {
+    return 'пользователь';
+  }
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return 'пользователя';
+  }
+  return 'пользователей';
+};
+
 /**
  * Компонент группы аватаров
  * Поддерживает три варианта отображения: stack (наложение), row (в ряд) и grid (в сетке)
@@ -83,21 +96,38 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         }
       };
 
+      /** Кликабельный счётчик должен активироваться с клавиатуры */
+      const handleCounterKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.key !== 'Enter' && event.key !== ' ') {
+          return;
+        }
+        event.preventDefault();
+        handleCounterClick();
+      };
+
       return (
         <ValueMotionPresence
           as={AvatarCounter}
           visible={remainingCount > 0}
           contentKey={`counter:${remainingCount}`}
           interactive={Boolean(onCounterClick)}
-          size={size}
-          variant={variant}
+          $size={size}
+          $variant={variant}
           className="ui-avatar-counter"
           title={
             remainingCount > 0
-              ? `Ещё ${remainingCount} ${remainingCount === 1 ? 'пользователь' : 'пользователей'}`
+              ? `Ещё ${remainingCount} ${pluralizeUsers(remainingCount)}`
+              : undefined
+          }
+          role={onCounterClick ? 'button' : undefined}
+          tabIndex={onCounterClick ? 0 : undefined}
+          aria-label={
+            onCounterClick
+              ? `Показать ещё ${remainingCount} ${pluralizeUsers(remainingCount)}`
               : undefined
           }
           onClick={onCounterClick ? handleCounterClick : undefined}
+          onKeyDown={onCounterClick ? handleCounterKeyDown : undefined}
         >
           +{remainingCount}
         </ValueMotionPresence>
@@ -107,9 +137,9 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
     return (
       <AvatarGroupContainer
         ref={ref}
-        variant={variant}
-        size={size}
-        spacing={spacing}
+        $variant={variant}
+        $size={size}
+        $spacing={spacing}
         className={clsx('ui-avatar-group', className)}
         data-testid="avatar-group"
         {...props}

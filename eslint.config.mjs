@@ -8,6 +8,10 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default [
+  {
+    // Временные монолиты сторис, заменённые split-файлами по плану миграции документации
+    ignores: ['**/*.stories.legacy.tsx'],
+  },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
@@ -31,10 +35,10 @@ export default [
     },
     plugins: {
       '@typescript-eslint': typescript,
-      'prettier': prettier,
+      prettier: prettier,
       'unused-imports': unusedImports,
-      'storybook': storybook,
-      'react': react,
+      storybook: storybook,
+      react: react,
       'react-hooks': reactHooks,
     },
     settings: {
@@ -52,13 +56,16 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-unused-vars': ['error', {
-        'vars': 'all',
-        'args': 'after-used',
-        'ignoreRestSiblings': false,
-        'argsIgnorePattern': '^_',
-        'varsIgnorePattern': '^_'
-      }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          vars: 'all',
+          args: 'after-used',
+          ignoreRestSiblings: false,
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+        },
+      ],
       '@typescript-eslint/no-var-requires': 'error',
       '@typescript-eslint/ban-ts-comment': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
@@ -93,12 +100,15 @@ export default [
 
       // Общие правила с автоисправлением
       'unused-imports/no-unused-imports': 'error',
-      'unused-imports/no-unused-vars': ['warn', {
-        'vars': 'all',
-        'varsIgnorePattern': '^_',
-        'args': 'after-used',
-        'argsIgnorePattern': '^_'
-      }],
+      'unused-imports/no-unused-vars': [
+        'warn',
+        {
+          vars: 'all',
+          varsIgnorePattern: '^_',
+          args: 'after-used',
+          argsIgnorePattern: '^_',
+        },
+      ],
       'prettier/prettier': 'error',
       'no-console': 'warn',
       'no-debugger': 'error',
@@ -106,7 +116,10 @@ export default [
       'no-var': 'error',
       'no-unused-vars': 'off', // Отключаем в пользу @typescript-eslint/no-unused-vars
       'no-undef': 'off', // TypeScript проверяет это
-      'no-redeclare': 'error',
+      // Базовое правило не понимает TS-мерж `const Foo` + `type Foo` в одном скоупе.
+      // Реальные дубли ловит tsc (Duplicate identifier), поэтому оба правила выключены.
+      'no-redeclare': 'off',
+      '@typescript-eslint/no-redeclare': 'off',
       'no-duplicate-imports': 'warn', // Смягчаем для автоматического исправления
       'no-useless-rename': 'error',
       'object-shorthand': 'error',
@@ -122,7 +135,7 @@ export default [
       'key-spacing': 'off', // Prettier управляет пробелами
       'keyword-spacing': 'off', // Prettier управляет пробелами
       'object-curly-spacing': 'off', // Prettier управляет пробелами
-      'semi': 'off', // Prettier управляет точками с запятой
+      semi: 'off', // Prettier управляет точками с запятой
       'semi-spacing': 'off', // Prettier управляет пробелами
       'space-before-blocks': 'off', // Prettier управляет пробелами
       'space-before-function-paren': 'off', // Prettier управляет пробелами
@@ -130,14 +143,52 @@ export default [
       'space-infix-ops': 'off', // Prettier управляет пробелами
       'space-unary-ops': 'off', // Prettier управляет пробелами
       'spaced-comment': 'error', // Оставляем для комментариев
-      'quotes': 'off', // Prettier управляет кавычками
+      quotes: 'off', // Prettier управляет кавычками
       'jsx-quotes': 'off', // Prettier управляет JSX кавычками
       'eol-last': 'off', // Prettier управляет окончаниями строк
       'no-multiple-empty-lines': 'off', // Prettier управляет пустыми строками
       'no-trailing-spaces': 'off', // Prettier управляет пробелами
       'no-useless-escape': 'warn', // Смягчаем для автоматического исправления
-      'indent': 'off', // Prettier управляет отступами
+      indent: 'off', // Prettier управляет отступами
       'max-len': 'off', // Prettier управляет длиной строк
+    },
+  },
+  {
+    // Node-скрипты и CommonJS-хелперы: node-глобалы и отключённый no-undef
+    files: [
+      'scripts/**/*.{mjs,js,cjs}',
+      'docs-app/scripts/**/*.{mjs,js,cjs}',
+      'src/handlers/**/*.{js,cjs}',
+      '*.config.{mjs,js,cjs}',
+    ],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        module: 'writable',
+        exports: 'writable',
+        require: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+        Buffer: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+      },
+    },
+    rules: {
+      'no-undef': 'off',
+      'no-console': 'off',
+    },
+  },
+  {
+    // Примеры документации превращаются в CSF-сторис, поэтому render-функции
+    // здесь такие же компоненты, как в *.stories.tsx
+    files: ['**/*.docs.tsx'],
+    rules: {
+      'react-hooks/rules-of-hooks': 'off',
+      'react/display-name': 'off',
     },
   },
   {

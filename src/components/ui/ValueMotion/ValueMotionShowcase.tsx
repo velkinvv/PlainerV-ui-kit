@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AvatarGroup } from '../AvatarGroup/AvatarGroup';
-import { Badge, BadgePresence } from '../Badge/Badge';
+import { BadgePresence } from '../Badge/Badge';
 import { Input } from '../inputs/Input/Input';
 import { Pagination } from '../Pagination/Pagination';
 import { Pill } from '../Pill/Pill';
@@ -91,10 +91,7 @@ export const ValueMotionShowcase: React.FC = () => {
   const [pillStatus, setPillStatus] = useState<PillStatus>('default');
   const [tagColorIndex, setTagColorIndex] = useState(0);
 
-  const visibleAvatars = useMemo(
-    () => showcaseAvatars.slice(0, avatarCount),
-    [avatarCount],
-  );
+  const visibleAvatars = useMemo(() => showcaseAvatars.slice(0, avatarCount), [avatarCount]);
 
   const tagColorVariant = tagMarkerColors[tagColorIndex] ?? 'primary';
 
@@ -191,7 +188,9 @@ export const ValueMotionShowcase: React.FC = () => {
 
       <ValueMotionShowcaseSection>
         <ValueMotionShowcaseTitle>Pagination compact — текущая страница</ValueMotionShowcaseTitle>
-        <ValueMotionShowcaseHint>Пульс при листании страниц в compact-режиме.</ValueMotionShowcaseHint>
+        <ValueMotionShowcaseHint>
+          Пульс при листании страниц в compact-режиме.
+        </ValueMotionShowcaseHint>
         <ValueMotionShowcasePreview>
           <Pagination
             variant="compact"
@@ -271,7 +270,9 @@ export const ValueMotionShowcase: React.FC = () => {
 
       <ValueMotionShowcaseSection>
         <ValueMotionShowcaseTitle>Tag — status marker</ValueMotionShowcaseTitle>
-        <ValueMotionShowcaseHint>Пульс при смене цвета маркера в режиме marker.</ValueMotionShowcaseHint>
+        <ValueMotionShowcaseHint>
+          Пульс при смене цвета маркера в режиме marker.
+        </ValueMotionShowcaseHint>
         <ValueMotionShowcasePreview>
           <Tag colorVariant={tagColorVariant} statusDisplay="marker">
             Статус задачи
@@ -280,9 +281,7 @@ export const ValueMotionShowcase: React.FC = () => {
         <ValueMotionShowcaseControls>
           <ValueMotionShowcaseButton
             type="button"
-            onClick={() =>
-              setTagColorIndex((index) => (index + 1) % tagMarkerColors.length)
-            }
+            onClick={() => setTagColorIndex((index) => (index + 1) % tagMarkerColors.length)}
           >
             Следующий цвет
           </ValueMotionShowcaseButton>
@@ -291,7 +290,9 @@ export const ValueMotionShowcase: React.FC = () => {
 
       <ValueMotionShowcaseSection>
         <ValueMotionShowcaseTitle>Badge isDot</ValueMotionShowcaseTitle>
-        <ValueMotionShowcaseHint>Точка уведомления с тем же lifecycle, что у Badge.</ValueMotionShowcaseHint>
+        <ValueMotionShowcaseHint>
+          Точка уведомления с тем же lifecycle, что у Badge.
+        </ValueMotionShowcaseHint>
         <ValueMotionShowcasePreview>
           <BadgePresence visible={isBadgeVisible} variant={BadgeVariant.DANGER} isDot />
         </ValueMotionShowcasePreview>

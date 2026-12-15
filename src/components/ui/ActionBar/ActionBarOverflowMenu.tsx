@@ -18,10 +18,7 @@ type ActionBarOverflowMenuProps = {
   /** Элементы, не поместившиеся в ширину панели */
   hiddenItems: ActionBarItemDefinition[];
   /** Рендер строки overflow-меню */
-  renderDropMenuItem: (
-    itemId: string,
-    options?: ActionBarDropMenuRenderOptions,
-  ) => React.ReactNode;
+  renderDropMenuItem: (itemId: string, options?: ActionBarDropMenuRenderOptions) => React.ReactNode;
   /** Проверка disabled для пунктов меню */
   itemIsDisabled: (itemId: string) => boolean;
   /** Подпись кнопки и меню */
@@ -69,11 +66,7 @@ export const ActionBarOverflowMenu: React.FC<ActionBarOverflowMenuProps> = ({
       >
         <Menu aria-label={overflowMenuAriaLabel} dense={barSize === ActionBarSize.SM}>
           {hiddenItems.map((item) => (
-            <Menu.Item
-              key={item.itemId}
-              disabled={itemIsDisabled(item.itemId)}
-              onClick={closeMenu}
-            >
+            <Menu.Item key={item.itemId} disabled={itemIsDisabled(item.itemId)} onClick={closeMenu}>
               {renderDropMenuItem(item.itemId, { closeMenu })}
             </Menu.Item>
           ))}

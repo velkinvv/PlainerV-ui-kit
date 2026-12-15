@@ -102,4 +102,3 @@ export const CarouselAutoplayProgressCountdown = styled.span`
       : css``;
   }}
 `;
-

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { DateInput } from './DateInput';
+import type { DateInput } from './DateInput';
 import legacyMeta, {
   DateFormatDemo,
   HandleInputDemo,

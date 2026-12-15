@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { extractCodeFromRenderText } from '../src/handlers/storybookRenderSnippet.mjs';
+import { extractCodeFromRenderText } from '../src/handlers/storybookRenderSnippet.js';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, '../src/components/ui');

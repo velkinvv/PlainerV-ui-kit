@@ -64,6 +64,10 @@ jobs:
 
   docs-build:
     runs-on: ubuntu-latest
+    env:
+      # Без этого prerender собирает относительные canonical/hreflang,
+      # и шаг Lighthouse не проходит SEO-бюджет (82 < 95).
+      DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -76,11 +80,22 @@ jobs:
       - run: npm run docs:manifest:check
       - run: time npm run docs:build
       - run: npm run docs:prefix:check
+      - name: Проверить внутренние ссылки и якоря
+        run: npm run docs:check-links
+      - name: Проверить переключение между версиями
+        run: |
+          set -euo pipefail
+          npm run --prefix docs-app preview -- --host 127.0.0.1 --strictPort > /tmp/docs-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'pkill -f "vite preview" 2>/dev/null || true; kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          curl --retry 30 --retry-connrefused --retry-delay 1 --retry-max-time 30 \
+            --fail --silent http://127.0.0.1:6500/docs/ -o /dev/null
+          npm run --prefix docs-app docs:version:switch:check -- --url http://127.0.0.1:6500/docs
       - name: Lighthouse performance budgets
         run: |
-          npm run --prefix docs-app preview -- --host 127.0.0.1 > /tmp/docs-preview.log 2>&1 &
+          npm run --prefix docs-app preview -- --host 127.0.0.1 --strictPort > /tmp/docs-preview.log 2>&1 &
           preview_pid=$!
-          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          trap 'pkill -f "vite preview" 2>/dev/null || true; kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
           curl --retry 30 --retry-connrefused --retry-delay 1 --retry-max-time 30 \
             --fail --silent http://127.0.0.1:6500/docs/ -o /dev/null
           npm run --prefix docs-app lhci

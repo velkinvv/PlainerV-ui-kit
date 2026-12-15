@@ -452,7 +452,12 @@ export const StepperAllSizes: Story = {
         {Object.values(Size).map((size) => (
           <div key={size}>
             <p style={progressStoriesStyles.heading14}>Размер: {size}</p>
-            <Progress variant="stepper" steps={PROGRESS_STEPPER_SIMPLE_STEPS} activeStep={1} size={size} />
+            <Progress
+              variant="stepper"
+              steps={PROGRESS_STEPPER_SIMPLE_STEPS}
+              activeStep={1}
+              size={size}
+            />
           </div>
         ))}
       </div>
@@ -1062,7 +1067,9 @@ export const StepperAllSteps: Story = {
             Назад
           </button>
           <button
-            onClick={() => setActiveStep((prev) => Math.min(PROGRESS_STEPPER_ACCOUNT_STEPS.length, prev + 1))}
+            onClick={() =>
+              setActiveStep((prev) => Math.min(PROGRESS_STEPPER_ACCOUNT_STEPS.length, prev + 1))
+            }
             disabled={activeStep === PROGRESS_STEPPER_ACCOUNT_STEPS.length}
           >
             Вперед
@@ -1103,7 +1110,9 @@ export const VerticalStepper: Story = {
             Назад
           </button>
           <button
-            onClick={() => setActiveStep((prev) => Math.min(PROGRESS_STEPPER_ACCOUNT_STEPS.length, prev + 1))}
+            onClick={() =>
+              setActiveStep((prev) => Math.min(PROGRESS_STEPPER_ACCOUNT_STEPS.length, prev + 1))
+            }
             disabled={activeStep === PROGRESS_STEPPER_ACCOUNT_STEPS.length}
           >
             Вперед
@@ -1238,7 +1247,7 @@ export const WithSpeed: Story = {
           setValue((prev) => prev + 2);
           // Имитация изменения скорости
           setSpeed(
-            PROGRESS_SPEED_PRESETS[Math.floor(Math.random() * PROGRESS_SPEED_PRESETS.length)]
+            PROGRESS_SPEED_PRESETS[Math.floor(Math.random() * PROGRESS_SPEED_PRESETS.length)],
           );
         }, 300);
         return () => clearTimeout(timer);
@@ -1268,7 +1277,7 @@ export const WithTimeAndSpeed: Story = {
           setValue((prev) => prev + 3);
           setEstimatedTime((prev) => Math.max(0, prev - 0.75));
           setSpeed(
-            PROGRESS_SPEED_PRESETS[Math.floor(Math.random() * PROGRESS_SPEED_PRESETS.length)]
+            PROGRESS_SPEED_PRESETS[Math.floor(Math.random() * PROGRESS_SPEED_PRESETS.length)],
           );
         }, 200);
         return () => clearTimeout(timer);

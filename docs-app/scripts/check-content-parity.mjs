@@ -75,14 +75,62 @@ const readGeneratedVersionPrefixes = () => {
   });
 };
 
+/**
+ * Префиксы версий, которых нет в legacy: их контент получен из git-веток
+ * (архивная версия появилась позже, чем legacy-снимок документации), и
+ * паритет с legacy для них неприменим.
+ */
+const readVersionsMissingInLegacy = () => {
+  const configuration = JSON.parse(fs.readFileSync(VERSIONING_CONFIG_PATH, 'utf8'));
+  const prefixes = [];
+
+  for (const platform of configuration.platforms) {
+    for (const locale of configuration.locales) {
+      const platformDirectory = path.join(
+        LEGACY_DOCS_ROOT,
+        locale.id,
+        platform.id,
+      );
+
+      const legacyVersions = fs.existsSync(platformDirectory)
+        ? fs
+            .readdirSync(platformDirectory, { withFileTypes: true })
+            .filter((entry) => entry.isDirectory())
+            .map((entry) => entry.name)
+        : [];
+
+      for (const version of platform.versions) {
+        if (legacyVersions.includes(version.id)) continue;
+
+        prefixes.push(`${locale.id}/${platform.id}/${version.id}/`);
+      }
+    }
+  }
+
+  return prefixes;
+};
+
 const isGeneratedPath = (relativePath, generatedPrefixes) =>
   generatedPrefixes.some((prefix) => relativePath.startsWith(prefix));
 
 const main = () => {
   ensureDir(NEW_DOCS_ROOT, 'docs-app content root');
+
+  // Legacy-проект не входит в репозиторий кита: в CI этой папки нет, и
+  // паритет там нечего проверять. Локально проверка сохраняется.
+  if (!fs.existsSync(LEGACY_DOCS_ROOT)) {
+    console.log(
+      `[content-parity] legacy-проект недоступен (${normalizePath(
+        path.relative(PROJECT_ROOT, LEGACY_DOCS_ROOT),
+      )}) — проверка паритета пропущена`,
+    );
+    return;
+  }
+
   ensureDir(LEGACY_DOCS_ROOT, 'legacy documentation root');
 
   const generatedPrefixes = readGeneratedVersionPrefixes();
+  const missingInLegacyPrefixes = readVersionsMissingInLegacy();
 
   const newFiles = walk(NEW_DOCS_ROOT).sort();
   const legacyFiles = walk(LEGACY_DOCS_ROOT).sort();
@@ -90,13 +138,24 @@ const main = () => {
   const missingInNew = diffSets(legacyFiles, newFiles);
   const extraInNew = diffSets(newFiles, legacyFiles);
   const generated = extraInNew.filter((item) => isGeneratedPath(item, generatedPrefixes));
-  const unexpectedInNew = extraInNew.filter((item) => !isGeneratedPath(item, generatedPrefixes));
+  const missingInLegacy = extraInNew.filter((item) =>
+    isGeneratedPath(item, missingInLegacyPrefixes),
+  );
+  const unexpectedInNew = extraInNew.filter(
+    (item) =>
+      !isGeneratedPath(item, generatedPrefixes) && !isGeneratedPath(item, missingInLegacyPrefixes),
+  );
 
   console.log(`[content-parity] legacy files: ${legacyFiles.length}`);
   console.log(`[content-parity] docs-app files: ${newFiles.length}`);
   if (generated.length > 0) {
     console.log(
       `[content-parity] сгенерировано для live-версии (вне legacy): ${generated.length} файлов`,
+    );
+  }
+  if (missingInLegacy.length > 0) {
+    console.log(
+      `[content-parity] версии, которых нет в legacy (контент из git-веток): ${missingInLegacy.length} файлов`,
     );
   }
 

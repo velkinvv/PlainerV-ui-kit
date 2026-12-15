@@ -53,11 +53,7 @@ describe('dateTimeInputPickerHandlers', () => {
       rangeEnd: dayjs('06.07.2026 18:00', DEFAULT_DATETIME_FORMAT).toDate(),
     };
 
-    const draftValue = buildDateTimePickerDraftValue(
-      draftDates,
-      true,
-      DEFAULT_DATETIME_FORMAT,
-    );
+    const draftValue = buildDateTimePickerDraftValue(draftDates, true, DEFAULT_DATETIME_FORMAT);
     const parsedDates = parseDateTimePickerDraftValue(draftValue, true);
 
     expect(parsedDates.rangeStart?.getDate()).toBe(1);

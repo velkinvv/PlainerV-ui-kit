@@ -1,4 +1,5 @@
-import React, { Children, isValidElement } from 'react';
+import type React from 'react';
+import { Children, isValidElement } from 'react';
 import type {
   TreeDropArgs,
   TreeDropPosition,
@@ -78,9 +79,7 @@ export const findTreeItemById = (
     if (item.id === itemId) {
       return item;
     }
-    const nested = item.children?.length
-      ? findTreeItemById(item.children, itemId)
-      : undefined;
+    const nested = item.children?.length ? findTreeItemById(item.children, itemId) : undefined;
     if (nested) {
       return nested;
     }
@@ -540,7 +539,10 @@ const isTreeItemElement = (
   children?: React.ReactNode;
 }> => {
   const elementType = child.type;
-  if (typeof elementType !== 'function' && (typeof elementType !== 'object' || elementType == null)) {
+  if (
+    typeof elementType !== 'function' &&
+    (typeof elementType !== 'object' || elementType == null)
+  ) {
     return false;
   }
   const displayName = (elementType as { displayName?: string }).displayName;

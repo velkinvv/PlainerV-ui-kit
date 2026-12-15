@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import type { CarouselSlideOverlayProps } from '../../../types/ui';
 import { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from '../../../handlers/carouselSlideOverlayConstants';
 

@@ -17,10 +17,10 @@ import { LayoutSidebar } from './LayoutSidebar';
 import { LayoutRoot } from './Layout.style';
 
 type LayoutComponent = React.FC<LayoutProps> & {
-  Header?: React.FC<LayoutHeaderProps>;
-  Footer?: React.FC<LayoutFooterProps>;
-  Content?: React.FC<LayoutContentProps>;
-  Sidebar?: React.FC<LayoutSidebarProps>;
+  Header: React.FC<LayoutHeaderProps>;
+  Footer: React.FC<LayoutFooterProps>;
+  Content: React.FC<LayoutContentProps>;
+  Sidebar: React.FC<LayoutSidebarProps>;
 };
 
 const formatLayoutMinHeight = (minHeight: string | number | undefined): string => {

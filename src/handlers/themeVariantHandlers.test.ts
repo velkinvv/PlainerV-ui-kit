@@ -12,16 +12,36 @@ import {
 
 describe('themeVariantHandlers', () => {
   it('resolveBuiltinThemeMode собирает id из варианта и палитры', () => {
-    expect(resolveBuiltinThemeMode(ThemeVariant.standard, ThemeColorScheme.LIGHT)).toBe(ThemeMode.light);
-    expect(resolveBuiltinThemeMode(ThemeVariant.standard, ThemeColorScheme.DARK)).toBe(ThemeMode.dark);
-    expect(resolveBuiltinThemeMode(ThemeVariant.glass, ThemeColorScheme.LIGHT)).toBe(ThemeMode.glassLight);
-    expect(resolveBuiltinThemeMode(ThemeVariant.glass, ThemeColorScheme.DARK)).toBe(ThemeMode.glassDark);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kidsBoys, ThemeColorScheme.LIGHT)).toBe(ThemeMode.kidsBoysLight);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kidsBoys, ThemeColorScheme.DARK)).toBe(ThemeMode.kidsBoysDark);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kidsGirls, ThemeColorScheme.LIGHT)).toBe(ThemeMode.kidsGirlsLight);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kidsGirls, ThemeColorScheme.DARK)).toBe(ThemeMode.kidsGirlsDark);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kids, ThemeColorScheme.LIGHT)).toBe(ThemeMode.kidsBoysLight);
-    expect(resolveBuiltinThemeMode(ThemeVariant.kids, ThemeColorScheme.DARK)).toBe(ThemeMode.kidsBoysDark);
+    expect(resolveBuiltinThemeMode(ThemeVariant.standard, ThemeColorScheme.LIGHT)).toBe(
+      ThemeMode.light,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.standard, ThemeColorScheme.DARK)).toBe(
+      ThemeMode.dark,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.glass, ThemeColorScheme.LIGHT)).toBe(
+      ThemeMode.glassLight,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.glass, ThemeColorScheme.DARK)).toBe(
+      ThemeMode.glassDark,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kidsBoys, ThemeColorScheme.LIGHT)).toBe(
+      ThemeMode.kidsBoysLight,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kidsBoys, ThemeColorScheme.DARK)).toBe(
+      ThemeMode.kidsBoysDark,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kidsGirls, ThemeColorScheme.LIGHT)).toBe(
+      ThemeMode.kidsGirlsLight,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kidsGirls, ThemeColorScheme.DARK)).toBe(
+      ThemeMode.kidsGirlsDark,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kids, ThemeColorScheme.LIGHT)).toBe(
+      ThemeMode.kidsBoysLight,
+    );
+    expect(resolveBuiltinThemeMode(ThemeVariant.kids, ThemeColorScheme.DARK)).toBe(
+      ThemeMode.kidsBoysDark,
+    );
   });
 
   it('normalizeThemeVariant мигрирует legacy kids → kidsBoys', () => {
@@ -90,7 +110,12 @@ describe('themeVariantHandlers', () => {
       writable: true,
     });
 
-    const axes = readStoredThemeAxes([ThemeMode.light, ThemeMode.dark, ThemeMode.glassLight, ThemeMode.glassDark]);
+    const axes = readStoredThemeAxes([
+      ThemeMode.light,
+      ThemeMode.dark,
+      ThemeMode.glassLight,
+      ThemeMode.glassDark,
+    ]);
 
     expect(axes).toEqual({
       variant: ThemeVariant.glass,

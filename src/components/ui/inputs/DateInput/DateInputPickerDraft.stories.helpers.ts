@@ -34,10 +34,7 @@ export function createRangeEndPlusDaysModifier(dayOffset: number) {
  * @param draft — значение из `onPickerChange`
  * @param range — режим диапазона
  */
-export function formatPickerDraftForDisplay(
-  draft: string | DateTimeRange,
-  range: boolean,
-): string {
+export function formatPickerDraftForDisplay(draft: string | DateTimeRange, range: boolean): string {
   if (!range) {
     return typeof draft === 'string' && draft ? draft : '—';
   }

@@ -52,8 +52,7 @@ const ChipGroupContext = createContext<ChipGroupContextValue | null>(null);
 /**
  * Хук доступа к контексту группы чипов (вне группы — `null`).
  */
-export const useChipGroupContext = (): ChipGroupContextValue | null =>
-  useContext(ChipGroupContext);
+export const useChipGroupContext = (): ChipGroupContextValue | null => useContext(ChipGroupContext);
 
 /**
  * Провайдер контекста группы.

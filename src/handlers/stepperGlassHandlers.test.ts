@@ -32,9 +32,7 @@ describe('stepperGlassHandlers', () => {
 
   it('getStepperRootSurfaceTokens возвращает лёгкую прозрачность в glass-теме', () => {
     const tokens = getStepperRootSurfaceTokens(glassContext, 'light');
-    expect(tokens.background).toBe(
-      mixColorWithTransparent(glassLightTheme.colors.onAccent, 26),
-    );
+    expect(tokens.background).toBe(mixColorWithTransparent(glassLightTheme.colors.onAccent, 26));
     expect(tokens.border).toContain('solid');
     expect(tokens.backdropFilter).toContain('blur');
   });

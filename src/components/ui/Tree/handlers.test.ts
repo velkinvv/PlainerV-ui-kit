@@ -48,13 +48,8 @@ describe('Tree handlers — selection / ancestry', () => {
   });
 
   it('getNextSelectedIds в multiple делает toggle', () => {
-    expect(getNextSelectedIds('multiple', ['child-a'], 'child-b')).toEqual([
-      'child-a',
-      'child-b',
-    ]);
-    expect(getNextSelectedIds('multiple', ['child-a', 'child-b'], 'child-a')).toEqual([
-      'child-b',
-    ]);
+    expect(getNextSelectedIds('multiple', ['child-a'], 'child-b')).toEqual(['child-a', 'child-b']);
+    expect(getNextSelectedIds('multiple', ['child-a', 'child-b'], 'child-a')).toEqual(['child-b']);
   });
 
   it('toggleIdInList добавляет и удаляет id', () => {
@@ -144,9 +139,9 @@ describe('Tree handlers — drop', () => {
     });
     const childB = findTreeItemById(next, 'child-b');
     expect(childB?.children?.some((child) => child.id === 'child-a')).toBe(true);
-    expect(
-      findTreeItemById(next, 'root')?.children?.some((child) => child.id === 'child-a'),
-    ).toBe(false);
+    expect(findTreeItemById(next, 'root')?.children?.some((child) => child.id === 'child-a')).toBe(
+      false,
+    );
   });
 });
 

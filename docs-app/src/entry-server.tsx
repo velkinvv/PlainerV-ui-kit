@@ -31,6 +31,12 @@ export const renderRoute = async (
   const sheet = new ServerStyleSheet();
   const errors: string[] = [];
 
+  // Приложение живёт под префиксом `/docs/`. В браузере его отсекает
+  // `BrowserRouter basename`, а в SSR его нужно повторить руками — иначе
+  // `<Link>` в пререндеренном HTML теряет префикс (`/en/...` вместо `/docs/en/...`).
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const location = url.startsWith(basename) ? url : `${basename}${url}`;
+
   try {
     const html = await new Promise<string>((resolve, reject) => {
       const chunks: Buffer[] = [];
@@ -53,7 +59,7 @@ export const renderRoute = async (
               themes={builtinThemeCatalog}
               initialThemeMode={themeAxes.colorMode === 'dark' ? ThemeMode.dark : ThemeMode.light}
             >
-              <StaticRouter location={url}>
+              <StaticRouter location={location} basename={basename}>
                 <DocsAppContent themeAxes={themeAxes} onThemeAxesChange={() => undefined} />
               </StaticRouter>
             </ThemeProvider>

@@ -144,7 +144,9 @@ export const Overlay: Story = {
           <LayoutStoriesPlaceholder>Сайдбар поверх</LayoutStoriesPlaceholder>
         </Layout.Sidebar>
         <Layout.Content>
-          <LayoutStoriesPlaceholder>Контент не сжимается в развёрнутом overlay</LayoutStoriesPlaceholder>
+          <LayoutStoriesPlaceholder>
+            Контент не сжимается в развёрнутом overlay
+          </LayoutStoriesPlaceholder>
         </Layout.Content>
       </Layout>
     </LayoutStoriesFrame>
@@ -174,7 +176,9 @@ export const StickyHeader: Story = {
           <LayoutStoriesPlaceholder>Липкая шапка</LayoutStoriesPlaceholder>
         </Layout.Header>
         <Layout.Content>
-          <LayoutStoriesTallPlaceholder>Прокрутите блок — шапка остаётся сверху.</LayoutStoriesTallPlaceholder>
+          <LayoutStoriesTallPlaceholder>
+            Прокрутите блок — шапка остаётся сверху.
+          </LayoutStoriesTallPlaceholder>
         </Layout.Content>
       </Layout>
     </LayoutStoriesPageScrollFrame>
@@ -189,7 +193,9 @@ export const StickySidebar: Story = {
           <LayoutStoriesPlaceholder>Липкий сайдбар</LayoutStoriesPlaceholder>
         </Layout.Sidebar>
         <Layout.Content>
-          <LayoutStoriesTallPlaceholder>Прокрутите блок — колонка остаётся в зоне прокрутки.</LayoutStoriesTallPlaceholder>
+          <LayoutStoriesTallPlaceholder>
+            Прокрутите блок — колонка остаётся в зоне прокрутки.
+          </LayoutStoriesTallPlaceholder>
         </Layout.Content>
       </Layout>
     </LayoutStoriesPageScrollFrame>
@@ -204,7 +210,9 @@ export const ScrollModeContent: Story = {
           <LayoutStoriesPlaceholder>Шапка вне скролла</LayoutStoriesPlaceholder>
         </Layout.Header>
         <Layout.Content>
-          <LayoutStoriesTallPlaceholder>Скролл только у основной области.</LayoutStoriesTallPlaceholder>
+          <LayoutStoriesTallPlaceholder>
+            Скролл только у основной области.
+          </LayoutStoriesTallPlaceholder>
         </Layout.Content>
         <Layout.Footer>
           <LayoutStoriesPlaceholder>Подвал вне скролла</LayoutStoriesPlaceholder>

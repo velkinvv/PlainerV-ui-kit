@@ -1,11 +1,14 @@
-import styled, { css } from 'styled-components';
+import styled, { css, type DefaultTheme } from 'styled-components';
 import { motion } from 'framer-motion';
 import { Size } from '@/types/sizes';
 import { ButtonVariant, FloatingMenuGroupVariant, FloatingMenuOrientation } from '@/types/ui';
 import { BorderRadiusHandler } from '../../../handlers/uiHandlers';
 import { getButtonVariant } from '../../../handlers/buttonThemeHandlers';
 import { getDropdownContainerStyles } from '../../../handlers/dropdownThemeHandlers';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../handlers/overlayPanelShadowHandlers';
 import {
   horizontalScrollWithoutLayoutShiftCss,
   verticalScrollWithoutLayoutShiftCss,
@@ -13,13 +16,11 @@ import {
 import { navigationMenuItemHighlightPulseCss } from '@/handlers/navigationMenuItemHighlightHandlers';
 
 const floatingMenuBarSurfaceCss = css`
-  border-radius: ${({ theme }: { theme: import('styled-components').DefaultTheme }) =>
-    BorderRadiusHandler(theme.borderRadius)};
-  ${({ theme }: { theme: import('styled-components').DefaultTheme }) => overlayPanelSurfaceCss(theme)}
+  border-radius: ${({ theme }: { theme: DefaultTheme }) => BorderRadiusHandler(theme.borderRadius)};
+  ${({ theme }: { theme: DefaultTheme }) => overlayPanelSurfaceCss(theme)}
   border: 1px solid
-    ${({ theme }: { theme: import('styled-components').DefaultTheme }) => theme.colors.borderSecondary};
-  box-shadow: ${({ theme }: { theme: import('styled-components').DefaultTheme }) =>
-    overlayPanelBoxShadowFromTheme(theme)};
+    ${({ theme }: { theme: DefaultTheme }) => theme.colors.borderSecondary};
+  box-shadow: ${({ theme }: { theme: DefaultTheme }) => overlayPanelBoxShadowFromTheme(theme)};
 `;
 
 /** Корневая фиксированная панель */
@@ -213,13 +214,12 @@ export const FloatingMenuItemButton = styled.button<{
     background 0.15s ease,
     color 0.15s ease;
 
-  ${({ $highlightPulse, theme }) => ($highlightPulse ? navigationMenuItemHighlightPulseCss(theme) : '')}
+  ${({ $highlightPulse, theme }) =>
+    $highlightPulse ? navigationMenuItemHighlightPulseCss(theme) : ''}
 
   &:hover {
     background: ${({ theme, $disabled }) =>
-      $disabled
-        ? 'transparent'
-        : `color-mix(in srgb, ${theme.colors.text} 8%, transparent)`};
+      $disabled ? 'transparent' : `color-mix(in srgb, ${theme.colors.text} 8%, transparent)`};
   }
 
   ${({ $active, $insetGroup, theme }) => {
@@ -244,8 +244,7 @@ export const FloatingMenuItemButton = styled.button<{
       ? css`
           background: ${theme.colors.backgroundSecondary};
           color: ${theme.colors.info};
-          box-shadow: 0 0 0 1px
-            ${`color-mix(in srgb, ${theme.colors.text} 8%, transparent)`};
+          box-shadow: 0 0 0 1px ${`color-mix(in srgb, ${theme.colors.text} 8%, transparent)`};
 
           &:hover {
             background: ${theme.colors.backgroundSecondary};
@@ -333,7 +332,9 @@ export const FloatingMenuDragHandleRoot = styled.div<{ $orientation: FloatingMen
   color: ${({ theme }) => theme.colors.textSecondary};
 
   ${({ $orientation }) =>
-    $orientation === FloatingMenuOrientation.VERTICAL ? 'margin-bottom: 2px;' : 'margin-right: 2px;'}
+    $orientation === FloatingMenuOrientation.VERTICAL
+      ? 'margin-bottom: 2px;'
+      : 'margin-right: 2px;'}
 
   &:hover {
     background: ${({ theme }) => `color-mix(in srgb, ${theme.colors.text} 8%, transparent)`};

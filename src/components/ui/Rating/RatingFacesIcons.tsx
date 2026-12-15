@@ -30,7 +30,13 @@ const RatingFaceBase: React.FC<RatingFaceSvgProps & { mouthPath: string }> = ({
     <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.75" />
     <circle cx="8.5" cy="10" r="1.25" fill="currentColor" />
     <circle cx="15.5" cy="10" r="1.25" fill="currentColor" />
-    <path d={mouthPath} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" fill="none" />
+    <path
+      d={mouthPath}
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      fill="none"
+    />
   </svg>
 );
 

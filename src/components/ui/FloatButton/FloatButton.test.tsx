@@ -23,9 +23,7 @@ describe('FloatButton', () => {
   it('getContainer → data-anchor=container', () => {
     const host = document.createElement('div');
     document.body.appendChild(host);
-    wrap(
-      <FloatButton icon={<span>i</span>} aria-label="В контейнере" getContainer={() => host} />,
-    );
+    wrap(<FloatButton icon={<span>i</span>} aria-label="В контейнере" getContainer={() => host} />);
     expect(host.querySelector('[data-anchor="container"]')).toBeTruthy();
     host.remove();
   });

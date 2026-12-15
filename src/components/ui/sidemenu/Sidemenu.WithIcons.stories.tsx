@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Sidemenu } from './Sidemenu';
+import type { Sidemenu } from './Sidemenu';
 import legacyMeta, {
   MenuItemStatuses,
   MultipleNotifications,

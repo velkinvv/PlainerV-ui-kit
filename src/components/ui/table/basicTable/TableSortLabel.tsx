@@ -6,9 +6,9 @@ import { TableSortLabelButton, TableSortLabelInner, TableSortLabelTextClamp } fr
 import { normalizeTableHeaderMaxLines } from './tableHeaderClampHandlers';
 
 /**
- * ╨Я╨╛╨┤╨┐╨╕╤Б╤М ╤Б╨╛╤А╤В╨╕╤А╤Г╨╡╨╝╨╛╨╣ ╨║╨╛╨╗╨╛╨╜╨║╨╕: ╤В╨╡╨║╤Б╤В + ╨╕╨║╨╛╨╜╨║╨░ ╨╜╨░╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П.
- * @param props.active - ╨Ъ╨╛╨╗╨╛╨╜╨║╨░ ╤Б╨╡╨╣╤З╨░╤Б ╤Б╨╛╤А╤В╨╕╤А╤Г╨╡╤В╤Б╤П
- * @param props.direction - `asc` | `desc` | `false` (╨╜╨╡╤В ╨╜╨░╨┐╤А╨░╨▓╨╗╨╡╨╜╨╕╤П ╨┐╤А╨╕ ╨░╨║╤В╨╕╨▓╨╜╨╛╨╣ ╨║╨╛╨╗╨╛╨╜╨║╨╡)
+ * Подпись сортируемой колонки: текст + иконка направления.
+ * @param props.active - Колонка сейчас сортируется
+ * @param props.direction - `asc` | `desc` | `false` (нет направления при активной колонке)
  * @param props.hideSortIcon - Скрыть шевроны
  * @param props.disabled - Отключить кнопку
  * @param props.onClick - Переключение сортировки снаружи

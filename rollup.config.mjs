@@ -24,6 +24,33 @@ const sharedTypeScriptExclude = [
   '**/table/**/dataGridStoryDemoColumns.tsx',
 ];
 
+/**
+ * rollup-plugin-postcss переносит url() из src/styles/fonts.css в dist/styles.css
+ * как есть: путь '../variables/fonts/montserrat/...' относительно dist/styles.css
+ * выводит за пределы пакета. Шрифты в пакете лежат в dist/fonts/montserrat,
+ * поэтому переписываем путь на './fonts/montserrat/...'.
+ */
+const rewriteFontUrls = () => ({
+  name: 'rewrite-font-urls',
+  generateBundle(_options, bundle) {
+    for (const output of Object.values(bundle)) {
+      if (output.type !== 'asset' || !output.fileName.endsWith('.css')) {
+        continue;
+      }
+
+      const cssContent =
+        typeof output.source === 'string'
+          ? output.source
+          : Buffer.from(output.source).toString('utf8');
+
+      output.source = cssContent.replaceAll(
+        '../variables/fonts/montserrat/',
+        './fonts/montserrat/',
+      );
+    }
+  },
+});
+
 const libraryBundleConfig = {
   input: 'src/index.ts',
   output: [
@@ -75,6 +102,9 @@ const libraryBundleConfig = {
         {
           src: 'src/styles/fonts.css',
           dest: 'dist/styles',
+          // Из dist/styles/fonts.css путь './fonts/montserrat/' ведёт в dist/styles/fonts.
+          transform: (content) =>
+            content.toString().replaceAll('../variables/fonts/montserrat/', './fonts/montserrat/'),
         },
         {
           src: 'src/variables/fonts/montserrat/**/*',
@@ -90,6 +120,7 @@ const libraryBundleConfig = {
         },
       ],
     }),
+    rewriteFontUrls(),
     isProduction && terser(),
     visualizer({
       filename: 'dist/stats.html',

@@ -1,4 +1,8 @@
-export { createGlassThemeOverride, glassLightThemeOverride, glassDarkThemeOverride } from './createGlassTheme';
+export {
+  createGlassThemeOverride,
+  glassLightThemeOverride,
+  glassDarkThemeOverride,
+} from './createGlassTheme';
 export {
   glassSurfacePalettes,
   glassSurfacePaletteLight,

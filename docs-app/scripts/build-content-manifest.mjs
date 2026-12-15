@@ -67,6 +67,7 @@ const readFrontmatter = (filePath) => {
       description: '',
       order: null,
       platform: null,
+      untranslated: false,
     };
   }
 
@@ -83,6 +84,10 @@ const readFrontmatter = (filePath) => {
     description: typeof frontmatter.description === 'string' ? frontmatter.description.trim() : '',
     order: parseOrder(frontmatter.order),
     platform: parsePlatform(frontmatter.platform),
+    // Страница лежит в локали, для которой перевода нет: её текст —
+    // оригинал на русском. Флаг помечает это явно, чтобы интерфейс мог
+    // предупредить читателя, а проверка — отличать перевод от оригинала.
+    untranslated: frontmatter.untranslated === true,
   };
 };
 
@@ -115,6 +120,7 @@ const buildGuidesForVersion = (localeId, versionDir, orderMap) => {
         title: frontmatter.title || slug,
         description: frontmatter.description || '',
         order,
+        untranslated: frontmatter.untranslated,
       };
     })
     .filter(Boolean)

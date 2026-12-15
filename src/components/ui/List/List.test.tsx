@@ -75,8 +75,7 @@ describe('List', () => {
     const { container } = renderWithTheme(
       <List variant="unordered" markerStyle="icon">
         <List.Item>
-          <List.Icon name="IconExCheck" />
-          С иконкой
+          <List.Icon name="IconExCheck" />С иконкой
         </List.Item>
       </List>,
     );

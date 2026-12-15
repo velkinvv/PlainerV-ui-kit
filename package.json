@@ -69,6 +69,8 @@
     "docs:dev": "npm run --prefix docs-app dev",
     "docs:build": "npm run --prefix docs-app build",
     "docs:prefix:check": "npm run --prefix docs-app prefix:check",
+    "docs:check-links": "npm run --prefix docs-app check-links",
+    "docs:version:switch:check": "npm run --prefix docs-app docs:version:switch:check",
     "docs:preview": "npm run --prefix docs-app preview",
     "docs:deploy": "node ./scripts/run-deploy.mjs deploy",
     "docs:rollback": "node ./scripts/run-deploy.mjs rollback",

@@ -1,6 +1,9 @@
 import React from 'react';
 import type { CarouselItemDefinition, CarouselSlideProps } from '../types/ui';
-import { CarouselSlide, CAROUSEL_SLIDE_DISPLAY_NAME } from '../components/ui/Carousel/CarouselSlide';
+import {
+  CarouselSlide,
+  CAROUSEL_SLIDE_DISPLAY_NAME,
+} from '../components/ui/Carousel/CarouselSlide';
 import { CarouselImage } from '../components/ui/Carousel/CarouselImage';
 import { CarouselCaption } from '../components/ui/Carousel/CarouselCaption';
 
@@ -47,9 +50,7 @@ export function collectCarouselSlideElementsFromChildren(
  * Собирает содержимое слайда из полей item (без children).
  * @param item — описание слайда
  */
-export function buildCarouselSlideContentFromItem(
-  item: CarouselItemDefinition,
-): React.ReactNode {
+export function buildCarouselSlideContentFromItem(item: CarouselItemDefinition): React.ReactNode {
   const slideContentNodes: React.ReactNode[] = [];
 
   if (item.imageSrc) {

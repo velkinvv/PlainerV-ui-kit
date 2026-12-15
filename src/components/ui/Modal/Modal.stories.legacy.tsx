@@ -1342,7 +1342,6 @@ export const UseModalHook: Story = {
   },
 };
 
-
 export const KeepMountedWithLazyInit: Story = {
   render: () => <KeepMountedWithLazyInitDemo />,
   parameters: {

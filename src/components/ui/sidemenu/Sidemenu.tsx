@@ -198,10 +198,13 @@ export const Sidemenu: React.FC<SidemenuProps> = ({
       )
     ) : null;
 
-  const handleItemClick = useCallback((item: SidemenuItem) => {
-    onItemClick?.(item);
-    item.onClick?.();
-  }, [onItemClick]);
+  const handleItemClick = useCallback(
+    (item: SidemenuItem) => {
+      onItemClick?.(item);
+      item.onClick?.();
+    },
+    [onItemClick],
+  );
 
   const isFullLayout = expand.isExpanded;
 

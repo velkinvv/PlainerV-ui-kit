@@ -12,11 +12,13 @@
     "docs:version:check": "node ./scripts/check-docs-version-sync.mjs",
     "docs:version:props": "node ./scripts/build-version-props.mjs",
     "docs:version:snapshots": "node ./scripts/capture-version-snapshots.mjs",
+    "docs:version:switch:check": "node ./scripts/check-version-switching.mjs",
     "build": "npm run content:manifest && vite build && npm run prerender && npm run search:index",
     "analyze": "npm run content:manifest && vite build --mode analyze",
     "prerender": "node ./scripts/prerender.mjs",
     "search:index": "node ./scripts/build-search-index.mjs",
     "prefix:check": "node ./scripts/check-docs-prefix.mjs",
+    "check-links": "node ./scripts/check-docs-links.mjs",
     "preview": "vite preview --port 6500",
     "manifest:check": "node ./scripts/check-manifest-fresh.mjs && npm run docs:version:check && npm run content:source:check && npm run content:parity:check",
     "sync:github-docs": "node ./scripts/sync-docs-from-github.mjs",
@@ -30,8 +32,10 @@
     "react-dom": "^19.0.0",
     "react-live": "^4.1.8",
     "react-router-dom": "^7.9.2",
+    "remark-frontmatter": "^5.0.0",
     "satori": "^0.47.1",
-    "styled-components": "^6.1.0"
+    "styled-components": "^6.1.0",
+    "sucrase": "^3.35.0"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.0",
@@ -46,7 +50,6 @@
     "puppeteer": "^25.13.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
-    "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "shiki": "^3.14.0",
     "typescript": "^5.9.3",

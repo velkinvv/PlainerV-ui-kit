@@ -623,8 +623,7 @@ export const RowBackgroundByRowColorKey: Story = {
     type StoryRowColorKey = 'danger' | 'success';
 
     const rowColorMap: TableRowColorMap<StoryRowColorKey> = {
-      danger: (colors) =>
-        `color-mix(in srgb, ${colors.danger} 14%, ${colors.backgroundSecondary})`,
+      danger: (colors) => `color-mix(in srgb, ${colors.danger} 14%, ${colors.backgroundSecondary})`,
       success: (colors) =>
         `color-mix(in srgb, ${colors.success} 14%, ${colors.backgroundSecondary})`,
     };
@@ -649,10 +648,7 @@ export const RowBackgroundByRowColorKey: Story = {
             </TableHead>
             <TableBody>
               {sampleRows.slice(0, 5).map((rowItem, rowIndex) => (
-                <TableRow<StoryRowColorKey>
-                  key={rowItem.id}
-                  rowColorKey={rowColorKeys[rowIndex]}
-                >
+                <TableRow<StoryRowColorKey> key={rowItem.id} rowColorKey={rowColorKeys[rowIndex]}>
                   <TableCell>{rowItem.name}</TableCell>
                   <TableCell align="right">{rowItem.calories}</TableCell>
                 </TableRow>
@@ -679,8 +675,7 @@ export const ColumnBackgroundByColumnColorKey: Story = {
     type StoryColumnColorKey = 'info' | 'warning';
 
     const columnColorMap: TableColumnColorMap<StoryColumnColorKey> = {
-      info: (colors) =>
-        `color-mix(in srgb, ${colors.info} 12%, ${colors.backgroundSecondary})`,
+      info: (colors) => `color-mix(in srgb, ${colors.info} 12%, ${colors.backgroundSecondary})`,
       warning: (colors) =>
         `color-mix(in srgb, ${colors.warning} 12%, ${colors.backgroundSecondary})`,
     };

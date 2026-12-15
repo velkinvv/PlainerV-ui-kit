@@ -146,7 +146,8 @@ export const LayoutSidebarSlot = styled.aside.withConfig({
     $placement === 'end' ? `1px solid ${theme.colors?.border}` : 'none'};
   box-shadow: ${({ $position, theme }) =>
     $position === 'absolute' ? (theme.boxShadow?.md ?? theme.colors?.shadow ?? 'none') : 'none'};
-  transition: width ${({ $transitionMs }) => $transitionMs}ms ease,
+  transition:
+    width ${({ $transitionMs }) => $transitionMs}ms ease,
     min-width ${({ $transitionMs }) => $transitionMs}ms ease;
 
   &[aria-hidden='true'] {

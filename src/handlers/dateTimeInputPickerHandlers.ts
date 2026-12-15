@@ -1,7 +1,4 @@
-import {
-  parseDateTime,
-  toISODateTimeString,
-} from './dateTimeHandlers';
+import { parseDateTime, toISODateTimeString } from './dateTimeHandlers';
 import type {
   DateTimePickerDraftContext,
   DateTimePickerDraftPhase,
@@ -111,11 +108,7 @@ export function resolveDateTimePickerDraft(
     format: options.format,
   };
 
-  let draftValue = buildDateTimePickerDraftValue(
-    options.draftDates,
-    options.range,
-    options.format,
-  );
+  let draftValue = buildDateTimePickerDraftValue(options.draftDates, options.range, options.format);
 
   if (options.modifyPickerValue) {
     const modifiedDraft = options.modifyPickerValue(draftValue, context);

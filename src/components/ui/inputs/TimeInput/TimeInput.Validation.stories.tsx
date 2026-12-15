@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { TimeInput } from './TimeInput';
+import type { TimeInput } from './TimeInput';
 import legacyMeta, {
   CombinedDisabled,
   DisabledHours,

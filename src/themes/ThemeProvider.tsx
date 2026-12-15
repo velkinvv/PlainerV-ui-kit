@@ -88,10 +88,7 @@ export function ThemeProvider<TThemeMode extends string = BuiltinThemeMode>({
 
   const themesMeta = useMemo(() => getThemeCatalogMeta(resolvedCatalog), [resolvedCatalog]);
 
-  const themeVariants = useMemo(
-    () => getAvailableThemeVariants(themeModes),
-    [themeModes],
-  );
+  const themeVariants = useMemo(() => getAvailableThemeVariants(themeModes), [themeModes]);
 
   const themeByMode = useMemo(() => {
     const map = new Map<TThemeMode, ThemeType>();
@@ -159,7 +156,8 @@ export function ThemeProvider<TThemeMode extends string = BuiltinThemeMode>({
   const colorScheme = activeTheme.mode;
 
   const activeCatalogItem = resolvedCatalog.find((item) => item.name === themeMode);
-  const themeVariant = activeCatalogItem?.variant ?? parseThemeModeToAxes(themeMode, colorScheme).variant;
+  const themeVariant =
+    activeCatalogItem?.variant ?? parseThemeModeToAxes(themeMode, colorScheme).variant;
 
   const setThemeMode = useCallback(
     (nextThemeMode: TThemeMode) => {

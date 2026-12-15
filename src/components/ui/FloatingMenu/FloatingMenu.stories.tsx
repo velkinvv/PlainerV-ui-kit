@@ -305,7 +305,10 @@ export const DynamicSize: Story = {
     },
   },
   render: () => (
-    <FloatingMenuDynamicSizeDemo insertAfterSelection={false} initialOrientation={FloatingMenuOrientation.HORIZONTAL} />
+    <FloatingMenuDynamicSizeDemo
+      insertAfterSelection={false}
+      initialOrientation={FloatingMenuOrientation.HORIZONTAL}
+    />
   ),
 };
 
@@ -321,5 +324,10 @@ export const DynamicSizeRemoveSelected: Story = {
       },
     },
   },
-  render: () => <FloatingMenuDynamicSizeDemo insertAfterSelection initialOrientation={FloatingMenuOrientation.VERTICAL} />,
+  render: () => (
+    <FloatingMenuDynamicSizeDemo
+      insertAfterSelection
+      initialOrientation={FloatingMenuOrientation.VERTICAL}
+    />
+  ),
 };

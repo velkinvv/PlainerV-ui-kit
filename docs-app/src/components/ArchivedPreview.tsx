@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Alert, Card, SegmentedControl, Size } from '@velkinvv/plainerv';
 import { getSnapshotDirectory } from '../versioning';
 import { CodeBlock } from './CodeBlock';
+import { InlineMarkup } from './InlineMarkup';
 
 type ArchivedPreviewProps = {
   version: string;
@@ -52,7 +53,11 @@ export const ArchivedPreview = ({
           ) : null}
         </div>
 
-        {description ? <p>{description}</p> : null}
+        {description ? (
+          <p>
+            <InlineMarkup text={description} />
+          </p>
+        ) : null}
 
         {canShowCode && mode === 'code' ? (
           <CodeBlock code={code ?? ''} />

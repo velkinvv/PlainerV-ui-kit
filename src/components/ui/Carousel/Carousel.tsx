@@ -60,7 +60,6 @@ import {
   carouselHasRenderableThumbnails,
   extractCarouselSlideThumbnails,
 } from '../../../handlers/carouselThumbnailHandlers';
-import { extractCarouselSlideMediaList } from '../../../handlers/carouselSlideMediaHandlers';
 import {
   buildCarouselSlideChangeEvent,
   extractCarouselSlideInfoList,
@@ -247,10 +246,6 @@ export const Carousel: React.FC<CarouselProps> & {
     () => extractCarouselSlideThumbnails(orderedSlideElements),
     [orderedSlideElements],
   );
-  const slideMediaList = useMemo(
-    () => extractCarouselSlideMediaList(orderedSlideElements),
-    [orderedSlideElements],
-  );
   const slideInfoList = useMemo(
     () => extractCarouselSlideInfoList(orderedSlideElements),
     [orderedSlideElements],
@@ -261,7 +256,12 @@ export const Carousel: React.FC<CarouselProps> & {
   const isControlled = isIndexControlled || isSlideIdControlled;
 
   const [internalIndex, setInternalIndex] = useState(() =>
-    resolveCarouselDefaultActiveIndex(slideInfoList, defaultActiveIndex, defaultSlideId, slideCount),
+    resolveCarouselDefaultActiveIndex(
+      slideInfoList,
+      defaultActiveIndex,
+      defaultSlideId,
+      slideCount,
+    ),
   );
 
   const [autoplayRunning, setAutoplayRunning] = useState(autoplay);
@@ -273,9 +273,7 @@ export const Carousel: React.FC<CarouselProps> & {
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const pointerStartPrimaryRef = useRef<number | null>(null);
-  const pointerVelocitySamplesRef = useRef<
-    Array<{ coordinate: number; timestamp: number }>
-  >([]);
+  const pointerVelocitySamplesRef = useRef<Array<{ coordinate: number; timestamp: number }>>([]);
   const viewportPrimarySizeRef = useRef(0);
   const pendingDragOffsetRef = useRef(0);
   const dragAnimationFrameRef = useRef<number | null>(null);
@@ -344,9 +342,15 @@ export const Carousel: React.FC<CarouselProps> & {
   const showProgressBarOuter =
     showProgressBar && progressBarPosition === CarouselProgressBarPosition.OUTER && slideCount > 1;
   const showAutoplayProgressInner =
-    showAutoplayProgress && autoplay && slideCount > 1 && progressBarPosition !== CarouselProgressBarPosition.OUTER;
+    showAutoplayProgress &&
+    autoplay &&
+    slideCount > 1 &&
+    progressBarPosition !== CarouselProgressBarPosition.OUTER;
   const showAutoplayProgressOuter =
-    showAutoplayProgress && autoplay && slideCount > 1 && progressBarPosition === CarouselProgressBarPosition.OUTER;
+    showAutoplayProgress &&
+    autoplay &&
+    slideCount > 1 &&
+    progressBarPosition === CarouselProgressBarPosition.OUTER;
 
   const parallaxTransitionDurationMs = reducedMotion ? 0 : animationDuration;
   const { motionIndex, viewportPrimarySize } = useCarouselParallaxMotion({
@@ -495,17 +499,15 @@ export const Carousel: React.FC<CarouselProps> & {
 
     if (!isControlled && slideCount > 0) {
       setInternalIndex(
-        resolveCarouselDefaultActiveIndex(slideInfoList, defaultActiveIndex, defaultSlideId, slideCount),
+        resolveCarouselDefaultActiveIndex(
+          slideInfoList,
+          defaultActiveIndex,
+          defaultSlideId,
+          slideCount,
+        ),
       );
     }
-  }, [
-    defaultActiveIndex,
-    defaultSlideId,
-    displayOrder,
-    isControlled,
-    slideCount,
-    slideInfoList,
-  ]);
+  }, [defaultActiveIndex, defaultSlideId, displayOrder, isControlled, slideCount, slideInfoList]);
 
   useEffect(() => {
     setAutoplayRunning(autoplay);
@@ -784,7 +786,10 @@ export const Carousel: React.FC<CarouselProps> & {
     return null;
   }
 
-  const renderSlideShell = (slideElement: React.ReactElement<CarouselSlideProps>, slideIndex: number) => {
+  const renderSlideShell = (
+    slideElement: React.ReactElement<CarouselSlideProps>,
+    slideIndex: number,
+  ) => {
     const slideLabel = slideElement.props?.slideLabel;
     const isActive = slideIndex === activeIndex;
     const slideInfo = getCarouselSlideInfoAtIndex(slideInfoList, slideIndex);
@@ -878,51 +883,49 @@ export const Carousel: React.FC<CarouselProps> & {
             ) : null}
 
             <CarouselParallaxContext.Provider value={parallaxContextValue}>
-            {useSlideTrack ? (
-              <CarouselTrack
-                $activeIndex={activeIndex}
-                $transition={slideTransition}
-                $orientation={orientation}
-                $dragOffsetPx={dragOffsetPx}
-                $isDragging={isDragging}
-              >
-                {orderedSlideElements.map((slideElement, slideIndex) => (
-                  <CarouselSlidePane key={slideElement.key ?? slideIndex}>
-                    {renderSlideShell(slideElement, slideIndex)}
-                  </CarouselSlidePane>
-                ))}
-              </CarouselTrack>
-            ) : useEffectAnimation ? (
-              <CarouselEffectSlides
-                animation={resolvedAnimation as CarouselEffectAnimationType}
-                activeIndex={activeIndex}
-                orientation={orientation}
-                effectTransition={effectTransition}
-                orderedSlideElements={orderedSlideElements}
-                renderSlideShell={renderSlideShell}
-              />
-            ) : (
-              <CarouselCrossfadeViewport>
-                {orderedSlideElements.map((slideElement, slideIndex) => {
-                  if (
-                    !shouldRenderCarouselSlide(slideIndex, activeIndex, visibleSlidesRange)
-                  ) {
-                    return null;
-                  }
-
-                  return (
-                    <CarouselCrossfadeSlide
-                      key={slideElement.key ?? slideIndex}
-                      $isActive={slideIndex === activeIndex}
-                      $animation={resolvedAnimation}
-                      $crossfadeDuration={crossfadeDuration}
-                    >
+              {useSlideTrack ? (
+                <CarouselTrack
+                  $activeIndex={activeIndex}
+                  $transition={slideTransition}
+                  $orientation={orientation}
+                  $dragOffsetPx={dragOffsetPx}
+                  $isDragging={isDragging}
+                >
+                  {orderedSlideElements.map((slideElement, slideIndex) => (
+                    <CarouselSlidePane key={slideElement.key ?? slideIndex}>
                       {renderSlideShell(slideElement, slideIndex)}
-                    </CarouselCrossfadeSlide>
-                  );
-                })}
-              </CarouselCrossfadeViewport>
-            )}
+                    </CarouselSlidePane>
+                  ))}
+                </CarouselTrack>
+              ) : useEffectAnimation ? (
+                <CarouselEffectSlides
+                  animation={resolvedAnimation as CarouselEffectAnimationType}
+                  activeIndex={activeIndex}
+                  orientation={orientation}
+                  effectTransition={effectTransition}
+                  orderedSlideElements={orderedSlideElements}
+                  renderSlideShell={renderSlideShell}
+                />
+              ) : (
+                <CarouselCrossfadeViewport>
+                  {orderedSlideElements.map((slideElement, slideIndex) => {
+                    if (!shouldRenderCarouselSlide(slideIndex, activeIndex, visibleSlidesRange)) {
+                      return null;
+                    }
+
+                    return (
+                      <CarouselCrossfadeSlide
+                        key={slideElement.key ?? slideIndex}
+                        $isActive={slideIndex === activeIndex}
+                        $animation={resolvedAnimation}
+                        $crossfadeDuration={crossfadeDuration}
+                      >
+                        {renderSlideShell(slideElement, slideIndex)}
+                      </CarouselCrossfadeSlide>
+                    );
+                  })}
+                </CarouselCrossfadeViewport>
+              )}
             </CarouselParallaxContext.Provider>
 
             {showArrows ? (
@@ -965,10 +968,7 @@ export const Carousel: React.FC<CarouselProps> & {
             ) : null}
 
             {showDots || autoplay ? (
-              <CarouselControlsFooter
-                $dotsPosition={dotsPosition}
-                $orientation={orientation}
-              >
+              <CarouselControlsFooter $dotsPosition={dotsPosition} $orientation={orientation}>
                 {showDots ? (
                   <CarouselDotsList
                     $isVertical={isVerticalOrientation}

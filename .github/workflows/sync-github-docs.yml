@@ -34,7 +34,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci --prefix web --workspaces=false
+        run: npm ci --workspaces=false
 
       - name: Sync docs from GitHub branches
         run: |
@@ -46,18 +46,18 @@ jobs:
           if [ -n "${{ inputs.version }}" ]; then
             SYNC_ARGUMENTS="$SYNC_ARGUMENTS --version ${{ inputs.version }}"
           fi
-          npm run --prefix web docs:sync:github-docs -- $SYNC_ARGUMENTS
+          npm run docs:sync:github-docs -- $SYNC_ARGUMENTS
 
       - name: Check for documentation changes
         id: documentation_changes
         run: |
           set -e
-          if [ -n "$(git status --porcelain -- web/docs-app/content/docs)" ]; then
+          if [ -n "$(git status --porcelain -- docs-app/content/docs)" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            echo "Найдены изменения в web/docs-app/content/docs"
+            echo "Найдены изменения в docs-app/content/docs"
           else
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "Изменений в web/docs-app/content/docs нет, PR не требуется"
+            echo "Изменений в docs-app/content/docs нет, PR не требуется"
           fi
 
       - name: Create Pull Request
@@ -72,4 +72,4 @@ jobs:
           base: "main"
           delete-branch: true
           add-paths: |
-            web/docs-app/content/docs/**
+            docs-app/content/docs/**

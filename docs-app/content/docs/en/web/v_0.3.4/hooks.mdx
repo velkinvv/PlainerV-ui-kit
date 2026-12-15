@@ -1,0 +1,205 @@
+---
+title: Hooks
+description: Public kit hooks — media queries, events, storage, notifications, theme and navigation (v0.3.4)
+---
+
+# Hooks
+
+All hooks are exported from the package root:
+
+```tsx
+import { useModal, useDebounce, useToast } from '@velkinvv/plainerv';
+```
+
+| Hook                                                   | What it does                                |
+| ------------------------------------------------------ | ------------------------------------------- |
+| `useMediaQuery`                                        | Subscribes to a CSS media query             |
+| `useWindowSize` / `useScreenSize` / `useAvailableSize` | Window, screen and available area sizes     |
+| `useIsDesktop`                                         | Desktop layout by window width              |
+| `useDebounce`                                          | Delayed value                               |
+| `useLocalStorage`                                      | State persisted between sessions            |
+| `useClickOutside`                                      | Click or touch outside an element           |
+| `useKeyPress`                                          | Keyboard handler with a modifier            |
+| `useScrollPosition`                                    | Scroll position of the window or an element |
+| `useModal`                                             | Open/close modal state                      |
+| `useToast` + `ToastProvider`                           | Stack of toast notifications                |
+| `useSnackbar` + `SnackbarProvider`                     | Compact notification bar                    |
+| `useMergeTheme`                                        | Merges an override with the active theme    |
+| `useNavigationMenuExpand`                              | Expansion of a compact navigation menu      |
+| `useUiMotionPresets`                                   | Motion presets from the theme               |
+
+## Media and sizes
+
+```tsx
+import { useMediaQuery, useIsDesktop, useWindowSize } from '@velkinvv/plainerv';
+
+const isNarrow = useMediaQuery('(max-width: 768px)');
+const isDesktop = useIsDesktop(); // 1025px threshold
+const wideScreen = useIsDesktop(1440); // custom threshold
+const { width, height } = useWindowSize();
+```
+
+- `useMediaQuery(query)` returns a `boolean` and recomputes on `change`. The initial value is `false` until the first effect, so under SSR the first render counts as "not matched".
+- `useWindowSize()` — `innerWidth`/`innerHeight`, updated on `resize`.
+- `useScreenSize()` — screen sizes (`window.screen`); `useAvailableSize()` — the area without browser panels.
+- `useIsDesktop(minInnerWidthPx = 1025)` — composition over `useWindowSize`; the constant is `DESKTOP_MIN_INNER_WIDTH_PX`.
+
+## Input and events
+
+```tsx
+import { useClickOutside, useDebounce, useKeyPress } from '@velkinvv/plainerv';
+
+const [query, setQuery] = useState('');
+const debouncedQuery = useDebounce(query, 300);
+
+const menuRef = useClickOutside<HTMLDivElement>(() => setOpen(false));
+
+useKeyPress({
+  targetKey: ['Escape', 'Esc'],
+  handler: () => setOpen(false),
+  enabled: isOpen,
+});
+```
+
+- `useDebounce(value, delay)` — the value updates after `delay` ms of idle time.
+- `useClickOutside(handler, enabled = true)` returns a `ref`; the handler fires on `mousedown` and `touchstart` outside the element.
+- `useKeyPress({ targetKey, handler, modifier?, preventDefault?, enabled? })` takes an **object**, not positional arguments; `targetKey` may be a string or an array, comparison is case-insensitive and the listener is attached to `document`.
+
+## State and storage
+
+```tsx
+import { useLocalStorage, useModal } from '@velkinvv/plainerv';
+
+const [density, setDensity, resetDensity] = useLocalStorage('table-density', 'md');
+const { isOpen, open, close, toggle } = useModal();
+```
+
+- `useLocalStorage<T>(key, initialValue)` — `[value, setValue, removeValue]`; `setValue` accepts a value or an updater, like `useState`. Values are read and written via `JSON.parse`/`JSON.stringify`, and changes from other tabs are picked up through the `storage` event. Access errors (private mode, disabled storage) are swallowed and `initialValue` stays.
+- `useModal(initialState = false)` — `{ isOpen, open, close, toggle }`, memory only.
+
+## Scroll
+
+```tsx
+import { useScrollPosition } from '@velkinvv/plainerv';
+
+const { x, y } = useScrollPosition({ throttle: 100 });
+const scrolled = y > 24;
+```
+
+`useScrollPosition({ element?, throttle = 100, enabled = true })` listens to `scroll` with `passive: true` and returns `{ x, y }`. Without `element` the window position is reported; with an element its `scrollLeft`/`scrollTop`. Updates are throttled, so a frame may lag by up to `throttle` ms.
+
+## Notifications
+
+### `useToast` and `ToastProvider`
+
+```tsx
+import { ThemeProvider, ToastProvider, useToast } from '@velkinvv/plainerv';
+
+function Root() {
+  return (
+    <ThemeProvider>
+      <ToastProvider placement="top-right" limit={3} stacked>
+        <App />
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
+
+function SaveButton() {
+  const { showToast } = useToast();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        // second argument is the toast type: 'success' | 'error' | 'warning' | 'info' | 'neutral'
+        showToast('Profile saved', 'success', 'Done', 4000, {
+          actionLabel: 'Undo',
+          onAction: () => revert(),
+          pauseOnHover: true,
+        })
+      }
+    >
+      Save
+    </button>
+  );
+}
+```
+
+`useToast` returns `toasts`, `showToast`, `updateToast`, `isActiveToast`, `hideToast`, `clearToasts`, `pauseToasts`, `playToasts`.
+
+| `ToastProvider` parameter                                                | Meaning                                              |
+| ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| `placement`                                                              | `top-right` (default), `top-center`, `bottom-right`  |
+| `defaultAppearance`                                                      | Appearance of new records                            |
+| `limit`                                                                  | How many toasts are visible at once (`0` — no limit) |
+| `newestOnTop`                                                            | New records on top                                   |
+| `stacked`                                                                | Tight stack overlap                                  |
+| `pauseOnHover` / `pauseOnFocusLoss` / `closeOnClick` / `showProgressBar` | Defaults for every record                            |
+
+The fifth `showToast` argument is `ShowToastOptions`: `appearance`, `actionLabel`, `onAction`, `toastId`, `preventDuplicate`, `dedupeStrategy` (`id` / `content` / `both`), `pauseOnHover`, `pauseOnFocusLoss`, `closeOnClick`, `showProgressBar`.
+
+### `useSnackbar` and `SnackbarProvider`
+
+```tsx
+import { SnackbarProvider, useSnackbar } from '@velkinvv/plainerv';
+
+function Root() {
+  return (
+    <SnackbarProvider placement="bottom-center">
+      <App />
+    </SnackbarProvider>
+  );
+}
+
+function DeleteRow() {
+  const { showSnackbar } = useSnackbar();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        showSnackbar('Row deleted', { duration: 6000, actionLabel: 'Undo', onAction: undo })
+      }
+    >
+      Delete
+    </button>
+  );
+}
+```
+
+`useSnackbar` returns `snackbars`, `showSnackbar`, `hideSnackbar`, `clearSnackbars`. `ShowSnackbarOptions` — `duration` (4000 ms by default, `0` disables auto close), `actionLabel`, `onAction`. Placements: `bottom-center`, `bottom-left`, `bottom-right`.
+
+**Note:** both providers mount their stack into `document.body`, so the hook only works inside the matching provider. `ThemeProvider` must be above them because the components read theme tokens.
+
+## Theme
+
+```tsx
+import { useMergeTheme } from '@velkinvv/plainerv';
+
+const brandTheme = useMergeTheme({ colors: { primary: '#0D9488' } }, { themeMode: 'ocean' });
+```
+
+`useMergeTheme(themeOverride, options?)` merges the override with the base theme: `options.baseTheme`, otherwise the catalog theme for `themeMode`, otherwise the built-in `light`/`dark` by `colorScheme`. See [Theming](/docs/en/web/v_0.3.4/guides/theming).
+
+## Navigation and motion
+
+```tsx
+import { NavigationMenuExpandInteraction, useNavigationMenuExpand } from '@velkinvv/plainerv';
+
+const { isExpanded, effectiveCollapsed, expandRootProps, setExpanded } = useNavigationMenuExpand({
+  expandInteraction: NavigationMenuExpandInteraction.HOVER,
+  defaultExpanded: false,
+});
+```
+
+`useNavigationMenuExpand` keeps the expansion state of a compact menu and returns ready-made handlers (`expandRootProps`: `onMouseEnter`, `onMouseLeave`, `onClick`, `aria-expanded`). With `expandInteraction: NONE` the hook does not manage expansion and `effectiveCollapsed` comes from the `collapsed` prop.
+
+`useUiMotionPresets()` returns motion presets from the theme — use them instead of custom `transition` values so movements match the kit and are disabled under `prefers-reduced-motion`.
+
+## See also
+
+- [Theming](/docs/en/web/v_0.3.4/guides/theming)
+- [Toast](/docs/en/web/v_0.3.4/components/toast)
+- [Snackbar](/docs/en/web/v_0.3.4/components/snackbar)
+- [Sidemenu](/docs/en/web/v_0.3.4/components/sidemenu)
