@@ -28,15 +28,21 @@ export function getOverlayPanelGlassBackground(mode: ThemeColorScheme, onAccent?
 
 /**
  * Резолвит фон всплывающей панели с учётом glass-темы.
+ * В glass используется плотная поверхность `surfaceFloating` из темы (dropdowns.variants),
+ * иначе текст пунктов сливается с фоном страницы. Лёгкая прозрачность остаётся запасным вариантом.
  * @param theme — активная тема styled-components
- * @param fallbackBackground — фон в обычной теме (например из `theme.dropdowns.variants`)
+ * @param fallbackBackground — фон панели из темы (например из `theme.dropdowns.variants`)
  */
 export function resolveOverlayPanelBackground(
   theme: ThemeType,
   fallbackBackground?: string,
 ): string {
   if (isOverlayPanelGlassTheme(theme)) {
-    return getOverlayPanelGlassBackground(theme.mode, theme.colors?.onAccent);
+    return (
+      fallbackBackground ??
+      theme.dropdowns?.variants?.default?.background ??
+      getOverlayPanelGlassBackground(theme.mode, theme.colors?.onAccent)
+    );
   }
 
   return fallbackBackground ?? theme.colors.backgroundSecondary;

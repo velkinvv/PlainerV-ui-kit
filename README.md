@@ -9,7 +9,7 @@
 
 **Текущая версия:** `0.3.4` · ветка [`v_0.3.4`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4) · React 18+/19 · styled-components 6.x
 
-**Документация:** собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` после публикации пакета; адрес появится здесь после первой выкладки.
+**Документация:** собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` при push в `main` — см. раздел [«Деплой документации»](#-деплой-документации).
 
 ## 🚀 Возможности
 
@@ -452,6 +452,29 @@ Storybook остаётся инструментом разработки: ист
 cd web
 npm run storybook
 ```
+
+## 🚀 Деплой документации
+
+Документация публикуется workflow `.github/workflows/docs-deploy.yml` при push в `main` (слияние релизной ветки) и вручную через **Actions → Docs Deploy → Run workflow** (деплой или откат на предыдущий релиз).
+
+Скрипт `scripts/deploy-docs.sh` выкладывает статику по SSH в `${DOCS_DEPLOY_PATH}/releases/<версия>-<sha>/docs`, атомарно переключает симлинк `current`, поднимает контейнер `plainerv-docs` (nginx в сети `klassar-network`) и перезагружает Nginx Proxy Manager. Если страница не проходит проверку после переключения, возвращается предыдущий релиз.
+
+Один раз настроить:
+
+1. **SSH-ключ** для GitHub Actions: `~/.ssh/plainerv_docs` и `~/.ssh/plainerv_docs.pub`; публичную часть добавить в `authorized_keys` пользователя на сервере, отпечаток хоста получить через `ssh-keyscan -H <хост>`.
+2. **Secrets** (Settings → Secrets and variables → Actions → Secrets):
+   - `DOCS_DEPLOY_HOST` — хост сервера;
+   - `DOCS_DEPLOY_USER` — пользователь SSH (`root`);
+   - `DOCS_DEPLOY_PATH` — каталог релизов, например `/opt/plainerv-docs`;
+   - `DOCS_DEPLOY_SSH_KEY` — приватный ключ целиком;
+   - `DOCS_DEPLOY_KNOWN_HOSTS` — вывод `ssh-keyscan -H <хост>`.
+3. **Variables** (Settings → Secrets and variables → Actions → Variables):
+   - `DOCS_SITE_URL` — домен без `/docs`, например `https://docs.example.com` (обязателен: без него не соберутся canonical, hreflang и sitemap);
+   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`, например `https://docs.example.com/docs/ru/web/v_0.3.4/components/button/`;
+   - `DOCS_DEPLOY_PORT` — порт SSH, по умолчанию `22`.
+4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt.
+
+Контейнер и сеть `klassar-network` поднимаются при первом деплое автоматически; конфигурация лежит в `deploy/docker-compose.docs.yml` и `deploy/nginx/container.conf`. Для отдельного nginx-хоста без NPM остаётся `deploy/nginx/docs.conf`.
 
 ## 🎨 Дизайн система
 

@@ -1,0 +1,27 @@
+# Контейнеры документации PlainerV на сервере (тот же хост, что и klassar).
+#
+# Файл выкладывается scripts/deploy-docs.sh в ${DOCS_DEPLOY_PATH}/docker-compose.yml;
+# рядом пишется .env с DOCS_ROOT (корень релизов, созданный deploy-docs.sh).
+#
+# Nginx Proxy Manager (klassar-prod-npm из сети klassar-network) проксирует
+# домен документации на контейнер plainerv-docs:80. Наружу порты не публикуются.
+services:
+  docs:
+    image: nginx:1.27-alpine
+    container_name: plainerv-docs
+    restart: unless-stopped
+    volumes:
+      # Монтируем весь корень релизов: симлинк current переключается без
+      # пересоздания контейнера, nginx читает его на каждый запрос.
+      - ${DOCS_ROOT:?DOCS_ROOT не задан}:/srv/plainerv-docs:ro
+      - ${DOCS_ROOT}/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ${DOCS_ROOT}/nginx/snippets:/etc/nginx/snippets:ro
+    networks:
+      - klassar-network
+    labels:
+      - "com.plainerv.service=docs"
+
+networks:
+  klassar-network:
+    external: true
+    name: klassar-network

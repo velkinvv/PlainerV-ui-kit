@@ -2,10 +2,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { extractCodeFromRenderText } from '../src/handlers/storybookRenderSnippet.js';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, '../src/components/ui');
+
+// Node не импортирует TypeScript напрямую: транспилируем общий ESM-хелпер из src в data-URL модуль.
+const renderSnippetTs = fs.readFileSync(
+  path.resolve(SCRIPT_DIR, '../src/handlers/storybookRenderSnippet.ts'),
+  'utf8',
+);
+const renderSnippetJs = ts.transpileModule(renderSnippetTs, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
+}).outputText;
+const { extractCodeFromRenderText } = await import(
+  `data:text/javascript;base64,${Buffer.from(renderSnippetJs).toString('base64')}`
+);
 
 const isIdentifier = (node, text) => ts.isIdentifier(node) && node.text === text;
 

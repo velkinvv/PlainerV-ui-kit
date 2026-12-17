@@ -13,7 +13,7 @@ const attachedSegmentChildSelector = '& > :is(.ui-button, .ui-icon-button, butto
  * Корневая обёртка группы кнопок.
  * @property $orientation - Направление flex
  * @property $attached - Режим склеенных границ (gap 0, общий силуэт по макету Figma)
- * @property $size - Размер дочерних кнопок (высота из темы; внешний радиус — theme.borderRadius)
+ * @property $size - Размер группы (внешний радиус — theme.borderRadius; размер дочерних кнопок задаёт `ButtonGroup`)
  * @property $attachedShape - Сегмент или капсула
  * @property $fullWidth - На всю ширину родителя
  */

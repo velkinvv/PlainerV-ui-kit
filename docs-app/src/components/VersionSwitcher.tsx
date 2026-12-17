@@ -1,4 +1,4 @@
-import { Select, Size, Tag } from '@velkinvv/plainerv';
+import { Button, Select, Size, Tag } from '@velkinvv/plainerv';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import docsVersioning from '../../docs-versioning.config.json';
@@ -10,7 +10,7 @@ type VersionEntry = {
   live: boolean;
 };
 
-const VersionBar = styled.div`
+const VersionBar = styled.div<{ $bare?: boolean }>`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,11 +18,15 @@ const VersionBar = styled.div`
   padding: 10px 12px;
   border: 1px solid rgba(127, 127, 127, 0.25);
   border-radius: 12px;
-`;
 
-const VersionTitle = styled.span`
-  font-size: 13px;
-  opacity: 0.75;
+  ${({ $bare }) =>
+    $bare &&
+    `
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  `}
 `;
 
 /**
@@ -80,11 +84,13 @@ export const VersionSwitcher = ({
   platform,
   version,
   routeSuffix = '',
+  bare = false,
 }: {
   locale: string;
   platform: string;
   version: string;
   routeSuffix?: string;
+  bare?: boolean;
 }) => {
   const navigate = useNavigate();
   const entries = resolveVersionEntries(platform);
@@ -97,25 +103,31 @@ export const VersionSwitcher = ({
   const isLive = current?.live === true;
 
   return (
-    <VersionBar data-version-switcher="">
-      <VersionTitle>Версия:</VersionTitle>
+    <VersionBar
+      $bare={bare}
+      data-version-switcher=""
+      data-version-status={isLive ? 'live' : 'archived'}
+    >
+      {bare ? null : (
+        <>
+          <Tag
+            size={Size.SM}
+            colorVariant={isLive ? 'primary' : 'neutral'}
+            appearance={isLive ? 'filled' : 'outline'}
+          >
+            {current?.label ?? version}
+          </Tag>
 
-      <Tag
-        size={Size.SM}
-        colorVariant={isLive ? 'primary' : 'neutral'}
-        appearance={isLive ? 'filled' : 'outline'}
-      >
-        {current?.label ?? version}
-      </Tag>
-
-      {isLive ? (
-        <Tag size={Size.SM} colorVariant="success" statusDisplay="marker">
-          актуальная
-        </Tag>
-      ) : (
-        <Tag size={Size.SM} colorVariant="warning" statusDisplay="marker">
-          архивная
-        </Tag>
+          {isLive ? (
+            <Tag size={Size.SM} colorVariant="success" statusDisplay="marker">
+              актуальная
+            </Tag>
+          ) : (
+            <Tag size={Size.SM} colorVariant="warning" statusDisplay="marker">
+              архивная
+            </Tag>
+          )}
+        </>
       )}
 
       <Select
@@ -124,25 +136,24 @@ export const VersionSwitcher = ({
         aria-label="Версия документации"
         options={entries.map((entry) => ({
           value: entry.id,
-          label: entry.live ? `${entry.label} — актуальная` : entry.label,
+          label: entry.live && !bare ? `${entry.label} — актуальная` : entry.label,
         }))}
         value={version}
-        onChange={(event) =>
-          navigate(resolveVersionHref(locale, platform, event.target.value, routeSuffix))
+        onChange={() => {}}
+        onValueChange={(next) =>
+          navigate(resolveVersionHref(locale, platform, String(next), routeSuffix))
         }
       />
 
       {!isLive && liveVersion ? (
-        <Select
-          autoWidth
+        <Button
           size={Size.SM}
-          aria-label="Актуальная версия"
-          options={[{ value: liveVersion.id, label: `перейти к ${liveVersion.label}` }]}
-          value={liveVersion.id}
-          onChange={() =>
+          onClick={() =>
             navigate(resolveVersionHref(locale, platform, liveVersion.id, routeSuffix))
           }
-        />
+        >
+          Перейти к {liveVersion.label}
+        </Button>
       ) : null}
     </VersionBar>
   );

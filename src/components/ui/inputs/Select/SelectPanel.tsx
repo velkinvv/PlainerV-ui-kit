@@ -76,6 +76,9 @@ import {
   reorderSelectDropdownItemsSelectedFirst,
 } from './handlers';
 
+/** Заглушка для скрытого `select`: при контролируемом `value` React требует обработчика `onChange`. */
+const noopSelectChange = (): void => undefined;
+
 /**
  * Селект с панелью как у `Dropdown` (`mode="select"` | `searchSelect`): скрытый нативный `select` для форм.
  * @param props - Пропсы панельного режима, включая `mode`.
@@ -938,7 +941,7 @@ export const SelectPanel = forwardRef<HTMLSelectElement, SelectProps>(
         multiple={isMultiple}
         required={required}
         disabled={selectDisabled}
-        onChange={onChange}
+        onChange={onChange ?? noopSelectChange}
         {...rest}
         value={hiddenSelectValue as string | string[]}
         tabIndex={-1}

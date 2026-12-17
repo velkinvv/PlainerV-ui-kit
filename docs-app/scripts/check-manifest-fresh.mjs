@@ -12,6 +12,7 @@ const CONTENT_MANIFEST_SCRIPT = path.resolve(SCRIPT_DIR, 'build-content-manifest
 const trackedArtifacts = [
   'docs-app/src/generated/docs-manifest.json',
   'docs-app/src/generated/docs-manifest.ts',
+  'docs-app/src/generated/storybook-registry.ts',
   'docs-app/src/generated/content-manifest.json',
   'docs-app/src/generated/content-manifest.ts',
   'docs-app/public/llms.txt',

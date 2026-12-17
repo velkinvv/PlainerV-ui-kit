@@ -1341,7 +1341,7 @@ export const DOC_SWITCH = `
 Значение — через **checked** / **defaultChecked** и нативное событие **change** (\`event.target.checked\`).
 
 ### Цвет включённого трека (\`color\`)
-Пресеты темы (**ControlColor**): **\`primary\`** | **\`success\`** (default) | **\`error\`** | **\`warning\`** | **\`info\`**.  
+Пресеты темы (**ControlColor**): **\`primary\`** | **\`success\`** (default) | **\`error\`** | **\`warning\`** | **\`info\`**.
 Либо произвольный CSS-цвет: \`color="#9c27b0"\`. Тот же API у **Checkbox** и **RadioButton**.
 
 Storybook: **UI Kit → Buttons → Switch**.

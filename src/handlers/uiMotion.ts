@@ -7,7 +7,15 @@ const springSnappy: Transition = { type: 'spring', stiffness: 520, damping: 38, 
 const springCard: Transition = { type: 'spring', stiffness: 420, damping: 30 };
 
 /**
+ * Переход нажатия кнопки: без отскока, чтобы размер не перелетал за исходный.
+ * Кривая ease-out с короткой длительностью.
+ */
+const pressTransition: Transition = { duration: 0.12, ease: [0.2, 0, 0, 1] };
+
+/**
  * Обратная связь нажатия для обычной кнопки и IconButton.
+ * Кнопка не масштабируется (scale искажает текст и границы и даёт «рост» на отскоке),
+ * а слегка проседает на 1px и чуть темнеет.
  * @param reducedMotion — результат `useReducedMotion()` из framer-motion
  * @param active — не disabled и не loading
  */
@@ -16,8 +24,8 @@ export function uiMotionButtonPress(reducedMotion: boolean | null, active: boole
     return {};
   }
   return {
-    whileTap: { scale: 0.97 },
-    transition: springSnappy,
+    whileTap: { y: 1, filter: 'brightness(0.95)' },
+    transition: pressTransition,
   };
 }
 

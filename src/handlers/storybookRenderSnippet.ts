@@ -8,7 +8,7 @@
  * - return <JSX />
  * Если JSX не найден, возвращает исходный текст.
  */
-const extractParenthesizedBlockAfter = (source, prefix) => {
+const extractParenthesizedBlockAfter = (source: string, prefix: RegExp): string | null => {
   const match = source.match(prefix);
   if (!match || match.index === undefined) {
     return null;
@@ -34,12 +34,12 @@ const extractParenthesizedBlockAfter = (source, prefix) => {
   return source.slice(match.index + match[0].length, index - 1).trim();
 };
 
-const extractReturnJsxWithoutParens = (source) => {
+const extractReturnJsxWithoutParens = (source: string): string | null => {
   const match = source.match(/return\s+(<[\s\S]+?);/);
   return match?.[1]?.trim() ?? null;
 };
 
-const extractArrowRenderJsx = (source) => {
+const extractArrowRenderJsx = (source: string): string | null => {
   const match = source.match(/render\s*:\s*\([^)]*\)\s*=>\s*(<[\s\S]+)/);
   if (!match?.[1]) {
     return null;
@@ -62,7 +62,7 @@ const extractArrowRenderJsx = (source) => {
   return fragment.length > 0 ? fragment : null;
 };
 
-const extractCodeFromRenderText = (renderText) => {
+export const extractCodeFromRenderText = (renderText: string): string => {
   const source = renderText.trim();
 
   return (
@@ -76,5 +76,3 @@ const extractCodeFromRenderText = (renderText) => {
     source
   );
 };
-
-module.exports = { extractCodeFromRenderText };

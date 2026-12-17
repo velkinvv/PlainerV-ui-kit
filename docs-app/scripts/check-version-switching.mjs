@@ -121,10 +121,19 @@ const checkSwitcher = (html, { routePath, currentVersionId, versionIds }) => {
 
 const checkVersionPage = (
   html,
-  { routePath, localeId, isLive, liveVersionId, platformId, routeSuffix, hasExamples },
+  {
+    routePath,
+    localeId,
+    isLive,
+    liveVersionId,
+    liveVersionLabel,
+    platformId,
+    routeSuffix,
+    hasExamples,
+  },
 ) => {
-  const hasLiveTag = html.includes('>актуальная<');
-  const hasArchiveTag = html.includes('>архивная<');
+  const hasLiveTag = html.includes('data-version-status="live"');
+  const hasArchiveTag = html.includes('data-version-status="archived"');
 
   if (isLive) {
     check(hasLiveTag, `${routePath}: нет отметки «актуальная»`);
@@ -188,17 +197,17 @@ const checkVersionPage = (
     `${routePath}: canonical «${canonical}» должен вести на …${expectedCanonicalPath}`,
   );
 
-  const liveSelect = findSelect(html, 'Актуальная версия');
-  check(liveSelect !== null, `${routePath}: нет перехода к актуальной версии`);
-
-  if (liveSelect) {
-    check(
-      liveSelect.some((option) => option.value === liveVersionId),
-      `${routePath}: переход к актуальной версии предлагает ${liveSelect
-        .map((option) => option.value)
-        .join(', ')}, ожидалась ${liveVersionId}`,
-    );
-  }
+  // В компактном переключателе шапки переход к актуальной версии — кнопка,
+  // а не отдельный select с единственной опцией. Между текстом и подстановкой
+  // версии React-рендер оставляет комментарий `<!-- -->`, поэтому используем
+  // выражение, а не точную подстроку.
+  const liveButtonPattern = new RegExp(
+    `>Перейти к (?:<!-- -->)?${liveVersionLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<`,
+  );
+  check(
+    liveButtonPattern.test(html),
+    `${routePath}: нет перехода к актуальной версии (кнопка «Перейти к ${liveVersionLabel}» для ${liveVersionId})`,
+  );
 };
 
 const main = async () => {
@@ -217,6 +226,8 @@ const main = async () => {
   const versionIds = platform.versions.map((item) => item.id);
   const liveVersionId =
     platform.versions.find((item) => item.live)?.id ?? platform.defaultVersionId;
+  const liveVersionLabel =
+    platform.versions.find((item) => item.id === liveVersionId)?.label ?? liveVersionId;
   const builtRoutes = new Set(await collectBuiltRoutes(distDir));
 
   let checkedPages = 0;
@@ -252,6 +263,7 @@ const main = async () => {
           localeId: locale.id,
           isLive,
           liveVersionId,
+          liveVersionLabel,
           platformId: platform.id,
           routeSuffix: '',
           hasExamples: false,
@@ -277,6 +289,7 @@ const main = async () => {
           localeId: locale.id,
           isLive,
           liveVersionId,
+          liveVersionLabel,
           platformId: platform.id,
           routeSuffix: `/components/${component.slug}`,
           hasExamples: true,

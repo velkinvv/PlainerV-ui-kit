@@ -225,8 +225,21 @@ const main = async () => {
 
         if (!options.force && fsSync.existsSync(pngPath) && fsSync.existsSync(jsonPath)) {
           skipped += 1;
-          indexEntries.push({ component: component.slug, exampleId: example.id, title: example.title });
+          indexEntries.push({
+            component: component.slug,
+            exampleId: example.id,
+            title: example.title,
+          });
           continue;
+        }
+
+        // Примеры собраны в переключатель вариантов: активный рендерится один,
+        // поэтому перед снимком открываем нужный таб.
+        const tabSelector = `[data-example-tab="${example.id}"]`;
+        const tab = await page.$(tabSelector);
+        if (tab) {
+          await tab.click();
+          await new Promise((resolve) => setTimeout(resolve, 350));
         }
 
         const selector = `[data-example-id="${example.id}"] [data-preview-canvas]`;
@@ -259,7 +272,11 @@ const main = async () => {
           'utf8',
         );
 
-        indexEntries.push({ component: component.slug, exampleId: example.id, title: example.title });
+        indexEntries.push({
+          component: component.slug,
+          exampleId: example.id,
+          title: example.title,
+        });
         captured += 1;
         console.log(`[snapshots] ${component.slug}/${example.id}: снято`);
       }

@@ -48,7 +48,7 @@ export const StyledIconButton = styled(motion.button).withConfig(
   line-height: 0;
 
   /* Размеры кнопки: квадрат со стороной как min-height Input того же size */
-  ${({ size = Size.MD }) => {
+  ${({ size = Size.SM }) => {
     const boxSize = resolveControlMinHeight(size);
     switch (size) {
       case Size.SM:

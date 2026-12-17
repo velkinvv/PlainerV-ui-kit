@@ -7,6 +7,10 @@ import chokidar from 'chokidar';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_APP_ROOT = path.resolve(SCRIPT_DIR, '..');
 const UI_DOCS_GLOB = path.resolve(DOCS_APP_ROOT, '../src/components/ui/**/*.docs.tsx');
+const UI_STORIES_GLOBS = [
+  path.resolve(DOCS_APP_ROOT, '../src/components/ui/**/*.stories.tsx'),
+  path.resolve(DOCS_APP_ROOT, '../src/components/ui/**/*.stories.legacy.tsx'),
+];
 // Описания пропсов берутся из `src/types`, поэтому правка JSDoc в типах тоже
 // должна пересобирать манифест — иначе таблица пропсов остаётся со старыми описаниями.
 const UI_TYPES_GLOB = path.resolve(DOCS_APP_ROOT, '../src/types/**/*.ts');
@@ -69,13 +73,22 @@ const runManifestBuild = async () => {
 
 runManifestBuild();
 
-const watcher = chokidar.watch([UI_DOCS_GLOB, UI_TYPES_GLOB, CONTENT_GLOB], {
-  ignoreInitial: true,
-});
+const watcher = chokidar.watch(
+  [UI_DOCS_GLOB, ...UI_STORIES_GLOBS, UI_TYPES_GLOB, CONTENT_GLOB],
+  {
+    ignoreInitial: true,
+    ignored: (filePath) => filePath.includes('.generated.stories.'),
+  },
+);
 
-watcher.on('add', runManifestBuild);
-watcher.on('change', runManifestBuild);
-watcher.on('unlink', runManifestBuild);
+const handleStorybookChange = (filePath) => {
+  if (filePath.includes('.generated.stories.')) return;
+  runManifestBuild();
+};
+
+watcher.on('add', handleStorybookChange);
+watcher.on('change', handleStorybookChange);
+watcher.on('unlink', handleStorybookChange);
 
 const viteProcess = spawn(process.execPath, [VITE_BIN, '--port', '6500'], {
   cwd: DOCS_APP_ROOT,

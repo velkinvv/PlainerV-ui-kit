@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Input, Link, Size } from '@velkinvv/plainerv';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -279,7 +274,9 @@ export const DocsSearch = ({ fallbackLocale }: DocsSearchProps) => {
                   href={hit.url}
                   role="option"
                   aria-selected={index === activeIndex}
-                  className={index === activeIndex ? 'docs-search-hit is-active' : 'docs-search-hit'}
+                  className={
+                    index === activeIndex ? 'docs-search-hit is-active' : 'docs-search-hit'
+                  }
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={(event) => {
                     // Ведём переход роутером, чтобы не перезагружать страницу.

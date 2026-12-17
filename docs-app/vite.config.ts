@@ -73,6 +73,10 @@ export default defineConfig(({ command, mode }) => {
               find: /^@\//,
               replacement: `${path.resolve(__dirname, '../src')}/`,
             },
+            {
+              find: /^@storybook\/test$/,
+              replacement: path.resolve(__dirname, 'src/lib/storybookTestShim.ts'),
+            },
           ]
         : [],
     },

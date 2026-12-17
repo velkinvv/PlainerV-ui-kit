@@ -10,7 +10,8 @@ import {
   useState,
 } from 'react';
 import {
-  Button,
+  Breadcrumb,
+  type BreadcrumbItem,
   Card,
   List,
   Link as KitLink,
@@ -30,6 +31,7 @@ import {
   Navigate,
   Route,
   Routes,
+  useLocation,
   useNavigate,
   useParams,
 } from 'react-router-dom';
@@ -37,15 +39,17 @@ import docsVersioning from '../docs-versioning.config.json';
 import { ClientOnly } from './components/ClientOnly';
 import { DocsSearch } from './components/DocsSearch';
 import { VersionSwitcher } from './components/VersionSwitcher';
-import { ArchivedPreview } from './components/ArchivedPreview';
 import { InlineMarkup } from './components/InlineMarkup';
-import { ComponentPreview } from './components/ComponentPreview';
+import { MarkdownContent } from './components/MarkdownContent';
+import { ExamplesShowcase } from './components/ExamplesShowcase';
 import { MdxProviders } from './components/MdxComponents';
 import { ComponentStatusBadge } from './components/ComponentStatusBadge';
 import { VariantGrid } from './components/VariantGrid';
 import { PropsTable } from './components/PropsTable';
 import { VersionPropsTable } from './components/VersionPropsTable';
-import { ThemeAxisSwitcher } from './components/ThemeAxisSwitcher';
+import { ThemeSettingsPopover } from './components/ThemeSettingsPopover';
+import { ThemeRadiusProvider } from './components/ThemeRadiusProvider';
+import { DEFAULT_RADIUS_PRESET, type RadiusPreset } from './lib/themeRadius';
 import { isLiveVersion } from './versioning';
 import { contentManifest } from './generated/content-manifest';
 import { docsManifest } from './generated/docs-manifest';
@@ -63,17 +67,12 @@ type DocsRouteParams = {
   slug?: string;
 };
 
-export type ThemeAxisState = {
-  colorMode: 'light' | 'dark';
-  density: 'comfortable' | 'compact';
-  radius: 'md' | 'lg';
-  palette: 'brand' | 'neutral';
-};
-
 const DocsShell = styled.div`
-  max-width: 1080px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 24px;
+  padding: clamp(12px, 2vw, 28px) clamp(12px, 2.5vw, 40px);
+  box-sizing: border-box;
 `;
 
 const DocsToolbar = styled.div`
@@ -90,12 +89,12 @@ const DocsToolbar = styled.div`
 
 const DocsLayout = styled.div`
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+  gap: clamp(16px, 1.6vw, 28px);
   align-items: start;
 
   @media (max-width: 980px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
@@ -104,6 +103,7 @@ const SidebarRoot = styled.aside`
   top: 16px;
   display: grid;
   gap: 14px;
+  min-width: 0;
   max-height: calc(100vh - 40px);
   overflow: auto;
   padding-right: 6px;
@@ -111,6 +111,8 @@ const SidebarRoot = styled.aside`
   @media (max-width: 980px) {
     position: static;
     max-height: none;
+    max-width: 100%;
+    overflow-x: auto;
     border: 1px solid rgba(127, 127, 127, 0.25);
     border-radius: 12px;
     padding: 12px;
@@ -119,7 +121,9 @@ const SidebarRoot = styled.aside`
 
 const DocsMainStyled = styled.main`
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+  min-width: 0;
 `;
 
 /**
@@ -143,6 +147,57 @@ const DocsMain = ({ children, className }: { children: ReactNode; className?: st
     <DocsMainStyled className={className} data-pagefind-filter={`locale:${routeState.locale}`}>
       {children}
     </DocsMainStyled>
+  );
+};
+
+type DocsBreadcrumbEntry = {
+  id: string;
+  label: ReactNode;
+  to?: string;
+};
+
+/**
+ * Хлебные крошки на компоненте кита: `href` остаётся в разметке для краулеров
+ * и открытия в новой вкладке, а обычный клик ведём клиентским роутером.
+ */
+const DocsBreadcrumbs = ({ items }: { items: DocsBreadcrumbEntry[] }) => {
+  const navigate = useNavigate();
+  const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+  const breadcrumbItems: BreadcrumbItem[] = items.map((item) => {
+    if (!item.to) {
+      return { id: item.id, label: item.label };
+    }
+
+    const to = item.to;
+
+    return {
+      id: item.id,
+      label: item.label,
+      href: `${baseUrl}${to}`,
+      onClick: (event) => {
+        if (
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        navigate(to);
+      },
+    };
+  });
+
+  return (
+    <Breadcrumb
+      className="docs-breadcrumbs"
+      ariaLabel="Хлебные крошки"
+      items={breadcrumbItems}
+    />
   );
 };
 
@@ -193,42 +248,61 @@ const selectGuides = (locale: string, platform: string, version: string) =>
     (guide) => guide.locale === locale && guide.platform === platform && guide.version === version,
   );
 
-const RouteSwitchers = ({
-  locale,
-  platform,
-  version,
-  routeSuffix = '',
-}: {
-  locale: string;
-  platform: string;
-  version: string;
-  routeSuffix?: string;
-}) => {
+const GlobalLanguageSwitcher = () => {
+  const location = useLocation();
   const navigate = useNavigate();
+  const segments = location.pathname.split('/').filter(Boolean);
+  const currentLocale = supportedLocales.has(segments[0] ?? '') ? segments[0] : defaultLocale;
+
+  const handleLocaleChange = (nextLocale: string) => {
+    if (nextLocale === currentLocale) {
+      return;
+    }
+
+    if (!supportedLocales.has(segments[0] ?? '')) {
+      navigate(`/${nextLocale}/${defaultPlatform}/${defaultVersion}`);
+      return;
+    }
+
+    const rest = segments.slice(1);
+    const suffix = rest.length > 0 ? `/${rest.join('/')}` : `/${defaultPlatform}/${defaultVersion}`;
+    navigate(`/${nextLocale}${suffix}`);
+  };
 
   return (
-    <div className="docs-switchers">
-      <div className="docs-switcher-group">
-        <span className="docs-switcher-title">Язык:</span>
-        <SegmentedControl
-          size={Size.SM}
-          ariaLabel="Язык документации"
-          value={locale}
-          options={docsVersioning.locales.map((item) => ({
-            value: item.id,
-            label: item.label,
-          }))}
-          onChange={(nextValue) => navigate(`/${nextValue}/${platform}/${version}${routeSuffix}`)}
-        />
-      </div>
-
-      <VersionSwitcher
-        locale={locale}
-        platform={platform}
-        version={version}
-        routeSuffix={routeSuffix}
+    <div className="docs-switcher-group">
+      <SegmentedControl
+        size={Size.SM}
+        ariaLabel="Язык документации"
+        value={currentLocale}
+        options={docsVersioning.locales.map((item) => ({
+          value: item.id,
+          label: item.label,
+        }))}
+        onChange={(nextValue) => handleLocaleChange(String(nextValue))}
       />
     </div>
+  );
+};
+
+const GlobalVersionSwitcher = () => {
+  const location = useLocation();
+  const segments = location.pathname.split('/').filter(Boolean);
+  const hasRoute = supportedLocales.has(segments[0] ?? '');
+  const platform =
+    hasRoute && supportedPlatforms.has(segments[1] ?? '') ? segments[1] : defaultPlatform;
+  const versions = resolveVersionIds(platform);
+  const version = hasRoute && versions.includes(segments[2] ?? '') ? segments[2] : defaultVersion;
+  const routeSuffix = hasRoute && segments.length > 3 ? `/${segments.slice(3).join('/')}` : '';
+
+  return (
+    <VersionSwitcher
+      locale={hasRoute ? segments[0] : defaultLocale}
+      platform={platform}
+      version={version}
+      routeSuffix={routeSuffix}
+      bare
+    />
   );
 };
 
@@ -369,12 +443,6 @@ const ComponentListPage = () => {
               <dd>{guides.length}</dd>
             </div>
           </dl>
-
-          <RouteSwitchers
-            locale={routeState.locale}
-            platform={routeState.platform}
-            version={routeState.version}
-          />
         </section>
 
         {guides.length > 0 ? (
@@ -444,10 +512,7 @@ const ComponentListPage = () => {
                           <span className="docs-tile-body">
                             <span className="docs-tile-title">
                               {component.name}
-                              <ComponentStatusBadge
-                                status={component.status}
-                                since={component.since}
-                              />
+                              <ComponentStatusBadge status={component.status} />
                             </span>
                             <span className="docs-tile-text">
                               <InlineMarkup text={component.description} />
@@ -474,13 +539,7 @@ const ComponentListPage = () => {
   );
 };
 
-const ComponentPage = ({
-  themeAxes,
-  onThemeAxesChange,
-}: {
-  themeAxes: ThemeAxisState;
-  onThemeAxesChange: (next: ThemeAxisState) => void;
-}) => {
+const ComponentPage = () => {
   const params = useParams<DocsRouteParams>();
   const routeState = resolveRouteState(params);
 
@@ -507,91 +566,95 @@ const ComponentPage = ({
       />
 
       <DocsMain>
-        <Link
-          className="docs-back"
-          to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}
-        >
-          ← Все компоненты
-        </Link>
-
-        <RouteSwitchers
-          locale={routeState.locale}
-          platform={routeState.platform}
-          version={routeState.version}
-          routeSuffix={`/components/${component.slug}`}
+        <DocsBreadcrumbs
+          items={[
+            {
+              id: 'components',
+              label: 'Компоненты',
+              to: `/${routeState.locale}/${routeState.platform}/${routeState.version}`,
+            },
+            { id: 'group', label: component.group },
+            { id: 'component', label: component.name },
+          ]}
         />
 
-        <header className="docs-header">
-          <h1>{component.name}</h1>
-          <ComponentStatusBadge status={component.status} since={component.since} />
-        </header>
-        <p>
-          <InlineMarkup text={component.description} />
-        </p>
-
-        {isArchived ? (
-          <div className="docs-archive-notice" role="note">
-            Архивная версия {routeState.version}: примеры показаны статичными превью и кодом,
-            Playground и переключатель тем доступны только в актуальной версии.
+        <header className="docs-component-hero">
+          <span className="docs-component-hero-glow" aria-hidden="true" />
+          <span className="docs-component-hero-eyebrow">UI Kit · {component.group}</span>
+          <div className="docs-component-hero-title">
+            <h1>{component.name}</h1>
+            <ComponentStatusBadge status={component.status} />
           </div>
-        ) : (
-          <ThemeAxisSwitcher
-            state={themeAxes}
-            onChange={onThemeAxesChange}
-            themes={Array.from(
-              new Set(component.examples.flatMap((example) => example.themes ?? [])),
-            )}
-          />
-        )}
+          <p className="docs-component-hero-lead">
+            <InlineMarkup text={component.description} />
+          </p>
+          <dl className="docs-component-meta">
+            <div className="docs-component-meta-item">
+              <dt>Примеры</dt>
+              <dd>{component.examples.length}</dd>
+            </div>
+            <div className="docs-component-meta-item">
+              <dt>Пропсы</dt>
+              <dd>{component.props?.items?.length ?? 0}</dd>
+            </div>
+          </dl>
+        </header>
 
-        <section className="docs-section">
-          <h2>Примеры</h2>
-          {component.examples.map((example) =>
-            isArchived ? (
-              <ArchivedPreview
-                key={example.id}
-                version={routeState.version}
-                componentSlug={component.slug}
-                exampleId={example.id}
-                title={example.title}
-                description={example.description}
-                code={example.code}
-                showCode={example.showCode}
-              />
-            ) : (
-              <ComponentPreview
-                key={example.id}
-                exampleId={example.id}
-                title={example.title}
-                description={example.description}
-                code={example.code}
-                showCode={example.showCode}
-                deferredHeight={
-                  component.slug === 'datagrid'
-                    ? 420
-                    : component.slug === 'dateinput'
-                      ? 240
-                      : undefined
-                }
-              />
-            ),
-          )}
-        </section>
+        {component.fullDescription ? (
+          <section className="docs-section docs-component-description">
+            <div className="docs-section-head">
+              <h2>Описание</h2>
+            </div>
+            <div className="docs-props-card docs-markdown-card">
+              <MarkdownContent source={component.fullDescription} />
+            </div>
+          </section>
+        ) : null}
 
         {component.props ? (
           <section className="docs-section">
-            <h2>Пропсы</h2>
-            {isArchived ? (
-              <VersionPropsTable
-                version={routeState.version}
-                componentSlug={component.slug}
-                fallbackItems={component.props.items ?? []}
-              />
-            ) : (
-              <PropsTable items={component.props.items ?? []} />
-            )}
+            <div className="docs-section-head">
+              <h2>Пропсы</h2>
+              <span className="docs-section-count">{component.props.items?.length ?? 0}</span>
+            </div>
+            <div className="docs-props-card">
+              {isArchived ? (
+                <VersionPropsTable
+                  version={routeState.version}
+                  componentSlug={component.slug}
+                  fallbackItems={component.props.items ?? []}
+                />
+              ) : (
+                <PropsTable items={component.props.items ?? []} />
+              )}
+            </div>
           </section>
         ) : null}
+
+        <section className="docs-section">
+          <div className="docs-section-head">
+            <h2>Примеры</h2>
+            <span className="docs-section-count">{component.examples.length}</span>
+          </div>
+
+          {isArchived ? (
+            <div className="docs-archive-notice" role="note">
+              Архивная версия {routeState.version}: примеры показаны статичными превью и кодом,
+              Playground и переключатель тем доступны только в актуальной версии.
+            </div>
+          ) : null}
+
+          <ExamplesShowcase
+            key={component.slug}
+            examples={component.examples}
+            archived={isArchived}
+            version={routeState.version}
+            componentSlug={component.slug}
+            deferredHeight={
+              component.slug === 'datagrid' ? 420 : component.slug === 'dateinput' ? 240 : undefined
+            }
+          />
+        </section>
 
         {isArchived ? null : (
           <section className="docs-section">
@@ -741,15 +804,17 @@ const GuidePage = () => {
       />
 
       <DocsMain className="docs-guide-page">
-        <nav className="docs-breadcrumbs" aria-label="breadcrumbs">
-          <Link to={`/${routeState.locale}/${routeState.platform}/${routeState.version}`}>
-            Материалы
-          </Link>
-          <span>/</span>
-          <span>Guides</span>
-          <span>/</span>
-          <span>{guide.title}</span>
-        </nav>
+        <DocsBreadcrumbs
+          items={[
+            {
+              id: 'guides',
+              label: 'Материалы',
+              to: `/${routeState.locale}/${routeState.platform}/${routeState.version}`,
+            },
+            { id: 'guides-group', label: 'Guides' },
+            { id: 'guide', label: guide.title },
+          ]}
+        />
 
         <Link
           className="docs-back"
@@ -757,13 +822,6 @@ const GuidePage = () => {
         >
           ← Все материалы
         </Link>
-
-        <RouteSwitchers
-          locale={routeState.locale}
-          platform={routeState.platform}
-          version={routeState.version}
-          routeSuffix={`/guides/${guide.slug}`}
-        />
 
         <article className="docs-guide-content">
           <Suspense fallback={<p>Загрузка руководства…</p>}>
@@ -818,27 +876,20 @@ const GuidePage = () => {
 };
 
 export const DocsAppContent = ({
-  themeAxes,
-  onThemeAxesChange,
+  radius,
+  onRadiusChange,
 }: {
-  themeAxes: ThemeAxisState;
-  onThemeAxesChange: (next: ThemeAxisState) => void;
+  radius: RadiusPreset;
+  onRadiusChange: (radius: RadiusPreset) => void;
 }) => (
-  <DocsShell
-    className={`docs-density-${themeAxes.density} docs-radius-${themeAxes.radius} docs-palette-${themeAxes.palette}`}
-  >
+  <DocsShell>
     <DocsToolbar>
       <DocsSearch fallbackLocale={defaultLocale} />
-      <Button
-        onClick={() =>
-          onThemeAxesChange({
-            ...themeAxes,
-            colorMode: themeAxes.colorMode === 'dark' ? 'light' : 'dark',
-          })
-        }
-      >
-        {themeAxes.colorMode === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-      </Button>
+      <div className="docs-toolbar-actions">
+        <GlobalLanguageSwitcher />
+        <GlobalVersionSwitcher />
+        <ThemeSettingsPopover radius={radius} onRadiusChange={onRadiusChange} />
+      </div>
     </DocsToolbar>
     <MdxProviders>
       <Routes>
@@ -849,38 +900,25 @@ export const DocsAppContent = ({
           }
         />
         <Route path="/:locale/:platform/:version" element={<ComponentListPage />} />
-        <Route
-          path="/:locale/:platform/:version/components/:slug"
-          element={<ComponentPage themeAxes={themeAxes} onThemeAxesChange={onThemeAxesChange} />}
-        />
+        <Route path="/:locale/:platform/:version/components/:slug" element={<ComponentPage />} />
         <Route path="/:locale/:platform/:version/guides/:slug" element={<GuidePage />} />
       </Routes>
     </MdxProviders>
   </DocsShell>
 );
 
-export const DEFAULT_THEME_AXES: ThemeAxisState = {
-  colorMode: 'light',
-  density: 'comfortable',
-  radius: 'md',
-  palette: 'brand',
-};
-
 export const App = () => {
-  const [themeAxes, setThemeAxes] = useState<ThemeAxisState>(DEFAULT_THEME_AXES);
+  const [radius, setRadius] = useState<RadiusPreset>(DEFAULT_RADIUS_PRESET);
 
-  // ThemeProvider не принимает готовую тему: он выбирает режим из каталога,
-  // а `initialThemeMode` синхронизируется при каждом изменении пропа. Раньше
-  // сюда передавался `theme`, которого в API нет, — переключатель темы молча
-  // не работал.
+  // ThemeProvider не принимает готовую тему: он выбирает режим из каталога.
+  // Светлая/тёмная схема, оформление и скругления переключаются из поповера настроек темы.
   return (
-    <ThemeProvider
-      themes={builtinThemeCatalog}
-      initialThemeMode={themeAxes.colorMode === 'dark' ? ThemeMode.dark : ThemeMode.light}
-    >
-      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '')}>
-        <DocsAppContent themeAxes={themeAxes} onThemeAxesChange={setThemeAxes} />
-      </BrowserRouter>
+    <ThemeProvider themes={builtinThemeCatalog} initialThemeMode={ThemeMode.light}>
+      <ThemeRadiusProvider radius={radius}>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '')}>
+          <DocsAppContent radius={radius} onRadiusChange={setRadius} />
+        </BrowserRouter>
+      </ThemeRadiusProvider>
     </ThemeProvider>
   );
 };

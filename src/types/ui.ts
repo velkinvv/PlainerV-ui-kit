@@ -451,7 +451,7 @@ export interface ButtonGroupProps extends Omit<BaseComponentProps, 'children'> {
   children: ReactNode;
   orientation?: ButtonGroupOrientation;
   attached?: boolean;
-  /** Размер сегментов (для радиуса краёв при `attached`) */
+  /** Размер дочерних кнопок (если у кнопки не задан свой `size`) */
   size?: Size;
   attachedShape?: ButtonGroupAttachedShape;
   fullWidth?: boolean;

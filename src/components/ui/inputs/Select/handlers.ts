@@ -138,9 +138,13 @@ export function getSelectPanelMinMenuWidthPx(options: SelectOption[]): number {
     maxCharacters = Math.max(maxCharacters, plainText.length);
   }
   const characterSlotsForWidth = Math.max(maxCharacters, SELECT_PANEL_MENU_MIN_CHARACTER_SLOTS);
-  /* 11px — запас для цифр/табличных шрифов; 3×11 + 56 ≈ 89px — три символа в одну строку без переноса */
-  const approximateCharacterWidthPx = 11;
-  const horizontalPaddingAndChromePx = 56;
+  /*
+   * Горизонтальные отступы панели dropdown (16px × 2 из темы) и пункта списка
+   * (ещё 16px × 2) съедают 64px, плюс небольшой запас на округление — иначе
+   * короткие подписи вроде «Sm» переносятся на две строки.
+   */
+  const approximateCharacterWidthPx = 12;
+  const horizontalPaddingAndChromePx = 72;
   return Math.ceil(
     characterSlotsForWidth * approximateCharacterWidthPx + horizontalPaddingAndChromePx,
   );

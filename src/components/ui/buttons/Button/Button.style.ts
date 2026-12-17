@@ -38,7 +38,7 @@ const sharedButtonCss = css<ButtonProps>`
   outline: none;
 
   /* Базовые стили из темы */
-  ${({ theme, size = Size.MD }) => {
+  ${({ theme, size = Size.SM }) => {
     const buttonSize = getButtonSize(theme.buttons, size);
     const settings = getButtonSettings(theme.buttons);
     const animations = getButtonAnimations(theme.buttons);
@@ -106,7 +106,7 @@ const sharedButtonCss = css<ButtonProps>`
     `}
 
   /* Варианты кнопок */
-  ${({ theme, variant = ButtonVariant.PRIMARY, disabled, loading, size = Size.MD }) => {
+  ${({ theme, variant = ButtonVariant.PRIMARY, disabled, loading, size = Size.SM }) => {
     const isDisabled = disabled || loading;
     const variantStyles = getButtonVariant(theme.buttons, variant);
     const settings = getButtonSettings(theme.buttons);
@@ -205,9 +205,14 @@ const sharedButtonCss = css<ButtonProps>`
     `;
   }}
 
-  /* Анимации */
+  /* Анимации: transform и filter ведёт framer-motion, CSS-переход по ним даёт рывки и отскок размера */
   &:not(:disabled):not([aria-disabled='true']):not([data-loading='true']) {
-    transition: all 0.2s ease-in-out;
+    transition:
+      background-color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out,
+      color 0.2s ease-in-out,
+      box-shadow 0.2s ease-in-out,
+      text-decoration-color 0.2s ease-in-out;
   }
 `;
 

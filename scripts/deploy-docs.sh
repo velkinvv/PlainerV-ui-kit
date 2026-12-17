@@ -15,6 +15,9 @@ set -euo pipefail
 
 mode="${1:-deploy}"
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "${script_dir}/.." && pwd)"
+
 fail() {
   echo "[ERROR] $*" >&2
   exit 1
@@ -109,20 +112,27 @@ deploy() {
 
   staging="${remote_root}/releases/.staging-${release}"
 
-  echo "[1/4] Готовлю каталог релиза ${release} на ${remote}"
+  echo "[1/5] Готовлю каталог релиза ${release} на ${remote}"
   ssh "${ssh_opts[@]}" "$remote" bash -s -- "$remote_root" "$staging" <<'REMOTE'
 set -euo pipefail
 root="$1"
 staging="$2"
-mkdir -p "${root}/releases"
+mkdir -p "${root}/releases" "${root}/nginx/conf.d" "${root}/nginx/snippets"
+printf 'DOCS_ROOT=%s\n' "$root" > "${root}/.env"
 rm -rf "${staging}"
 mkdir -p "${staging}/docs"
 REMOTE
 
-  echo "[2/4] Выгружаю статику (rsync)"
+  echo "[2/5] Выгружаю статику и конфигурацию (rsync)"
   rsync -az --delete --chmod=D755,F644 -e "$rsync_ssh" "${dist_dir}/" "${remote}:${staging}/docs/"
+  rsync -az --chmod=F644 -e "$rsync_ssh" \
+    "${repo_root}/deploy/docker-compose.docs.yml" "${remote}:${remote_root}/docker-compose.yml"
+  rsync -az --chmod=F644 -e "$rsync_ssh" \
+    "${repo_root}/deploy/nginx/container.conf" "${remote}:${remote_root}/nginx/conf.d/default.conf"
+  rsync -az --chmod=F644 -e "$rsync_ssh" \
+    "${repo_root}/deploy/nginx/snippets/security-headers.conf" "${remote}:${remote_root}/nginx/snippets/security-headers.conf"
 
-  echo "[3/4] Фиксирую релиз и переключаю симлинк current"
+  echo "[3/5] Фиксирую релиз и переключаю симлинк current"
   previously_active="$(
     ssh "${ssh_opts[@]}" "$remote" bash -s -- "$remote_root" "$release" "$staging" <<'REMOTE'
 set -euo pipefail
@@ -170,6 +180,40 @@ fi
 REMOTE
   )"
 
+  echo "[4/5] Применяю контейнер документации (nginx в сети klassar-network)"
+  ssh "${ssh_opts[@]}" "$remote" bash -s -- "$remote_root" <<'REMOTE'
+set -euo pipefail
+root="$1"
+cd "$root"
+
+# Сеть общая с Nginx Proxy Manager (klassar-prod-npm); на сервере klassar она уже есть.
+docker network inspect klassar-network >/dev/null 2>&1 || docker network create klassar-network >/dev/null
+
+# Образ nginx тянется при первом деплое; повторные вызовы идемпотентны.
+docker compose up -d
+
+# Контейнер мог только что стартовать: ждём готовности nginx и перечитываем конфиг.
+ready=0
+for attempt in $(seq 1 20); do
+  if docker exec plainerv-docs nginx -t >/dev/null 2>&1; then
+    ready=1
+    break
+  fi
+  sleep 1
+done
+if [ "$ready" -eq 1 ]; then
+  docker exec plainerv-docs nginx -s reload >/dev/null 2>&1 || true
+else
+  echo "[WARN] nginx в plainerv-docs не подтвердил конфигурацию за 20 секунд" >&2
+fi
+
+# NPM резолвит имя контейнера при загрузке конфига: после пересоздания
+# контейнера у него может смениться IP в сети klassar-network.
+if docker ps --format '{{.Names}}' | grep -qx 'klassar-prod-npm'; then
+  docker exec klassar-prod-npm nginx -s reload >/dev/null 2>&1 || true
+fi
+REMOTE
+
   echo "[OK] Активен релиз ${release}."
   if [ -n "$previously_active" ]; then
     echo "[OK] Предыдущий релиз сохранён для отката: ${previously_active}."
@@ -177,7 +221,7 @@ REMOTE
     echo "[WARN] Предыдущего релиза не было — откат недоступен."
   fi
 
-  echo "[4/4] Проверяю страницу после переключения"
+  echo "[5/5] Проверяю страницу после переключения"
   if ! check_health "${DOCS_HEALTHCHECK_URL:-}"; then
     if [ -n "$previously_active" ]; then
       echo "[ERROR] Проверка не прошла — возвращаю релиз ${previously_active}." >&2

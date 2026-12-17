@@ -20,18 +20,16 @@ name: Docs Deploy
 #                             data-prerendered нет, и проверка уводила бы деплой в откат.
 #   DOCS_DEPLOY_PORT        — порт SSH, по умолчанию 22
 #
-# Конфигурация nginx под раскладку releases/ + current — web/deploy/nginx/docs.conf.
-
-# Публикация запускается завершением workflow "Release" — semantic-release в нём
-# публикует пакет и ставит релизный тег, — либо вручную через workflow_dispatch.
-# Push в main документацию не публикует: сборка на каждый коммит уже проверяется
-# в ci.yml, а деплой и на push main, и на релиз делал бы двойную работу ради
-# одного релиза. Push тега отдельным триггером тоже не нужен: тег ставит сам
-# Release, и деплой запускался бы дважды — по тегу и по завершении Release.
+# На сервере статику отдаёт контейнер plainerv-docs (web/deploy/docker-compose.docs.yml,
+# web/deploy/nginx/container.conf) в сети klassar-network; Nginx Proxy Manager
+# проксирует на него домен документации. Контейнер поднимает deploy-docs.sh.
+#
+# Публикация запускается push в main/master — то есть слиянием релизной ветки
+# и любым коммитом в основную ветку, — а также вручную через workflow_dispatch
+# (деплой или откат на предыдущий релиз). Проверка сборки на PR остаётся в ci.yml.
 on:
-  workflow_run:
-    workflows: ['Release']
-    types: [completed]
+  push:
+    branches: [main, master]
   workflow_dispatch:
     inputs:
       action:
@@ -59,17 +57,11 @@ env:
 
 jobs:
   build:
-    if: |
-      (github.event_name != 'workflow_dispatch' || inputs.action == 'deploy') &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          # workflow_run запускается на вершине ветки по умолчанию, а не на коммите
-          # события: semantic-release к этому моменту уже закоммитил версию
-          # и поставил тег, поэтому нужен свежий main с тегами.
-          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
           fetch-depth: 0
           fetch-tags: true
       - uses: actions/setup-node@v4
@@ -110,7 +102,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
           fetch-depth: 0
           fetch-tags: true
       - uses: actions/setup-node@v4
@@ -191,6 +182,6 @@ jobs:
             echo
             echo "- Статус: \`${{ job.status }}\`"
             echo "- Релиз: \`${{ steps.release.outputs.id || inputs.release || 'предыдущий' }}\`"
-            echo "- Коммит: \`${{ github.event.workflow_run.head_sha || github.sha }}\`"
+            echo "- Коммит: \`${{ github.sha }}\`"
             echo "- Сайт: ${{ vars.DOCS_SITE_URL || 'не задан DOCS_SITE_URL' }}"
           } >> "$GITHUB_STEP_SUMMARY"

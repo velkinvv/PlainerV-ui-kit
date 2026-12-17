@@ -3,6 +3,7 @@ import * as React from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
 import * as Plainerv from '@velkinvv/plainerv';
 import { Alert } from '@velkinvv/plainerv';
+import { motion } from 'framer-motion';
 import {
   LiveEditor,
   LiveError,
@@ -54,7 +55,7 @@ export const Playground = ({ code }: PlaygroundProps) => {
           требует явного вызова `render(...)` и падал с SyntaxError. */}
       <LiveProvider
         code={preparedCode}
-        scope={{ React, [JSX_RUNTIME_SCOPE_KEY]: JsxRuntime, ...Plainerv }}
+        scope={{ React, motion, [JSX_RUNTIME_SCOPE_KEY]: JsxRuntime, ...Plainerv }}
         transformCode={transformForLive}
       >
         <div className="docs-playground-preview">

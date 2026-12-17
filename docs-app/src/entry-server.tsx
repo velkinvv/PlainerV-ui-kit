@@ -3,7 +3,9 @@ import { Writable } from 'node:stream';
 import { renderToPipeableStream } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { ServerStyleSheet, StyleSheetManager } from 'styled-components';
-import { DEFAULT_THEME_AXES, DocsAppContent, type ThemeAxisState } from './App';
+import { DocsAppContent } from './App';
+import { ThemeRadiusProvider } from './components/ThemeRadiusProvider';
+import { DEFAULT_RADIUS_PRESET } from './lib/themeRadius';
 
 export type SsrRenderResult = {
   /** Разметка приложения для конкретного маршрута. */
@@ -24,10 +26,7 @@ export type SsrRenderResult = {
  * Ошибка внутри границы не прерывает генерацию: страница собирается с
  * fallback-ом, а сообщение возвращается в `errors`, чтобы пререндер отчитался.
  */
-export const renderRoute = async (
-  url: string,
-  themeAxes: ThemeAxisState = DEFAULT_THEME_AXES,
-): Promise<SsrRenderResult> => {
+export const renderRoute = async (url: string): Promise<SsrRenderResult> => {
   const sheet = new ServerStyleSheet();
   const errors: string[] = [];
 
@@ -55,13 +54,15 @@ export const renderRoute = async (
       stream = renderToPipeableStream(
         sheet.collectStyles(
           <StyleSheetManager sheet={sheet.instance}>
-            <ThemeProvider
-              themes={builtinThemeCatalog}
-              initialThemeMode={themeAxes.colorMode === 'dark' ? ThemeMode.dark : ThemeMode.light}
-            >
-              <StaticRouter location={location} basename={basename}>
-                <DocsAppContent themeAxes={themeAxes} onThemeAxesChange={() => undefined} />
-              </StaticRouter>
+            <ThemeProvider themes={builtinThemeCatalog} initialThemeMode={ThemeMode.light}>
+              <ThemeRadiusProvider radius={DEFAULT_RADIUS_PRESET}>
+                <StaticRouter location={location} basename={basename}>
+                  <DocsAppContent
+                    radius={DEFAULT_RADIUS_PRESET}
+                    onRadiusChange={() => undefined}
+                  />
+                </StaticRouter>
+              </ThemeRadiusProvider>
             </ThemeProvider>
           </StyleSheetManager>,
         ),

@@ -298,6 +298,24 @@ const main = async () => {
   await build({
     root: appRoot,
     logLevel: 'warn',
+    plugins: [
+      {
+        // SSR не рендерит превью Storybook (оно клиентское), поэтому не тянем
+        // в серверный бандл сотни legacy-файлов историй.
+        name: 'ssr-stub-storybook-registry',
+        enforce: 'pre',
+        resolveId(source, importer) {
+          if (
+            source === '../generated/storybook-registry' &&
+            importer &&
+            importer.includes('StorybookStoryPreview')
+          ) {
+            return path.resolve(appRoot, 'src/lib/ssrStorybookRegistryStub.ts');
+          }
+          return null;
+        },
+      },
+    ],
     // В SSR-контуре всё собирает Vite: иначе Node подтягивает вторые копии
     // `react`/`styled-components` из соседних node_modules и ломает хуки и `styled`.
     ssr: {

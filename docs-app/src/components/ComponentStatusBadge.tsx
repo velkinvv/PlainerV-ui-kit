@@ -2,7 +2,6 @@ import { Size, Tag } from '@velkinvv/plainerv';
 
 type ComponentStatusBadgeProps = {
   status: string;
-  since?: string;
 };
 
 type StatusColor = 'success' | 'info' | 'danger' | 'neutral';
@@ -20,14 +19,12 @@ const STATUS_COLORS: Record<string, StatusColor> = {
 };
 
 /**
- * Статус и версия — две отдельные пилюли `Tag`: в одном `Badge` строка
- * «stable · since 0.1.0» не вмещалась и обрезалась.
+ * Статус компонента отдельной пилюлей `Tag`: версия уже показана
+ * переключателем в шапке, поэтому в описании компонента она не дублируется.
  */
-export const ComponentStatusBadge = ({ status, since }: ComponentStatusBadgeProps) => {
+export const ComponentStatusBadge = ({ status }: ComponentStatusBadgeProps) => {
   const normalizedStatus = status.trim().toLowerCase();
   const label = STATUS_LABELS[normalizedStatus] ?? normalizedStatus;
-  // `since` приходит из манифеста: при отсутствии данных там заглушка `unknown`.
-  const hasSince = Boolean(since) && since !== 'unknown';
 
   return (
     <span className="docs-status-tags">
@@ -40,18 +37,6 @@ export const ComponentStatusBadge = ({ status, since }: ComponentStatusBadgeProp
       >
         {label}
       </Tag>
-
-      {hasSince ? (
-        <Tag
-          size={Size.SM}
-          colorVariant="neutral"
-          appearance="outline"
-          maxWidth="100%"
-          tooltipWhenTruncated
-        >
-          с {since}
-        </Tag>
-      ) : null}
     </span>
   );
 };

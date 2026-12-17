@@ -28,9 +28,13 @@ describe('overlayPanelGlassHandlers', () => {
 
   it('resolveOverlayPanelBackground использует fallback в обычной теме', () => {
     expect(resolveOverlayPanelBackground(lightTheme, '#ffffff')).toBe('#ffffff');
+  });
+
+  it('resolveOverlayPanelBackground в glass берёт плотную поверхность панели из темы', () => {
     expect(resolveOverlayPanelBackground(glassLightTheme)).toBe(
-      mixColorWithTransparent(glassLightTheme.colors.onAccent, 26),
+      glassLightTheme.dropdowns.variants.default.background,
     );
+    expect(resolveOverlayPanelBackground(glassLightTheme, '#ffffff')).toBe('#ffffff');
   });
 });
 
@@ -40,12 +44,12 @@ describe('overlayPanelShadowHandlers', () => {
     expect(overlayPanelBackgroundFromTheme(lightTheme, '#ffffff')).toBe('#ffffff');
   });
 
-  it('для glass-тем использует лёгкую прозрачность и vibrancy', () => {
+  it('для glass-тем использует плотную поверхность панели и vibrancy', () => {
     expect(overlayPanelBackgroundFromTheme(glassDarkTheme)).toBe(
-      mixColorWithTransparent(glassDarkTheme.colors.onAccent, 6),
+      glassDarkTheme.dropdowns.variants.default.background,
     );
     expect(overlayPanelBackgroundFromTheme(glassLightTheme)).toBe(
-      mixColorWithTransparent(glassLightTheme.colors.onAccent, 26),
+      glassLightTheme.dropdowns.variants.default.background,
     );
     expect(overlayPanelBackdropFilterFromTheme(glassDarkTheme)).toContain('blur(8px)');
     expect(overlayPanelBackdropFilterFromTheme(glassLightTheme)).toContain('blur(8px)');

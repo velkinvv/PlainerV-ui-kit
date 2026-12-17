@@ -19,6 +19,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { getPropDefaultFromJsDoc, getPropDescription } from './lib/props-from-dts.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -186,8 +187,8 @@ const mapPropsFromType = (checker, propsType, rootDirectory) => {
         name: symbol.getName(),
         type: checker.typeToString(propertyType),
         required: !(symbol.flags & ts.SymbolFlags.Optional),
-        defaultValue: '',
-        description: ts.displayPartsToString(symbol.getDocumentationComment(checker)),
+        defaultValue: getPropDefaultFromJsDoc(checker, symbol),
+        description: getPropDescription(checker, symbol),
         deprecated: symbol.getJsDocTags(checker).some((tag) => tag.name === 'deprecated'),
       };
     });
