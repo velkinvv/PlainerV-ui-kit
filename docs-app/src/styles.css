@@ -748,6 +748,13 @@ pre {
   opacity: 0.82;
 }
 
+.docs-hero-links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .docs-hero-stats {
   position: relative;
   display: flex;

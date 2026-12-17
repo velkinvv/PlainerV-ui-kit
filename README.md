@@ -9,7 +9,7 @@
 
 **Текущая версия:** `0.3.4` · ветка [`v_0.3.4`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4) · React 18+/19 · styled-components 6.x
 
-**Документация:** собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` при push в `main` — см. раздел [«Деплой документации»](#-деплой-документации).
+**Документация:** [plainerv.ru](https://plainerv.ru) — собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` при push в `main` — см. раздел [«Деплой документации»](#-деплой-документации).
 
 ## 🚀 Возможности
 
@@ -149,7 +149,7 @@ import '@velkinvv/plainerv/styles';
 - **ThemeMode** — id темы (`ThemeMode.light`, `appThemes.themeMode.ocean`);
 - **ThemeColorScheme** — палитра токенов (`LIGHT` / `DARK`), поле `theme.mode` в styled-components.
 
-Подробнее: [документация Theming](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/theming.mdx) (на сайте: **Web → v0.3.3 → Theming**).
+Подробнее: [документация Theming](https://plainerv.ru/docs/ru/web/v_0.3.4/guides/theming) (на сайте: **Web → v0.3.4 → Theming**).
 
 ### Базовое подключение
 
@@ -219,7 +219,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ## 🎯 Компоненты
 
-**Полный перечень публичных экспортов** — в [документации](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/components-catalog.mdx) (на сайте: **Web → v0.3.3 → Справочник компонентов**). Ниже — краткая группировка.
+**Полный перечень публичных экспортов** — в [документации](https://plainerv.ru/docs/ru/web/v_0.3.4) (на сайте: **Web → v0.3.4**). Ниже — краткая группировка.
 
 ### Кнопки и ссылки
 
@@ -230,7 +230,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ### Ввод и формы
 
-- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/components-slider-input.mdx), Storybook **UI Kit → Inputs → SliderInput**.
+- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://plainerv.ru/docs/ru/web/v_0.3.4/components/sliderinput), Storybook **UI Kit → Inputs → SliderInput**.
 - **Form**, **HiddenUsernameField**.
 - **Checkbox**, **CheckboxGroup**, **Switch**, **RadioButton**, **RadioButtonGroup**.
 - **DateInput** (`precision`: день / месяц / год / неделя), **TimeInput**.
@@ -455,6 +455,8 @@ npm run storybook
 
 ## 🚀 Деплой документации
 
+Сайт документации: **[https://plainerv.ru](https://plainerv.ru)**.
+
 Документация публикуется workflow `.github/workflows/docs-deploy.yml` при push в `main` (слияние релизной ветки) и вручную через **Actions → Docs Deploy → Run workflow** (деплой или откат на предыдущий релиз).
 
 Скрипт `scripts/deploy-docs.sh` выкладывает статику по SSH в `${DOCS_DEPLOY_PATH}/releases/<версия>-<sha>/docs`, атомарно переключает симлинк `current`, поднимает контейнер `plainerv-docs` (nginx в сети `klassar-network`) и перезагружает Nginx Proxy Manager. Если страница не проходит проверку после переключения, возвращается предыдущий релиз.
@@ -469,8 +471,8 @@ npm run storybook
    - `DOCS_DEPLOY_SSH_KEY` — приватный ключ целиком;
    - `DOCS_DEPLOY_KNOWN_HOSTS` — вывод `ssh-keyscan -H <хост>`.
 3. **Variables** (Settings → Secrets and variables → Actions → Variables):
-   - `DOCS_SITE_URL` — домен без `/docs`, например `https://docs.example.com` (обязателен: без него не соберутся canonical, hreflang и sitemap);
-   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`, например `https://docs.example.com/docs/ru/web/v_0.3.4/components/button/`;
+   - `DOCS_SITE_URL` — домен без `/docs`: `https://plainerv.ru` (обязателен: без него не соберутся canonical, hreflang и sitemap);
+   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`: `https://plainerv.ru/docs/ru/web/v_0.3.4/components/button/`;
    - `DOCS_DEPLOY_PORT` — порт SSH, по умолчанию `22`.
 4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt.
 
@@ -630,6 +632,14 @@ npm run analyze
 
 *Размеры будут обновлены после первой сборки*
 
+## 📋 Что нового в 0.3.4
+
+- Подготовка релиза **0.3.4** (ветка `v_0.3.4`).
+- **DateInput:** календарь месяца/года открывается в split-layout; `handleBlur` учитывает портальный попап.
+- Документация **v0.3.4** на сайте [plainerv.ru](https://plainerv.ru).
+
+Подробности — в [CHANGELOG.md](CHANGELOG.md).
+
 ## 📋 Что нового в 0.3.3
 
 - Подготовка релиза **0.3.3** (ветка `v_0.3.3`).
@@ -728,14 +738,14 @@ npm run analyze
 
 ## 📋 Что нового в 0.2.1
 
-- **Темизация:** каталог N тем (`defineThemeCatalog`, `themeMode`, `ThemeSelector`), `ThemeColorScheme` / `ThemeMode`, `mergeTheme`, `useMergeTheme`; [Theming](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.2.2/documentation/content/docs/ru/web/v_0.2.2/theming.mdx).
+- **Темизация:** каталог N тем (`defineThemeCatalog`, `themeMode`, `ThemeSelector`), `ThemeColorScheme` / `ThemeMode`, `mergeTheme`, `useMergeTheme`; [Theming](https://plainerv.ru/docs/ru/web/v_0.2.2/guides/theming).
 - **Input:** единая раскладка через `InputFieldShell`; **DataGrid / Table:** синхронизация шапки через `scrollLeft`, исправления `headerToolbar` при горизонтальном скролле.
 
 Подробности — в [CHANGELOG.md](CHANGELOG.md).
 
 ## 📋 Что нового в 0.2.0
 
-- **SliderInput — режим `range`:** диапазон «от / до» (`readonly [number, number]`), поля с **`rangeFromLabel`** / **`rangeToLabel`**, типы **`SliderInputSingleProps`** / **`SliderInputRangeProps`**; исправлен embedded-трек. [Документация](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.2.0/documentation/content/docs/ru/web/v_0.2.0/components-slider-input.mdx) · Storybook **SliderInput**.
+- **SliderInput — режим `range`:** диапазон «от / до» (`readonly [number, number]`), поля с **`rangeFromLabel`** / **`rangeToLabel`**, типы **`SliderInputSingleProps`** / **`SliderInputRangeProps`**; исправлен embedded-трек. [Документация](https://plainerv.ru/docs/ru/web/v_0.2.0/guides/components-slider-input) · Storybook **SliderInput**.
 - **DataGrid — выгрузка в Excel:** проп `excelExport`, кнопка в `headerToolbar`, модалка диапазона страниц, SpreadsheetML `.xls` без exceljs; ширины колонок, подписи и цвета из `format` / `render` / `exportValueGetter`.
 - **DataGrid:** декларативное **`columns[].format`** (`TableCellFormat`), пустое состояние, встроенные **refetch** и сброс фильтров.
 - **DataGrid / Table — скролл:** split-layout при **`scrollAreaMaxHeight`** + липкая шапка; **`horizontalScroll`** по умолчанию; скругления из **`theme.tables.borderRadius`**; глобальные стили скроллбаров.
@@ -802,7 +812,9 @@ MIT License - см. [LICENSE](LICENSE) для деталей.
 
 ## 🔗 Ссылки
 
+- [Документация](https://plainerv.ru)
 - [Репозиторий](https://github.com/velkinvv/PlainerV-ui-kit)
+- [Ветка v0.3.4](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4)
 - [Ветка v0.3.3](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.3)
 - [Ветка v0.3.2](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.2)
 - [Ветка v0.3.1](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.1)

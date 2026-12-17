@@ -12,10 +12,10 @@ name: Docs Deploy
 #   DOCS_DEPLOY_SSH_KEY     — приватный ключ (без пароля)
 #   DOCS_DEPLOY_KNOWN_HOSTS — содержимое known_hosts для сервера (рекомендуется)
 # Переменные репозитория:
-#   DOCS_SITE_URL           — домен без /docs, например https://docs.example.com: prerender сам
+#   DOCS_SITE_URL           — домен без /docs, например https://plainerv.ru: prerender сам
 #                             добавляет префикс /docs к canonical, hreflang, sitemap и og:image
 #   DOCS_HEALTHCHECK_URL    — конкретная страница документации (например
-#                             https://docs.example.com/docs/ru/web/v_0.3.4/components/button/).
+#                             https://plainerv.ru/docs/ru/web/v_0.3.4/components/button/).
 #                             Указывать /docs/ нельзя: там meta-refresh, маркера
 #                             data-prerendered нет, и проверка уводила бы деплой в откат.
 #   DOCS_DEPLOY_PORT        — порт SSH, по умолчанию 22
@@ -53,7 +53,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL }}
+  DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
 
 jobs:
   build:
@@ -98,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: docs-production
-      url: ${{ vars.DOCS_SITE_URL }}
+      url: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -183,5 +183,5 @@ jobs:
             echo "- Статус: \`${{ job.status }}\`"
             echo "- Релиз: \`${{ steps.release.outputs.id || inputs.release || 'предыдущий' }}\`"
             echo "- Коммит: \`${{ github.sha }}\`"
-            echo "- Сайт: ${{ vars.DOCS_SITE_URL || 'не задан DOCS_SITE_URL' }}"
+            echo "- Сайт: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}"
           } >> "$GITHUB_STEP_SUMMARY"

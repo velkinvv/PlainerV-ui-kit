@@ -67,7 +67,7 @@ jobs:
     env:
       # Без этого prerender собирает относительные canonical/hreflang,
       # и шаг Lighthouse не проходит SEO-бюджет (82 < 95).
-      DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL }}
+      DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

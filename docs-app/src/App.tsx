@@ -12,9 +12,11 @@ import {
 import {
   Breadcrumb,
   type BreadcrumbItem,
+  ButtonVariant,
   Card,
   List,
   Link as KitLink,
+  LinkMode,
   NavigationMenu,
   NavigationMenuActiveAppearance,
   NavigationMenuItem,
@@ -428,6 +430,29 @@ const ComponentListPage = () => {
             Компоненты, живые примеры и токены темы. Открытая версия{' '}
             <strong>{routeState.version}</strong> · {routeState.locale.toUpperCase()}
           </p>
+
+          <div className="docs-hero-links">
+            <KitLink
+              mode={LinkMode.BUTTON}
+              href="https://github.com/velkinvv/PlainerV-ui-kit"
+              target="_blank"
+              rel="noreferrer"
+              variant={ButtonVariant.SECONDARY}
+              size={Size.SM}
+            >
+              Репозиторий GitHub
+            </KitLink>
+            <KitLink
+              mode={LinkMode.BUTTON}
+              href="https://www.npmjs.com/package/@velkinvv/plainerv"
+              target="_blank"
+              rel="noreferrer"
+              variant={ButtonVariant.SECONDARY}
+              size={Size.SM}
+            >
+              Пакет в npm
+            </KitLink>
+          </div>
 
           <dl className="docs-hero-stats">
             <div className="docs-hero-stat">

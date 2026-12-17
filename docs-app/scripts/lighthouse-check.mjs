@@ -187,7 +187,7 @@ await chrome.close();
 // Подсказываем это отдельно, чтобы провал не искали в разметке.
 if (seoBelowThreshold && !process.env.DOCS_SITE_URL) {
   console.error(
-    '  [ПОДСКАЗКА] SEO локально занижен из-за относительного canonical: пересоберите docs с DOCS_SITE_URL=https://example.com.',
+    '  [ПОДСКАЗКА] SEO локально занижен из-за относительного canonical: пересоберите docs с DOCS_SITE_URL=https://plainerv.ru.',
   );
 }
 
