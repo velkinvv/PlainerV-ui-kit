@@ -69,6 +69,12 @@ export default defineConfig(({ command, mode }) => {
               find: /^@velkinvv\/plainerv$/,
               replacement: path.resolve(__dirname, '../src/index.ts'),
             },
+            // В пакете ./styles — это извлечённый dist/styles.css (только @font-face).
+            // В CI пакет не собирается, поэтому подключаем исходник шрифтов напрямую.
+            {
+              find: /^@velkinvv\/plainerv\/styles$/,
+              replacement: path.resolve(__dirname, '../src/styles/fonts.css'),
+            },
             {
               find: /^@\//,
               replacement: `${path.resolve(__dirname, '../src')}/`,
