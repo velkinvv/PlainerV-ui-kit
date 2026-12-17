@@ -333,7 +333,7 @@ const resolveEnumValues = (enumName) => {
   let values = [];
 
   if (fs.existsSync(typesDir)) {
-    for (const entry of fs.readdirSync(typesDir)) {
+    for (const entry of fs.readdirSync(typesDir).sort()) {
       if (!entry.endsWith('.ts')) continue;
       const filePath = path.join(typesDir, entry);
       const sourceFile = loadSourceFile(filePath);

@@ -10,6 +10,14 @@
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Замена localeCompare: результат не должен зависеть от версии ICU и локали.
+const compareText = (left, right) => {
+  const leftKey = left.toLowerCase();
+  const rightKey = right.toLowerCase();
+  if (leftKey !== rightKey) return leftKey < rightKey ? -1 : 1;
+  return left < right ? -1 : left > right ? 1 : 0;
+};
+
 const STACK_STYLE =
   "{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }";
 const ROW_STYLE = "{ display: 'flex', gap: '8px', flexWrap: 'wrap' }";
@@ -476,7 +484,7 @@ const selectControlProp = (optionsByProp, parse) => {
     const leftBound = getAttr(parse, left.propName) ? 0 : 1;
     const rightBound = getAttr(parse, right.propName) ? 0 : 1;
     if (leftBound !== rightBound) return leftBound - rightBound;
-    return left.propName.localeCompare(right.propName);
+    return compareText(left.propName, right.propName);
   });
 
   return entries[0];
@@ -936,7 +944,7 @@ const buildInteractiveControls = ({ parse, propsItems, optionsByProp, excludedPr
     (left, right) =>
       enumRank(left[0]) - enumRank(right[0]) ||
       boundRank(left[0]) - boundRank(right[0]) ||
-      left[0].localeCompare(right[0]),
+      compareText(left[0], right[0]),
   );
 
   const controls = [];
