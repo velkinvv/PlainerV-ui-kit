@@ -39,6 +39,24 @@ try {
   console.error(
     '[docs-manifest] artifacts are stale: перегенерированные файлы отличаются от закоммиченных. Run: npm run content:manifest и закоммитьте изменения',
   );
+  try {
+    const stat = execFileSync('git', ['diff', '--stat', '--', ...trackedArtifacts], {
+      cwd: PROJECT_ROOT,
+      encoding: 'utf8',
+    });
+    if (stat.trim()) {
+      console.error(stat.trimEnd());
+    }
+    const details = execFileSync('git', ['diff', '--unified=1', '--', ...trackedArtifacts], {
+      cwd: PROJECT_ROOT,
+      encoding: 'utf8',
+    });
+    if (details.trim()) {
+      console.error(details.split('\n').slice(0, 120).join('\n'));
+    }
+  } catch {
+    // Дифф — только для диагностики, на код выхода не влияет.
+  }
   process.exit(1);
 }
 

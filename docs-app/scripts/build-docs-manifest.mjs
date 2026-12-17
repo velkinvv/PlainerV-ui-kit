@@ -29,7 +29,7 @@ const STORYBOOK_REGISTRY_FILE = path.resolve(
   DOCS_APP_ROOT,
   'src/generated/storybook-registry.ts',
 );
-const CACHE_VERSION = 35;
+const CACHE_VERSION = 36;
 
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
@@ -49,8 +49,19 @@ const slugify = (value) =>
     .replace(/^-+|-+$/g, '');
 const hashText = (value) => crypto.createHash('sha1').update(value).digest('hex');
 
+// Порядок `readdir` зависит от файловой системы, поэтому обход всегда сортируем,
+// иначе манифест различается между локальной машиной и CI.
+const compareText = (left, right) => {
+  const leftKey = left.toLowerCase();
+  const rightKey = right.toLowerCase();
+  if (leftKey !== rightKey) return leftKey < rightKey ? -1 : 1;
+  return left < right ? -1 : left > right ? 1 : 0;
+};
+
 const walkDocsFiles = (dir) => {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const entries = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .sort((left, right) => compareText(left.name, right.name));
   return entries.flatMap((entry) => {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) return walkDocsFiles(fullPath);
@@ -730,7 +741,7 @@ const getSourceTypesPropDocs = () => {
     const typesDirectory = path.resolve(SOURCE_ROOT, 'types');
 
     if (fs.existsSync(typesDirectory)) {
-      for (const entry of fs.readdirSync(typesDirectory)) {
+      for (const entry of fs.readdirSync(typesDirectory).sort(compareText)) {
         if (!entry.endsWith('.ts')) continue;
         const docs = collectPropertyDocsFromSourceFile(path.join(typesDirectory, entry));
         for (const [key, value] of docs) {
@@ -1636,7 +1647,7 @@ const buildManifest = async () => {
     )
   )
     .filter(Boolean)
-    .sort((a, b) => a.group.localeCompare(b.group, 'ru') || a.name.localeCompare(b.name, 'ru'));
+    .sort((a, b) => compareText(a.group, b.group) || compareText(a.name, b.name));
 
   const groupsMap = new Map();
   for (const item of components) {

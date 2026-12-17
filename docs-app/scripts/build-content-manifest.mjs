@@ -9,6 +9,14 @@ const CONTENT_ROOT = path.resolve(DOCS_APP_ROOT, 'content/docs');
 const OUTPUT_JSON = path.resolve(DOCS_APP_ROOT, 'src/generated/content-manifest.json');
 const OUTPUT_TS = path.resolve(DOCS_APP_ROOT, 'src/generated/content-manifest.ts');
 const normalizeJsonText = (text) => text.replace(/^\uFEFF/, '');
+// Порядок `readdir` и результат `localeCompare` зависят от файловой системы и ICU,
+// поэтому сортируем по кодовым единицам — иначе манифест различается в CI.
+const compareText = (left, right) => {
+  const leftKey = left.toLowerCase();
+  const rightKey = right.toLowerCase();
+  if (leftKey !== rightKey) return leftKey < rightKey ? -1 : 1;
+  return left < right ? -1 : left > right ? 1 : 0;
+};
 
 const readJson = (filePath) => {
   const source = normalizeJsonText(fs.readFileSync(filePath, 'utf8'));
@@ -97,7 +105,7 @@ const buildGuidesForVersion = (localeId, versionDir, orderMap) => {
     .filter((entry) => entry.isFile() && entry.name.endsWith('.mdx'))
     .filter((entry) => entry.name !== 'index.mdx')
     .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b, 'ru'));
+    .sort(compareText);
 
   return files
     .map((fileName) => {
@@ -124,7 +132,7 @@ const buildGuidesForVersion = (localeId, versionDir, orderMap) => {
       };
     })
     .filter(Boolean)
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'ru'));
+    .sort((a, b) => a.order - b.order || compareText(a.title, b.title));
 };
 
 const buildManifest = () => {
@@ -132,7 +140,8 @@ const buildManifest = () => {
     .readdirSync(CONTENT_ROOT, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .filter((localeId) => localeId !== 'mobile');
+    .filter((localeId) => localeId !== 'mobile')
+    .sort(compareText);
 
   const guides = [];
 
@@ -143,7 +152,8 @@ const buildManifest = () => {
     const versionDirs = fs
       .readdirSync(webRoot, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
+      .map((entry) => entry.name)
+      .sort(compareText);
 
     for (const versionId of versionDirs) {
       const versionDir = path.join(webRoot, versionId);
