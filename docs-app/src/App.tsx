@@ -219,7 +219,12 @@ const mdxModules = import.meta.glob('../content/docs/*/web/*/*.mdx') as Record<
 
 const resolveMdxModuleLoader = (locale: string, version: string, slug: string) => {
   const modulePath = `../content/docs/${locale}/web/${version}/${slug}.mdx`;
-  return mdxModules[modulePath] ?? null;
+  if (!Object.prototype.hasOwnProperty.call(mdxModules, modulePath)) {
+    return null;
+  }
+
+  const loader = mdxModules[modulePath];
+  return typeof loader === 'function' ? loader : null;
 };
 
 const resolveVersionIds = (platformId: string): string[] => {
