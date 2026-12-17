@@ -39,8 +39,8 @@ const countRenderedText = (html) => {
   const body = markerIndex === -1 ? html : html.slice(markerIndex);
 
   return body
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script(?:\s[^>]*)?\s*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style(?:\s[^>]*)?\s*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ')
