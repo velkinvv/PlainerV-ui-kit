@@ -59,6 +59,9 @@ concurrency:
 
 env:
   DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
+  # Vite build и prerender документации не укладываются в дефолтный
+  # лимит heap Node (~2 ГБ): сборка падает с «JavaScript heap out of memory».
+  NODE_OPTIONS: --max-old-space-size=4096
 
 jobs:
   deploy:
