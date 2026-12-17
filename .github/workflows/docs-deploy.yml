@@ -27,6 +27,11 @@ name: Docs Deploy
 # Публикация запускается push в main/master — то есть слиянием релизной ветки
 # и любым коммитом в основную ветку, — а также вручную через workflow_dispatch
 # (деплой или откат на предыдущий релиз). Проверка сборки на PR остаётся в ci.yml.
+#
+# Workflow намеренно не использует внешние actions (actions/checkout, actions/setup-node,
+# actions/upload-artifact): политика репозитория разрешает только actions из репозиториев
+# владельца, поэтому код забирается через git, Node берётся с раннера, а сборка и выкладка
+# выполняются в одном job — статику не нужно передавать артефактом между job'ами.
 on:
   push:
     branches: [main, master]
@@ -56,64 +61,55 @@ env:
   DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
 
 jobs:
-  build:
-    if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: docs-production
+      url: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
+      - name: Получить код
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --prune origin \
+            "+refs/heads/*:refs/remotes/origin/*" \
+            "+refs/tags/*:refs/tags/*"
+          git checkout --force "${GITHUB_SHA}"
+          git --no-pager log -1 --oneline
+
+      - name: Проверить окружение
+        run: |
+          set -euo pipefail
+          node -v
+          npm -v
+
       - name: Проверить DOCS_SITE_URL
+        if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
         run: |
           set -euo pipefail
           if [ -z "${DOCS_SITE_URL:-}" ]; then
             echo "::error::Переменная репозитория DOCS_SITE_URL не задана. Без неё в сборку не попадут canonical, hreflang, sitemap.xml и og:url, а проверка префикса это не заметит."
             exit 1
           fi
-      - run: npm ci --workspaces=false
-      - run: npm ci --prefix docs-app
-      - run: npm run docs:manifest
-      - run: npm run docs:manifest:check
-      - run: npm run docs:build
-      - run: npm run docs:prefix:check
-      - uses: actions/upload-artifact@v4
-        with:
-          name: docs-dist
-          path: docs-app/dist
-          retention-days: 7
-          if-no-files-found: error
 
-  deploy:
-    needs: build
-    if: |
-      always() && (
-        needs.build.result == 'success' ||
-        (github.event_name == 'workflow_dispatch' && inputs.action == 'rollback')
-      )
-    runs-on: ubuntu-latest
-    environment:
-      name: docs-production
-      url: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Скачать собранную статику
+      - name: Установить зависимости
         if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
-        uses: actions/download-artifact@v4
-        with:
-          name: docs-dist
-          path: docs-app/dist
+        run: |
+          set -euo pipefail
+          npm ci --workspaces=false
+          npm ci --prefix docs-app
+
+      - name: Собрать документацию
+        if: github.event_name != 'workflow_dispatch' || inputs.action == 'deploy'
+        run: |
+          set -euo pipefail
+          npm run docs:manifest
+          npm run docs:manifest:check
+          npm run docs:build
+          npm run docs:prefix:check
 
       - name: Подготовить SSH-доступ
         env:
