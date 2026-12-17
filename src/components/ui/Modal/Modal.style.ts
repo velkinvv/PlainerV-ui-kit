@@ -1,6 +1,5 @@
 import styled, { type DefaultTheme } from 'styled-components';
 import { motion } from 'framer-motion';
-import type { ThemeType } from '../../../types/theme';
 import { ModalSize } from '../../../types/sizes';
 import {
   getModalContainerStyles,
@@ -13,8 +12,6 @@ import {
   getModalThemeContext,
 } from '../../../handlers/modalGlassHandlers';
 import { glassSurfaceMaterialCss } from '../../../handlers/glassSurfaceHandlers';
-
-type ModalStyledThemeSlice = Pick<ThemeType, 'mode' | 'colors' | 'modals' | 'surfaceMaterial'>;
 
 /**
  * Оверлей модального окна

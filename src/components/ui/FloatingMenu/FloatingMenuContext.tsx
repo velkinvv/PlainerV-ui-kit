@@ -1,8 +1,8 @@
 import { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import {
   FloatingMenuGroupVariant,
-  FloatingMenuOrientation,
   type FloatingMenuDragSource,
+  type FloatingMenuOrientation,
 } from '@/types/ui';
 
 /** Контекст корня плавающего меню */

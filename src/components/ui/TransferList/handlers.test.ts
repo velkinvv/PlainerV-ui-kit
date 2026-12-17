@@ -104,9 +104,9 @@ describe('select-all helpers', () => {
   ];
 
   it('resolveTransferListSelectAllState', () => {
-    expect(
-      resolveTransferListSelectAllState({ visibleItems: visible, checkedValues: [] }),
-    ).toEqual({ checked: false, indeterminate: false });
+    expect(resolveTransferListSelectAllState({ visibleItems: visible, checkedValues: [] })).toEqual(
+      { checked: false, indeterminate: false },
+    );
     expect(
       resolveTransferListSelectAllState({ visibleItems: visible, checkedValues: ['a'] }),
     ).toEqual({ checked: false, indeterminate: true });

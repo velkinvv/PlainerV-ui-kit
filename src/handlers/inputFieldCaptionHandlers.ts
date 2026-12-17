@@ -7,9 +7,7 @@ export const DEFAULT_INPUT_LABEL_VARIANT: InputLabelVariant = 'field';
  * @param labelVariant - явный режим подписи или `undefined`
  * @returns `field` или `floating`
  */
-export function resolveInputLabelVariant(
-  labelVariant?: InputLabelVariant,
-): InputLabelVariant {
+export function resolveInputLabelVariant(labelVariant?: InputLabelVariant): InputLabelVariant {
   return labelVariant ?? DEFAULT_INPUT_LABEL_VARIANT;
 }
 

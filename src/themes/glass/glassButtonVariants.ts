@@ -68,9 +68,7 @@ export function createGlassButtonThemeOverride(
   const { borderSubtle } = glassPalette;
 
   /** Более прозрачные поверхности для outline / ghost, чем у карточек */
-  const outlineBackground = isDarkBase
-    ? 'rgba(255, 255, 255, 0.06)'
-    : 'rgba(255, 255, 255, 0.26)';
+  const outlineBackground = isDarkBase ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.26)';
   const outlineHoverBackground = isDarkBase
     ? 'rgba(255, 255, 255, 0.10)'
     : 'rgba(255, 255, 255, 0.18)';

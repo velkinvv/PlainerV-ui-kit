@@ -1,12 +1,9 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { ActionBarOrientation } from '../../../types/ui';
+import type { ActionBarOrientation } from '../../../types/ui';
 import { getActionBarItemPresenceMotionProps } from '@/handlers/actionBarItemPresenceHandlers';
 import { measureActionBarItemSizePx } from '@/handlers/actionBarItemMeasureHandlers';
-import {
-  ActionBarVisibleItemMeasureShell,
-  ActionBarVisibleItemPresence,
-} from './ActionBar.style';
+import { ActionBarVisibleItemMeasureShell, ActionBarVisibleItemPresence } from './ActionBar.style';
 
 /** Пропсы анимированного видимого действия */
 export type ActionBarVisibleItemMotionProps = {

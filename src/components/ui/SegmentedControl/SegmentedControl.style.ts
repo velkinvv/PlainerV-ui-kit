@@ -54,7 +54,8 @@ export const SegmentedControlRoot = styled.fieldset.withConfig({
     border-bottom-left-radius: 0;
   }
 
-  & > .ui-segmented-control-item:not(:first-child):not(:last-child)
+  &
+    > .ui-segmented-control-item:not(:first-child):not(:last-child)
     .ui-segmented-control-item__surface {
     border-radius: 0;
   }
@@ -121,8 +122,7 @@ export const SegmentedControlItemSurface = styled.div.withConfig({
   min-height: ${({ $geometry }) => $geometry.minHeight};
   padding: ${({ $geometry, $displayAsSquare }) =>
     $displayAsSquare ? '0' : `0 ${$geometry.paddingInline}`};
-  width: ${({ $geometry, $displayAsSquare }) =>
-    $displayAsSquare ? $geometry.squareSize : '100%'};
+  width: ${({ $geometry, $displayAsSquare }) => ($displayAsSquare ? $geometry.squareSize : '100%')};
   min-width: ${({ $geometry, $displayAsSquare }) =>
     $displayAsSquare ? $geometry.squareSize : 'auto'};
   border-radius: ${({ $geometry }) => $geometry.outerRadius};

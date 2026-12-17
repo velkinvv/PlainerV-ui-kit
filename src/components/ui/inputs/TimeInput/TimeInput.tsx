@@ -45,7 +45,12 @@ import {
 } from '../../../../handlers/floatingOverlayHandlers';
 import { useFloatingOverlayLayer } from '../../../../contexts/FloatingOverlayLayerContext';
 import { useFloatingOverlayPosition } from '../../../../hooks/useFloatingOverlayPosition';
-import { SkeletonEffect, CharacterCounterMotion, InputControlStack, InputFieldCaption } from '../shared';
+import {
+  SkeletonEffect,
+  CharacterCounterMotion,
+  InputControlStack,
+  InputFieldCaption,
+} from '../shared';
 import { InputFieldShell } from '../Input/InputFieldShell';
 import {
   ActionButton,
@@ -351,8 +356,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
           setTempRangeEnd(null);
         }
 
-        const shouldUpdateInputPreview =
-          options?.updateInputPreview ?? !shouldDeferPickerCommit;
+        const shouldUpdateInputPreview = options?.updateInputPreview ?? !shouldDeferPickerCommit;
 
         if (shouldUpdateInputPreview) {
           if (!range) {
@@ -370,14 +374,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
 
         return resolvedTimes;
       },
-      [
-        range,
-        format,
-        modifyPickerValue,
-        onPickerChange,
-        shouldDeferPickerCommit,
-        formatTime,
-      ],
+      [range, format, modifyPickerValue, onPickerChange, shouldDeferPickerCommit, formatTime],
     );
 
     useEffect(() => {
@@ -404,15 +401,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
       } else {
         setInputValue('');
       }
-    }, [
-      range,
-      rangeStart,
-      rangeEnd,
-      selectedTime,
-      formatTime,
-      shouldDeferPickerCommit,
-      isOpen,
-    ]);
+    }, [range, rangeStart, rangeEnd, selectedTime, formatTime, shouldDeferPickerCommit, isOpen]);
 
     // Обработчики событий
     const _handleFocus = () => {
@@ -641,11 +630,9 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
     };
 
     const handleClear = () => {
-      applyPickerDraftUpdate(
-        { selectedTime: null, rangeStart: null, rangeEnd: null },
-        'clear',
-        { updateInputPreview: true },
-      );
+      applyPickerDraftUpdate({ selectedTime: null, rangeStart: null, rangeEnd: null }, 'clear', {
+        updateInputPreview: true,
+      });
 
       setActivePicker('start');
       setActiveSegment(null);
@@ -1442,121 +1429,121 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
               suffix={suffix}
               disabled={disabled}
             >
-            {showIcon && (
-              <IconWrapper size={size}>
-                {isLoading ? (
-                  <LoadingSpinner size={size} />
+              {showIcon && (
+                <IconWrapper size={size}>
+                  {isLoading ? (
+                    <LoadingSpinner size={size} />
+                  ) : (
+                    <IconButton onClick={handleIconClick}>
+                      {icon ? (
+                        icon
+                      ) : (
+                        <Icon
+                          name="IconPlainerClock"
+                          size={
+                            size === Size.SM
+                              ? IconSize.XS
+                              : size === Size.LG
+                                ? IconSize.MD
+                                : IconSize.SM
+                          }
+                        />
+                      )}
+                    </IconButton>
+                  )}
+                </IconWrapper>
+              )}
+              {segmented ? (
+                // Сегментированный режим ввода
+                range ? (
+                  renderRangeTimeSegments()
                 ) : (
-                  <IconButton onClick={handleIconClick}>
-                    {icon ? (
-                      icon
-                    ) : (
-                      <Icon
-                        name="IconPlainerClock"
-                        size={
-                          size === Size.SM
-                            ? IconSize.XS
-                            : size === Size.LG
-                              ? IconSize.MD
-                              : IconSize.SM
-                        }
-                      />
-                    )}
-                  </IconButton>
-                )}
-              </IconWrapper>
-            )}
-            {segmented ? (
-              // Сегментированный режим ввода
-              range ? (
-                renderRangeTimeSegments()
+                  renderTimeSegments(selectedTime, 'start')
+                )
               ) : (
-                renderTimeSegments(selectedTime, 'start')
-              )
-            ) : (
-              // Обычный режим ввода времени
-              <RegularTimeInput
-                ref={ref}
-                id={timeInputId}
-                type="text"
-                value={inputValue || getRegularInputValue()}
-                onChange={handleRegularInputChange}
-                onKeyDown={handleRegularInputKeyDown}
-                onFocus={handleRegularInputFocus}
-                onBlur={handleRegularInputBlur}
-                onClick={handleRegularInputClick}
-                disabled={disabled}
-                required={required}
-                placeholder={placeholder || (range ? 'HH:mm — HH:mm' : 'HH:mm')}
-                $inputSize={size}
-                hasIcon={showIcon}
-                textAlign={textAlign}
-                onSelect={
-                  disableCopying
-                    ? (selectEvent: React.SyntheticEvent<HTMLInputElement>) =>
-                        selectEvent.preventDefault()
-                    : undefined
-                }
-                onCopy={
-                  disableCopying
-                    ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
-                        clipboardEvent.preventDefault()
-                    : undefined
-                }
-                onCut={
-                  disableCopying
-                    ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
-                        clipboardEvent.preventDefault()
-                    : undefined
-                }
-                onPaste={
-                  disableCopying
-                    ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
-                        clipboardEvent.preventDefault()
-                    : undefined
-                }
-                {...props}
-                readOnly={readOnly}
-              />
-            )}
-            {displayClearIcon && inputValue && !disabled && (
-              <IconWrapper size={size} $marginLeftAuto>
-                <IconButton onClick={handleClearIconClick}>
-                  <Icon
-                    name="IconPlainerClose"
-                    size={getClearIconSizeForInputField(size)}
-                    {...clearIconProps}
-                  />
-                </IconButton>
-              </IconWrapper>
-            )}
-          </InputFieldShell>
-        )}
-        {error && <ErrorMessage size={size}>{error}</ErrorMessage>}
-        {extraText && <ExtraText size={size}>{extraText}</ExtraText>}
-        {displayCharacterCounter &&
-          props.maxLength &&
-          (() => {
-            const currentValue = inputValue || '';
-            const currentLength = ignoreMaskCharacters
-              ? currentValue.replace(/[-:/]/g, '').length
-              : currentValue.length;
+                // Обычный режим ввода времени
+                <RegularTimeInput
+                  ref={ref}
+                  id={timeInputId}
+                  type="text"
+                  value={inputValue || getRegularInputValue()}
+                  onChange={handleRegularInputChange}
+                  onKeyDown={handleRegularInputKeyDown}
+                  onFocus={handleRegularInputFocus}
+                  onBlur={handleRegularInputBlur}
+                  onClick={handleRegularInputClick}
+                  disabled={disabled}
+                  required={required}
+                  placeholder={placeholder || (range ? 'HH:mm — HH:mm' : 'HH:mm')}
+                  $inputSize={size}
+                  hasIcon={showIcon}
+                  textAlign={textAlign}
+                  onSelect={
+                    disableCopying
+                      ? (selectEvent: React.SyntheticEvent<HTMLInputElement>) =>
+                          selectEvent.preventDefault()
+                      : undefined
+                  }
+                  onCopy={
+                    disableCopying
+                      ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
+                          clipboardEvent.preventDefault()
+                      : undefined
+                  }
+                  onCut={
+                    disableCopying
+                      ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
+                          clipboardEvent.preventDefault()
+                      : undefined
+                  }
+                  onPaste={
+                    disableCopying
+                      ? (clipboardEvent: React.ClipboardEvent<HTMLInputElement>) =>
+                          clipboardEvent.preventDefault()
+                      : undefined
+                  }
+                  {...props}
+                  readOnly={readOnly}
+                />
+              )}
+              {displayClearIcon && inputValue && !disabled && (
+                <IconWrapper size={size} $marginLeftAuto>
+                  <IconButton onClick={handleClearIconClick}>
+                    <Icon
+                      name="IconPlainerClose"
+                      size={getClearIconSizeForInputField(size)}
+                      {...clearIconProps}
+                    />
+                  </IconButton>
+                </IconWrapper>
+              )}
+            </InputFieldShell>
+          )}
+          {error && <ErrorMessage size={size}>{error}</ErrorMessage>}
+          {extraText && <ExtraText size={size}>{extraText}</ExtraText>}
+          {displayCharacterCounter &&
+            props.maxLength &&
+            (() => {
+              const currentValue = inputValue || '';
+              const currentLength = ignoreMaskCharacters
+                ? currentValue.replace(/[-:/]/g, '').length
+                : currentValue.length;
 
-            // Проверяем threshold для отображения счетчика
-            const shouldShowCounter =
-              characterCounterVisibilityThreshold === 0 ||
-              (characterCounterVisibilityThreshold === 1
-                ? false
-                : currentLength >= props.maxLength! * characterCounterVisibilityThreshold);
+              // Проверяем threshold для отображения счетчика
+              const shouldShowCounter =
+                characterCounterVisibilityThreshold === 0 ||
+                (characterCounterVisibilityThreshold === 1
+                  ? false
+                  : currentLength >= props.maxLength! * characterCounterVisibilityThreshold);
 
-            return (
-              <CharacterCounterMotion
-                visible={shouldShowCounter}
-                currentLength={currentLength}
-                maxLength={props.maxLength!}
-              />
-            );
-          })()}
+              return (
+                <CharacterCounterMotion
+                  visible={shouldShowCounter}
+                  currentLength={currentLength}
+                  maxLength={props.maxLength!}
+                />
+              );
+            })()}
         </InputControlStack>
       </Container>
     );
@@ -1565,391 +1552,391 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(
       isOpen && floatingPortalRoot
         ? createPortal(
             <TimePickerPopup
-          isOpen={isOpen}
-          size={size}
-          showSeconds={showSeconds}
-          className="time-picker-popup"
-          ref={timePickerPopupRef}
-          $portaled
-          style={{
-            ...getFloatingOverlayPlacementStyle({
-              position: timePickerPopupPosition,
-              isPositionReady: isTimePickerPopupPositionReady,
-              zIndex: floatingOverlayZIndex,
-            }),
-            ...(range
-              ? {
-                  minWidth: showSeconds ? '800px' : '600px',
-                  maxWidth: showSeconds ? '800px' : '600px',
-                }
-              : {}),
-          }}
-        >
-          {renderTopPanel && (
-            <TimeInputPickerChrome $edge="bottom">{renderTopPanel()}</TimeInputPickerChrome>
-          )}
-
-          {range ? (
-            // Range режим - два пикера рядом
-            <RangeContainer showSeconds={showSeconds}>
-              <RangePickersWrapper>
-                {/* Пикер для начального времени */}
-                <RangePickerContainer
-                  isActive={activePicker === 'start'}
-                  onClick={() => setActivePicker('start')}
-                >
-                  <RangePickerHeader>
-                    <RangePickerTitle>Начальное время</RangePickerTitle>
-                  </RangePickerHeader>
-
-                  <TimePickerGrid>
-                    <TimeColumn>
-                      <TimeColumnLabel>Часы</TimeColumnLabel>
-                      <TimeColumnContent>
-                        {hours.map((hour) => {
-                          const currentTime = rangeStart || getCurrentTime();
-                          const time = createTime(
-                            hour,
-                            getMinutesFromTime(currentTime),
-                            getSecondsFromTime(currentTime),
-                          );
-                          return (
-                            <TimeOption
-                              key={hour}
-                              isSelected={
-                                getHoursFromTime(currentTime) === hour &&
-                                !isHourDisabled(hour, currentTime)
-                              }
-                              isCurrent={isCurrentTime(time)}
-                              isDisabled={isHourDisabled(hour, currentTime)}
-                              onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                clickEvent.stopPropagation();
-                                setActivePicker('start');
-                                handleTimeClick('hour', hour, 'start');
-                              }}
-                            >
-                              {formatHours(hour)}
-                            </TimeOption>
-                          );
-                        })}
-                      </TimeColumnContent>
-                    </TimeColumn>
-
-                    <TimeColumn>
-                      <TimeColumnLabel>Минуты</TimeColumnLabel>
-                      <TimeColumnContent>
-                        {minutes.map((minute) => {
-                          const currentTime = rangeStart || getCurrentTime();
-                          const time = createTime(
-                            getHoursFromTime(currentTime),
-                            minute,
-                            getSecondsFromTime(currentTime),
-                          );
-                          return (
-                            <TimeOption
-                              key={minute}
-                              isSelected={
-                                getMinutesFromTime(currentTime) === minute &&
-                                !isMinuteDisabled(minute, currentTime)
-                              }
-                              isCurrent={isCurrentTime(time)}
-                              isDisabled={isMinuteDisabled(minute, currentTime)}
-                              onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                clickEvent.stopPropagation();
-                                setActivePicker('start');
-                                handleTimeClick('minute', minute, 'start');
-                              }}
-                            >
-                              {formatMinutes(minute)}
-                            </TimeOption>
-                          );
-                        })}
-                      </TimeColumnContent>
-                    </TimeColumn>
-
-                    {showSeconds && (
-                      <TimeColumn>
-                        <TimeColumnLabel>Секунды</TimeColumnLabel>
-                        <TimeColumnContent>
-                          {seconds.map((second) => {
-                            const currentTime = rangeStart || getCurrentTime();
-                            const time = createTime(
-                              getHoursFromTime(currentTime),
-                              getMinutesFromTime(currentTime),
-                              second,
-                            );
-                            return (
-                              <TimeOption
-                                key={second}
-                                isSelected={
-                                  getSecondsFromTime(currentTime) === second &&
-                                  !isSecondDisabled(second, currentTime)
-                                }
-                                isCurrent={isCurrentTime(time)}
-                                isDisabled={isSecondDisabled(second, currentTime)}
-                                onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                  clickEvent.stopPropagation();
-                                  setActivePicker('start');
-                                  handleTimeClick('second', second, 'start');
-                                }}
-                              >
-                                {formatSeconds(second)}
-                              </TimeOption>
-                            );
-                          })}
-                        </TimeColumnContent>
-                      </TimeColumn>
-                    )}
-                  </TimePickerGrid>
-                </RangePickerContainer>
-
-                {/* Пикер для конечного времени */}
-                <RangePickerContainer
-                  isActive={activePicker === 'end'}
-                  onClick={() => setActivePicker('end')}
-                >
-                  <RangePickerHeader>
-                    <RangePickerTitle>Конечное время</RangePickerTitle>
-                  </RangePickerHeader>
-
-                  <TimePickerGrid>
-                    <TimeColumn>
-                      <TimeColumnLabel>Часы</TimeColumnLabel>
-                      <TimeColumnContent>
-                        {hours.map((hour) => {
-                          const currentTime = rangeEnd || getCurrentTime();
-                          const time = createTime(
-                            hour,
-                            getMinutesFromTime(currentTime),
-                            getSecondsFromTime(currentTime),
-                          );
-                          return (
-                            <TimeOption
-                              key={hour}
-                              isSelected={
-                                getHoursFromTime(currentTime) === hour &&
-                                !isHourDisabled(hour, currentTime)
-                              }
-                              isCurrent={isCurrentTime(time)}
-                              isDisabled={isHourDisabled(hour, currentTime)}
-                              onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                clickEvent.stopPropagation();
-                                setActivePicker('end');
-                                handleTimeClick('hour', hour, 'end');
-                              }}
-                            >
-                              {formatHours(hour)}
-                            </TimeOption>
-                          );
-                        })}
-                      </TimeColumnContent>
-                    </TimeColumn>
-
-                    <TimeColumn>
-                      <TimeColumnLabel>Минуты</TimeColumnLabel>
-                      <TimeColumnContent>
-                        {minutes.map((minute) => {
-                          const currentTime = rangeEnd || getCurrentTime();
-                          const time = createTime(
-                            getHoursFromTime(currentTime),
-                            minute,
-                            getSecondsFromTime(currentTime),
-                          );
-                          return (
-                            <TimeOption
-                              key={minute}
-                              isSelected={
-                                getMinutesFromTime(currentTime) === minute &&
-                                !isMinuteDisabled(minute, currentTime)
-                              }
-                              isCurrent={isCurrentTime(time)}
-                              isDisabled={isMinuteDisabled(minute, currentTime)}
-                              onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                clickEvent.stopPropagation();
-                                setActivePicker('end');
-                                handleTimeClick('minute', minute, 'end');
-                              }}
-                            >
-                              {formatMinutes(minute)}
-                            </TimeOption>
-                          );
-                        })}
-                      </TimeColumnContent>
-                    </TimeColumn>
-
-                    {showSeconds && (
-                      <TimeColumn>
-                        <TimeColumnLabel>Секунды</TimeColumnLabel>
-                        <TimeColumnContent>
-                          {seconds.map((second) => {
-                            const currentTime = rangeEnd || getCurrentTime();
-                            const time = createTime(
-                              getHoursFromTime(currentTime),
-                              getMinutesFromTime(currentTime),
-                              second,
-                            );
-                            return (
-                              <TimeOption
-                                key={second}
-                                isSelected={
-                                  getSecondsFromTime(currentTime) === second &&
-                                  !isSecondDisabled(second, currentTime)
-                                }
-                                isCurrent={isCurrentTime(time)}
-                                isDisabled={isSecondDisabled(second, currentTime)}
-                                onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
-                                  clickEvent.stopPropagation();
-                                  setActivePicker('end');
-                                  handleTimeClick('second', second, 'end');
-                                }}
-                              >
-                                {formatSeconds(second)}
-                              </TimeOption>
-                            );
-                          })}
-                        </TimeColumnContent>
-                      </TimeColumn>
-                    )}
-                  </TimePickerGrid>
-                </RangePickerContainer>
-              </RangePickersWrapper>
-
-              <RangeFooter>
-                <ActionButton variant={ButtonVariant.SECONDARY} onClick={handleClear}>
-                  Очистить
-                </ActionButton>
-                <ActionButton variant={ButtonVariant.PRIMARY} onClick={handleApply}>
-                  Применить
-                </ActionButton>
-              </RangeFooter>
-
-              {renderBottomPanel && (
-                <TimeInputPickerChrome $edge="top">{renderBottomPanel()}</TimeInputPickerChrome>
-              )}
-            </RangeContainer>
-          ) : (
-            // Обычный режим - стандартный интерфейс
-            <>
-              <TimePickerGrid>
-                <TimeColumn>
-                  <TimeColumnLabel>Часы</TimeColumnLabel>
-                  <TimeColumnContent>
-                    {hours.map((hour) => {
-                      const activeTime = getActiveTime();
-                      const time = createTime(
-                        hour,
-                        getMinutesFromTime(activeTime),
-                        getSecondsFromTime(activeTime),
-                      );
-                      return (
-                        <TimeOption
-                          key={hour}
-                          isSelected={
-                            selectedTime !== null &&
-                            getHoursFromTime(selectedTime) === hour &&
-                            !isHourDisabled(hour, activeTime)
-                          }
-                          isCurrent={isCurrentTime(time)}
-                          isDisabled={isHourDisabled(hour, activeTime)}
-                          onClick={() => handleTimeClick('hour', hour)}
-                          onMouseEnter={() => handleTimeMouseEnter(time)}
-                          onMouseLeave={handleTimeMouseLeave}
-                        >
-                          {formatHours(hour)}
-                        </TimeOption>
-                      );
-                    })}
-                  </TimeColumnContent>
-                </TimeColumn>
-
-                <TimeColumn>
-                  <TimeColumnLabel>Минуты</TimeColumnLabel>
-                  <TimeColumnContent>
-                    {minutes.map((minute) => {
-                      const activeTime = getActiveTime();
-                      const time = createTime(
-                        getHoursFromTime(activeTime),
-                        minute,
-                        getSecondsFromTime(activeTime),
-                      );
-                      return (
-                        <TimeOption
-                          key={minute}
-                          isSelected={
-                            selectedTime !== null &&
-                            getMinutesFromTime(selectedTime) === minute &&
-                            !isMinuteDisabled(minute, activeTime)
-                          }
-                          isCurrent={isCurrentTime(time)}
-                          isDisabled={isMinuteDisabled(minute, activeTime)}
-                          onClick={() => handleTimeClick('minute', minute)}
-                          onMouseEnter={() => handleTimeMouseEnter(time)}
-                          onMouseLeave={handleTimeMouseLeave}
-                        >
-                          {formatMinutes(minute)}
-                        </TimeOption>
-                      );
-                    })}
-                  </TimeColumnContent>
-                </TimeColumn>
-
-                {showSeconds && (
-                  <TimeColumn>
-                    <TimeColumnLabel>Секунды</TimeColumnLabel>
-                    <TimeColumnContent>
-                      {seconds.map((second) => {
-                        const activeTime = getActiveTime();
-                        const time = createTime(
-                          getHoursFromTime(activeTime),
-                          getMinutesFromTime(activeTime),
-                          second,
-                        );
-                        return (
-                          <TimeOption
-                            key={second}
-                            isSelected={
-                              selectedTime !== null &&
-                              getSecondsFromTime(selectedTime) === second &&
-                              !isSecondDisabled(second, activeTime)
-                            }
-                            isCurrent={isCurrentTime(time)}
-                            isDisabled={isSecondDisabled(second, activeTime)}
-                            onClick={() => handleTimeClick('second', second)}
-                            onMouseEnter={() => handleTimeMouseEnter(time)}
-                            onMouseLeave={handleTimeMouseLeave}
-                          >
-                            {formatSeconds(second)}
-                          </TimeOption>
-                        );
-                      })}
-                    </TimeColumnContent>
-                  </TimeColumn>
-                )}
-              </TimePickerGrid>
-
-              <Footer>
-                <ActionButton variant={ButtonVariant.SECONDARY} onClick={handleClear}>
-                  Очистить
-                </ActionButton>
-                <ActionButton
-                  variant={ButtonVariant.PRIMARY}
-                  onClick={() => {
-                    if (shouldDeferPickerCommit) {
-                      handleApply();
-                      return;
+              isOpen={isOpen}
+              size={size}
+              showSeconds={showSeconds}
+              className="time-picker-popup"
+              ref={timePickerPopupRef}
+              $portaled
+              style={{
+                ...getFloatingOverlayPlacementStyle({
+                  position: timePickerPopupPosition,
+                  isPositionReady: isTimePickerPopupPositionReady,
+                  zIndex: floatingOverlayZIndex,
+                }),
+                ...(range
+                  ? {
+                      minWidth: showSeconds ? '800px' : '600px',
+                      maxWidth: showSeconds ? '800px' : '600px',
                     }
-                    setIsOpen(false);
-                  }}
-                >
-                  OK
-                </ActionButton>
-              </Footer>
-
-              {renderBottomPanel && (
-                <TimeInputPickerChrome $edge="top">{renderBottomPanel()}</TimeInputPickerChrome>
+                  : {}),
+              }}
+            >
+              {renderTopPanel && (
+                <TimeInputPickerChrome $edge="bottom">{renderTopPanel()}</TimeInputPickerChrome>
               )}
-            </>
-          )}
+
+              {range ? (
+                // Range режим - два пикера рядом
+                <RangeContainer showSeconds={showSeconds}>
+                  <RangePickersWrapper>
+                    {/* Пикер для начального времени */}
+                    <RangePickerContainer
+                      isActive={activePicker === 'start'}
+                      onClick={() => setActivePicker('start')}
+                    >
+                      <RangePickerHeader>
+                        <RangePickerTitle>Начальное время</RangePickerTitle>
+                      </RangePickerHeader>
+
+                      <TimePickerGrid>
+                        <TimeColumn>
+                          <TimeColumnLabel>Часы</TimeColumnLabel>
+                          <TimeColumnContent>
+                            {hours.map((hour) => {
+                              const currentTime = rangeStart || getCurrentTime();
+                              const time = createTime(
+                                hour,
+                                getMinutesFromTime(currentTime),
+                                getSecondsFromTime(currentTime),
+                              );
+                              return (
+                                <TimeOption
+                                  key={hour}
+                                  isSelected={
+                                    getHoursFromTime(currentTime) === hour &&
+                                    !isHourDisabled(hour, currentTime)
+                                  }
+                                  isCurrent={isCurrentTime(time)}
+                                  isDisabled={isHourDisabled(hour, currentTime)}
+                                  onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                    clickEvent.stopPropagation();
+                                    setActivePicker('start');
+                                    handleTimeClick('hour', hour, 'start');
+                                  }}
+                                >
+                                  {formatHours(hour)}
+                                </TimeOption>
+                              );
+                            })}
+                          </TimeColumnContent>
+                        </TimeColumn>
+
+                        <TimeColumn>
+                          <TimeColumnLabel>Минуты</TimeColumnLabel>
+                          <TimeColumnContent>
+                            {minutes.map((minute) => {
+                              const currentTime = rangeStart || getCurrentTime();
+                              const time = createTime(
+                                getHoursFromTime(currentTime),
+                                minute,
+                                getSecondsFromTime(currentTime),
+                              );
+                              return (
+                                <TimeOption
+                                  key={minute}
+                                  isSelected={
+                                    getMinutesFromTime(currentTime) === minute &&
+                                    !isMinuteDisabled(minute, currentTime)
+                                  }
+                                  isCurrent={isCurrentTime(time)}
+                                  isDisabled={isMinuteDisabled(minute, currentTime)}
+                                  onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                    clickEvent.stopPropagation();
+                                    setActivePicker('start');
+                                    handleTimeClick('minute', minute, 'start');
+                                  }}
+                                >
+                                  {formatMinutes(minute)}
+                                </TimeOption>
+                              );
+                            })}
+                          </TimeColumnContent>
+                        </TimeColumn>
+
+                        {showSeconds && (
+                          <TimeColumn>
+                            <TimeColumnLabel>Секунды</TimeColumnLabel>
+                            <TimeColumnContent>
+                              {seconds.map((second) => {
+                                const currentTime = rangeStart || getCurrentTime();
+                                const time = createTime(
+                                  getHoursFromTime(currentTime),
+                                  getMinutesFromTime(currentTime),
+                                  second,
+                                );
+                                return (
+                                  <TimeOption
+                                    key={second}
+                                    isSelected={
+                                      getSecondsFromTime(currentTime) === second &&
+                                      !isSecondDisabled(second, currentTime)
+                                    }
+                                    isCurrent={isCurrentTime(time)}
+                                    isDisabled={isSecondDisabled(second, currentTime)}
+                                    onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                      clickEvent.stopPropagation();
+                                      setActivePicker('start');
+                                      handleTimeClick('second', second, 'start');
+                                    }}
+                                  >
+                                    {formatSeconds(second)}
+                                  </TimeOption>
+                                );
+                              })}
+                            </TimeColumnContent>
+                          </TimeColumn>
+                        )}
+                      </TimePickerGrid>
+                    </RangePickerContainer>
+
+                    {/* Пикер для конечного времени */}
+                    <RangePickerContainer
+                      isActive={activePicker === 'end'}
+                      onClick={() => setActivePicker('end')}
+                    >
+                      <RangePickerHeader>
+                        <RangePickerTitle>Конечное время</RangePickerTitle>
+                      </RangePickerHeader>
+
+                      <TimePickerGrid>
+                        <TimeColumn>
+                          <TimeColumnLabel>Часы</TimeColumnLabel>
+                          <TimeColumnContent>
+                            {hours.map((hour) => {
+                              const currentTime = rangeEnd || getCurrentTime();
+                              const time = createTime(
+                                hour,
+                                getMinutesFromTime(currentTime),
+                                getSecondsFromTime(currentTime),
+                              );
+                              return (
+                                <TimeOption
+                                  key={hour}
+                                  isSelected={
+                                    getHoursFromTime(currentTime) === hour &&
+                                    !isHourDisabled(hour, currentTime)
+                                  }
+                                  isCurrent={isCurrentTime(time)}
+                                  isDisabled={isHourDisabled(hour, currentTime)}
+                                  onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                    clickEvent.stopPropagation();
+                                    setActivePicker('end');
+                                    handleTimeClick('hour', hour, 'end');
+                                  }}
+                                >
+                                  {formatHours(hour)}
+                                </TimeOption>
+                              );
+                            })}
+                          </TimeColumnContent>
+                        </TimeColumn>
+
+                        <TimeColumn>
+                          <TimeColumnLabel>Минуты</TimeColumnLabel>
+                          <TimeColumnContent>
+                            {minutes.map((minute) => {
+                              const currentTime = rangeEnd || getCurrentTime();
+                              const time = createTime(
+                                getHoursFromTime(currentTime),
+                                minute,
+                                getSecondsFromTime(currentTime),
+                              );
+                              return (
+                                <TimeOption
+                                  key={minute}
+                                  isSelected={
+                                    getMinutesFromTime(currentTime) === minute &&
+                                    !isMinuteDisabled(minute, currentTime)
+                                  }
+                                  isCurrent={isCurrentTime(time)}
+                                  isDisabled={isMinuteDisabled(minute, currentTime)}
+                                  onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                    clickEvent.stopPropagation();
+                                    setActivePicker('end');
+                                    handleTimeClick('minute', minute, 'end');
+                                  }}
+                                >
+                                  {formatMinutes(minute)}
+                                </TimeOption>
+                              );
+                            })}
+                          </TimeColumnContent>
+                        </TimeColumn>
+
+                        {showSeconds && (
+                          <TimeColumn>
+                            <TimeColumnLabel>Секунды</TimeColumnLabel>
+                            <TimeColumnContent>
+                              {seconds.map((second) => {
+                                const currentTime = rangeEnd || getCurrentTime();
+                                const time = createTime(
+                                  getHoursFromTime(currentTime),
+                                  getMinutesFromTime(currentTime),
+                                  second,
+                                );
+                                return (
+                                  <TimeOption
+                                    key={second}
+                                    isSelected={
+                                      getSecondsFromTime(currentTime) === second &&
+                                      !isSecondDisabled(second, currentTime)
+                                    }
+                                    isCurrent={isCurrentTime(time)}
+                                    isDisabled={isSecondDisabled(second, currentTime)}
+                                    onClick={(clickEvent: React.MouseEvent<HTMLElement>) => {
+                                      clickEvent.stopPropagation();
+                                      setActivePicker('end');
+                                      handleTimeClick('second', second, 'end');
+                                    }}
+                                  >
+                                    {formatSeconds(second)}
+                                  </TimeOption>
+                                );
+                              })}
+                            </TimeColumnContent>
+                          </TimeColumn>
+                        )}
+                      </TimePickerGrid>
+                    </RangePickerContainer>
+                  </RangePickersWrapper>
+
+                  <RangeFooter>
+                    <ActionButton variant={ButtonVariant.SECONDARY} onClick={handleClear}>
+                      Очистить
+                    </ActionButton>
+                    <ActionButton variant={ButtonVariant.PRIMARY} onClick={handleApply}>
+                      Применить
+                    </ActionButton>
+                  </RangeFooter>
+
+                  {renderBottomPanel && (
+                    <TimeInputPickerChrome $edge="top">{renderBottomPanel()}</TimeInputPickerChrome>
+                  )}
+                </RangeContainer>
+              ) : (
+                // Обычный режим - стандартный интерфейс
+                <>
+                  <TimePickerGrid>
+                    <TimeColumn>
+                      <TimeColumnLabel>Часы</TimeColumnLabel>
+                      <TimeColumnContent>
+                        {hours.map((hour) => {
+                          const activeTime = getActiveTime();
+                          const time = createTime(
+                            hour,
+                            getMinutesFromTime(activeTime),
+                            getSecondsFromTime(activeTime),
+                          );
+                          return (
+                            <TimeOption
+                              key={hour}
+                              isSelected={
+                                selectedTime !== null &&
+                                getHoursFromTime(selectedTime) === hour &&
+                                !isHourDisabled(hour, activeTime)
+                              }
+                              isCurrent={isCurrentTime(time)}
+                              isDisabled={isHourDisabled(hour, activeTime)}
+                              onClick={() => handleTimeClick('hour', hour)}
+                              onMouseEnter={() => handleTimeMouseEnter(time)}
+                              onMouseLeave={handleTimeMouseLeave}
+                            >
+                              {formatHours(hour)}
+                            </TimeOption>
+                          );
+                        })}
+                      </TimeColumnContent>
+                    </TimeColumn>
+
+                    <TimeColumn>
+                      <TimeColumnLabel>Минуты</TimeColumnLabel>
+                      <TimeColumnContent>
+                        {minutes.map((minute) => {
+                          const activeTime = getActiveTime();
+                          const time = createTime(
+                            getHoursFromTime(activeTime),
+                            minute,
+                            getSecondsFromTime(activeTime),
+                          );
+                          return (
+                            <TimeOption
+                              key={minute}
+                              isSelected={
+                                selectedTime !== null &&
+                                getMinutesFromTime(selectedTime) === minute &&
+                                !isMinuteDisabled(minute, activeTime)
+                              }
+                              isCurrent={isCurrentTime(time)}
+                              isDisabled={isMinuteDisabled(minute, activeTime)}
+                              onClick={() => handleTimeClick('minute', minute)}
+                              onMouseEnter={() => handleTimeMouseEnter(time)}
+                              onMouseLeave={handleTimeMouseLeave}
+                            >
+                              {formatMinutes(minute)}
+                            </TimeOption>
+                          );
+                        })}
+                      </TimeColumnContent>
+                    </TimeColumn>
+
+                    {showSeconds && (
+                      <TimeColumn>
+                        <TimeColumnLabel>Секунды</TimeColumnLabel>
+                        <TimeColumnContent>
+                          {seconds.map((second) => {
+                            const activeTime = getActiveTime();
+                            const time = createTime(
+                              getHoursFromTime(activeTime),
+                              getMinutesFromTime(activeTime),
+                              second,
+                            );
+                            return (
+                              <TimeOption
+                                key={second}
+                                isSelected={
+                                  selectedTime !== null &&
+                                  getSecondsFromTime(selectedTime) === second &&
+                                  !isSecondDisabled(second, activeTime)
+                                }
+                                isCurrent={isCurrentTime(time)}
+                                isDisabled={isSecondDisabled(second, activeTime)}
+                                onClick={() => handleTimeClick('second', second)}
+                                onMouseEnter={() => handleTimeMouseEnter(time)}
+                                onMouseLeave={handleTimeMouseLeave}
+                              >
+                                {formatSeconds(second)}
+                              </TimeOption>
+                            );
+                          })}
+                        </TimeColumnContent>
+                      </TimeColumn>
+                    )}
+                  </TimePickerGrid>
+
+                  <Footer>
+                    <ActionButton variant={ButtonVariant.SECONDARY} onClick={handleClear}>
+                      Очистить
+                    </ActionButton>
+                    <ActionButton
+                      variant={ButtonVariant.PRIMARY}
+                      onClick={() => {
+                        if (shouldDeferPickerCommit) {
+                          handleApply();
+                          return;
+                        }
+                        setIsOpen(false);
+                      }}
+                    >
+                      OK
+                    </ActionButton>
+                  </Footer>
+
+                  {renderBottomPanel && (
+                    <TimeInputPickerChrome $edge="top">{renderBottomPanel()}</TimeInputPickerChrome>
+                  )}
+                </>
+              )}
             </TimePickerPopup>,
             floatingPortalRoot,
           )

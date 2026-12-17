@@ -1,8 +1,11 @@
 import styled, { css } from 'styled-components';
 import { createStyledShouldForwardProp } from '../../../../handlers/styledComponentHandlers';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../../handlers/overlayPanelShadowHandlers';
 import { BorderRadiusHandler, TransitionHandler } from '../../../../handlers/uiHandlers';
-import { Size } from '../../../../types/sizes';
+import type { Size } from '../../../../types/sizes';
 
 export {
   DateInputFieldStack,
@@ -17,7 +20,12 @@ export {
 
 /** Попап даты и времени: календарь + выбор времени */
 export const DateTimePopup = styled.div.withConfig({
-  shouldForwardProp: createStyledShouldForwardProp(['$portaled', '$calendarFullWidth', '$range', '$showSeconds']),
+  shouldForwardProp: createStyledShouldForwardProp([
+    '$portaled',
+    '$calendarFullWidth',
+    '$range',
+    '$showSeconds',
+  ]),
 })<{
   isOpen: boolean;
   size?: Size;

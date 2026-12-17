@@ -2,7 +2,10 @@ import styled, { css } from 'styled-components';
 import { motion } from 'framer-motion';
 import { ButtonVariant, type IconButtonProps } from '../../../../types/ui';
 import { Size } from '../../../../types/sizes';
-import { resolveControlBorderRadius, resolveControlMinHeight } from '../../../../handlers/controlChromeHandlers';
+import {
+  resolveControlBorderRadius,
+  resolveControlMinHeight,
+} from '../../../../handlers/controlChromeHandlers';
 import { createStyledShouldForwardProp } from '../../../../handlers/styledComponentHandlers';
 
 const iconButtonStyleConfig = {
@@ -45,7 +48,7 @@ export const StyledIconButton = styled(motion.button).withConfig(
   line-height: 0;
 
   /* Размеры кнопки: квадрат со стороной как min-height Input того же size */
-  ${({ size = Size.MD }) => {
+  ${({ size = Size.SM }) => {
     const boxSize = resolveControlMinHeight(size);
     switch (size) {
       case Size.SM:
@@ -84,7 +87,7 @@ export const StyledIconButton = styled(motion.button).withConfig(
   }}
 
   /* Форма кнопки */
-  ${({ rounded, size = Size.MD, theme }) =>
+  ${({ rounded, theme }) =>
     rounded
       ? css`
           border-radius: 50%;

@@ -1,4 +1,4 @@
-import React, { Children, isValidElement } from 'react';
+import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import type {
   TreeDropArgs,
   TreeDropPosition,
@@ -78,9 +78,7 @@ export const findTreeItemById = (
     if (item.id === itemId) {
       return item;
     }
-    const nested = item.children?.length
-      ? findTreeItemById(item.children, itemId)
-      : undefined;
+    const nested = item.children?.length ? findTreeItemById(item.children, itemId) : undefined;
     if (nested) {
       return nested;
     }
@@ -525,11 +523,11 @@ const TREE_ITEM_DISPLAY_NAME = 'Tree.Item';
  * @param child - React-элемент
  */
 const isTreeItemElement = (
-  child: React.ReactElement,
-): child is React.ReactElement<{
+  child: ReactElement,
+): child is ReactElement<{
   id: string;
-  label: React.ReactNode;
-  icon?: React.ReactNode;
+  label: ReactNode;
+  icon?: ReactNode;
   disabled?: boolean;
   draggable?: boolean;
   droppable?: boolean;
@@ -537,10 +535,13 @@ const isTreeItemElement = (
   tooltip?: TreeItemData['tooltip'];
   hint?: TreeItemData['hint'];
   onClick?: TreeItemData['onClick'];
-  children?: React.ReactNode;
+  children?: ReactNode;
 }> => {
   const elementType = child.type;
-  if (typeof elementType !== 'function' && (typeof elementType !== 'object' || elementType == null)) {
+  if (
+    typeof elementType !== 'function' &&
+    (typeof elementType !== 'object' || elementType == null)
+  ) {
     return false;
   }
   const displayName = (elementType as { displayName?: string }).displayName;
@@ -551,7 +552,7 @@ const isTreeItemElement = (
  * Преобразует React children Tree.Item в TreeItemData[].
  * @param children - ReactNode
  */
-export const treeChildrenToItems = (children: React.ReactNode): TreeItemData[] => {
+export const treeChildrenToItems = (children: ReactNode): TreeItemData[] => {
   const result: TreeItemData[] = [];
 
   Children.forEach(children, (child) => {
@@ -607,7 +608,7 @@ export const treeChildrenToItems = (children: React.ReactNode): TreeItemData[] =
  */
 export const resolveTreeItems = (
   items: TreeItemData[] | undefined,
-  children: React.ReactNode,
+  children: ReactNode,
 ): TreeItemData[] => {
   if (items !== undefined) {
     return items;

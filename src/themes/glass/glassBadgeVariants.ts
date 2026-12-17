@@ -16,10 +16,9 @@ const FILLED_ALPHA = 0.54;
  * Создаёт полупрозрачные background/border для залитого варианта бейджа.
  * @param baseColor — основной цвет заливки
  */
-function createFilledGlassBadgeVariant(baseColor: string): Pick<
-  BadgeTheme['variants']['primary'],
-  'background' | 'border'
-> {
+function createFilledGlassBadgeVariant(
+  baseColor: string,
+): Pick<BadgeTheme['variants']['primary'], 'background' | 'border'> {
   return {
     background: withHexAlpha(baseColor, FILLED_ALPHA),
     border: `1px solid ${withHexAlpha(baseColor, Math.min(FILLED_ALPHA + 0.12, 1))}`,
@@ -51,9 +50,7 @@ export function createGlassBadgeThemeOverride(
   const warningFilled = createFilledGlassBadgeVariant(warningColor);
   const disableFilled = createFilledGlassBadgeVariant(disableBaseColor);
 
-  const outlineBackground = isDarkBase
-    ? 'rgba(255, 255, 255, 0.06)'
-    : 'rgba(255, 255, 255, 0.26)';
+  const outlineBackground = isDarkBase ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.26)';
   const outlineInversionBackground = isDarkBase
     ? withHexAlpha(neutral[800], FILLED_ALPHA)
     : withHexAlpha(neutral[10], FILLED_ALPHA);

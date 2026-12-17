@@ -45,10 +45,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     const reactId = useId();
     const inputId = idProp ?? `switch-${reactId}`;
     const geometry = useMemo(() => getSwitchGeometry(size), [size]);
-    const trackColors = useMemo(
-      () => resolveControlAccentColors(theme, color),
-      [color, theme],
-    );
+    const trackColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
     const isControlled = checked !== undefined;
     const [internalChecked, setInternalChecked] = useState(() => Boolean(defaultChecked));
     const isOn = isControlled ? Boolean(checked) : internalChecked;

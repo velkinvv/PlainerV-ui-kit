@@ -22,9 +22,7 @@ const sampleItems: TreeItemData[] = [
 
 describe('Tree', () => {
   it('раскрывает узел по chevron', () => {
-    renderWithTheme(
-      <Tree aria-label="Файлы" items={sampleItems} defaultExpandedIds={[]} />,
-    );
+    renderWithTheme(<Tree aria-label="Файлы" items={sampleItems} defaultExpandedIds={[]} />);
 
     expect(screen.queryByText('Отчёт')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Развернуть' }));
@@ -154,9 +152,7 @@ describe('Tree', () => {
     );
 
     fireEvent.click(screen.getByText('Отчёт'));
-    expect(handleItemClick).toHaveBeenCalledWith(
-      expect.objectContaining({ itemId: 'docs-1' }),
-    );
+    expect(handleItemClick).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'docs-1' }));
     expect(handleItemSelect).toHaveBeenCalledWith(
       expect.objectContaining({
         itemId: 'docs-1',
@@ -165,9 +161,7 @@ describe('Tree', () => {
     );
 
     fireEvent.click(screen.getByText('Документы'));
-    expect(handleNodeClick).toHaveBeenCalledWith(
-      expect.objectContaining({ itemId: 'docs' }),
-    );
+    expect(handleNodeClick).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'docs' }));
   });
 
   it('пустой items даёт пустое дерево', () => {
@@ -210,9 +204,7 @@ describe('Tree', () => {
   });
 
   it('клавиатура ArrowRight раскрывает', () => {
-    renderWithTheme(
-      <Tree aria-label="Файлы" items={sampleItems} defaultExpandedIds={[]} />,
-    );
+    renderWithTheme(<Tree aria-label="Файлы" items={sampleItems} defaultExpandedIds={[]} />);
 
     const tree = screen.getByRole('tree');
     const docsItem = screen.getByRole('treeitem', { name: /Документы/i });
@@ -299,11 +291,7 @@ describe('Tree', () => {
   it('onExternalDrop вызывается для внешнего payload', () => {
     const handleExternalDrop = jest.fn();
     renderWithTheme(
-      <Tree
-        aria-label="Файлы"
-        items={sampleItems}
-        onExternalDrop={handleExternalDrop}
-      />,
+      <Tree aria-label="Файлы" items={sampleItems} onExternalDrop={handleExternalDrop} />,
     );
 
     const target = screen.getByText('Документы').closest('[role="treeitem"]') as HTMLElement;

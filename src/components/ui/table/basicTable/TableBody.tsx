@@ -4,8 +4,8 @@ import { StyledTbody } from './Table.style';
 import { TableSectionProvider } from './TableContext';
 
 /**
- * ╨б╨╡╨║╤Ж╨╕╤П ╤В╨╡╨╗╨░ (`tbody`).
- * @param props.children - ╨б╤В╤А╨╛╨║╨╕ ╨┤╨░╨╜╨╜╤Л╤Е
+ * Секция тела (`tbody`).
+ * @param props.children - Строки данных
  */
 export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
   ({ className, children, style, ...rest }, ref) => {

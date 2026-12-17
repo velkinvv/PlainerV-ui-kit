@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
 import type { Target, Transition } from 'framer-motion';
-import {
-  resolveOverlayPortalHost,
-  type OverlayPortalHost,
-} from './portalOverlayHandlers';
+import { resolveOverlayPortalHost, type OverlayPortalHost } from './portalOverlayHandlers';
 
 /** Параметры обработки клавиатуры в полноэкранном режиме карусели */
 export type CarouselFullscreenKeyboardParams = {

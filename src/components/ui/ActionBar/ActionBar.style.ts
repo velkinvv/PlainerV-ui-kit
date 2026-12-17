@@ -222,7 +222,8 @@ export const ActionBarItemSlot = styled.div<{ $barSize: ActionBarSize; $highligh
   height: ${({ $barSize }) => getActionBarItemSizePx($barSize)}px;
   border-radius: 6px;
 
-  ${({ $highlightPulse, theme }) => ($highlightPulse ? navigationMenuItemHighlightPulseCss(theme) : '')}
+  ${({ $highlightPulse, theme }) =>
+    $highlightPulse ? navigationMenuItemHighlightPulseCss(theme) : ''}
 
   & > .ui-icon-button {
     width: 100%;

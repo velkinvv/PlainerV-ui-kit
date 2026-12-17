@@ -77,20 +77,12 @@ export const resolveListMarkerStyle = (
   }
 
   if (variant === 'ordered') {
-    const orderedStyles: ListOrderedMarkerStyle[] = [
-      'numbers',
-      'lower-letters',
-      'upper-letters',
-    ];
-    return orderedStyles.includes(markerStyle as ListOrderedMarkerStyle)
-      ? markerStyle
-      : 'numbers';
+    const orderedStyles: ListOrderedMarkerStyle[] = ['numbers', 'lower-letters', 'upper-letters'];
+    return orderedStyles.includes(markerStyle as ListOrderedMarkerStyle) ? markerStyle : 'numbers';
   }
 
   const unorderedStyles: ListUnorderedMarkerStyle[] = ['bullet', 'virgule', 'icon'];
-  return unorderedStyles.includes(markerStyle as ListUnorderedMarkerStyle)
-    ? markerStyle
-    : 'bullet';
+  return unorderedStyles.includes(markerStyle as ListUnorderedMarkerStyle) ? markerStyle : 'bullet';
 };
 
 /**

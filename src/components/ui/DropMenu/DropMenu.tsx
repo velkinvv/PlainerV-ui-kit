@@ -1,20 +1,11 @@
-import React, {
-  forwardRef,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import type { DropMenuProps, DropMenuRenderContentProps } from '../../../types/ui';
 import { Size } from '../../../types/sizes';
 import { getChevronIconSizeForField } from '../../../handlers/iconHandlers';
 import { Icon } from '../Icon/Icon';
 import { Dropdown } from '../Dropdown/Dropdown';
-import {
-  isDropMenuTriggerOpenKey,
-  mapDropMenuPropsToDropdown,
-} from './DropMenu.handlers';
+import { isDropMenuTriggerOpenKey, mapDropMenuPropsToDropdown } from './DropMenu.handlers';
 
 /**
  * Выпадающее меню с кастомным или стандартным триггером.
@@ -124,14 +115,7 @@ export const DropMenu = forwardRef<HTMLDivElement, DropMenuProps>(
         statusIcon,
         disabled,
       }),
-      [
-        disabled,
-        handleTriggerClick,
-        handleTriggerKeyDown,
-        menuState,
-        setButtonRef,
-        statusIcon,
-      ],
+      [disabled, handleTriggerClick, handleTriggerKeyDown, menuState, setButtonRef, statusIcon],
     );
 
     const usesRenderContentProp = typeof renderContentProp === 'function';

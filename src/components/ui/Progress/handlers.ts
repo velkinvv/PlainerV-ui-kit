@@ -233,8 +233,14 @@ export const getAccessibilityProps = (
     props['aria-valuenow'] = undefined;
     props['aria-busy'] = true;
   } else {
-    props['aria-valuenow'] = Math.round(Math.min(Math.max(computedValue, 0), max));
+    const roundedValue = Math.round(Math.min(Math.max(computedValue, 0), max));
+    const valueText = max === 100 ? `${roundedValue}%` : `${roundedValue} из ${max}`;
+
+    props['aria-valuenow'] = roundedValue;
     props['aria-busy'] = computedStatus === 'loading';
+    // Статусы success/error меняют только цвет: без valuetext состояние не озвучивается
+    props['aria-valuetext'] =
+      computedStatus === 'loading' ? valueText : `${valueText} — ${getStatusLabel(computedStatus)}`;
   }
 
   if (label) {

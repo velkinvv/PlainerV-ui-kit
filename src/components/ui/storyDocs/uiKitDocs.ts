@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape -- экранирование \| и \` обязательно в markdown-таблицах */
 /**
  * Единые тексты для вкладки Storybook Docs по компонентам UI Kit.
  * Сверено с `types/ui.ts`; таблицы и сценарии использования — для разработчиков.
@@ -1340,7 +1341,7 @@ export const DOC_SWITCH = `
 Значение — через **checked** / **defaultChecked** и нативное событие **change** (\`event.target.checked\`).
 
 ### Цвет включённого трека (\`color\`)
-Пресеты темы (**ControlColor**): **\`primary\`** | **\`success\`** (default) | **\`error\`** | **\`warning\`** | **\`info\`**.  
+Пресеты темы (**ControlColor**): **\`primary\`** | **\`success\`** (default) | **\`error\`** | **\`warning\`** | **\`info\`**.
 Либо произвольный CSS-цвет: \`color="#9c27b0"\`. Тот же API у **Checkbox** и **RadioButton**.
 
 Storybook: **UI Kit → Buttons → Switch**.

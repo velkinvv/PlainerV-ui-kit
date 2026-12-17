@@ -7,13 +7,7 @@ import type { ThemeType } from '@/types/theme';
 const CARD_BORDER_RADIUS_FALLBACK = '16px';
 
 /** Порядок ступеней скругления для смещения на шаг меньше */
-const CARD_BORDER_RADIUS_SIZE_STEPS: Size[] = [
-  Size.XS,
-  Size.SM,
-  Size.MD,
-  Size.LG,
-  Size.XL,
-];
+const CARD_BORDER_RADIUS_SIZE_STEPS: Size[] = [Size.XS, Size.SM, Size.MD, Size.LG, Size.XL];
 
 /**
  * Ступень размера на один уровень меньше (для более компактного внешнего скругления).
@@ -93,7 +87,9 @@ export function compactCardBorderRadiusFromTheme(
   theme: ThemeType,
   cardSize: CardProps['size'] | CardProps['padding'] | Size | undefined,
 ): string {
-  const resolvedSize = resolveCardSizeKey(cardSize ?? theme.borderRadius ?? theme.globalSize ?? Size.MD);
+  const resolvedSize = resolveCardSizeKey(
+    cardSize ?? theme.borderRadius ?? theme.globalSize ?? Size.MD,
+  );
   const compactSize = cardBorderRadiusSizeOneStepSmaller(resolvedSize);
 
   return cardBorderRadiusFromTheme(theme, compactSize);

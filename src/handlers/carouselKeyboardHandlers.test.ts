@@ -14,12 +14,12 @@ describe('carouselKeyboardHandlers', () => {
   });
 
   it('resolveCarouselKeyboardAction учитывает вертикальную ориентацию', () => {
-    expect(
-      resolveCarouselKeyboardAction({ key: 'ArrowUp' }, CarouselOrientation.VERTICAL),
-    ).toBe('previous');
-    expect(
-      resolveCarouselKeyboardAction({ key: 'ArrowDown' }, CarouselOrientation.VERTICAL),
-    ).toBe('next');
+    expect(resolveCarouselKeyboardAction({ key: 'ArrowUp' }, CarouselOrientation.VERTICAL)).toBe(
+      'previous',
+    );
+    expect(resolveCarouselKeyboardAction({ key: 'ArrowDown' }, CarouselOrientation.VERTICAL)).toBe(
+      'next',
+    );
   });
 
   it('applyCarouselKeyboardAction переключает индекс с учётом loop', () => {

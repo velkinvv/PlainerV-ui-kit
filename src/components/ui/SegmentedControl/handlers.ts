@@ -64,9 +64,7 @@ export const getSegmentedControlGeometry = (
  * Нормализует значение к массиву строк.
  * @param value - Строка, массив или undefined
  */
-export const normalizeSegmentedValueToArray = (
-  value: string | string[] | undefined,
-): string[] => {
+export const normalizeSegmentedValueToArray = (value: string | string[] | undefined): string[] => {
   if (value === undefined) {
     return [];
   }
@@ -110,9 +108,7 @@ export const getNextSegmentedControlValue = (
 
   const currentValues = normalizeSegmentedValueToArray(currentValue);
   if (nextChecked) {
-    return currentValues.includes(segmentValue)
-      ? currentValues
-      : [...currentValues, segmentValue];
+    return currentValues.includes(segmentValue) ? currentValues : [...currentValues, segmentValue];
   }
   return currentValues.filter((entry) => entry !== segmentValue);
 };

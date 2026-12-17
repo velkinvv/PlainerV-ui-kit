@@ -1,5 +1,4 @@
-import type { Colors, ThemeType } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type ThemeType } from '../types/theme';
 import { isGlassColorScheme } from './glassSurfaceHandlers';
 import { mixColorWithTransparent } from './glassColorHandlers';
 import { getModalOverlayStyles } from './modalThemeHandlers';
@@ -72,8 +71,7 @@ export function getModalGlassOverlayBackground(
   overlayToken?: string,
 ): string {
   const base =
-    overlayToken ??
-    (mode === ThemeColorScheme.DARK ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.5)');
+    overlayToken ?? (mode === ThemeColorScheme.DARK ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.5)');
   // Чуть плотнее базового overlay для glass
   const denserAlpha = mode === ThemeColorScheme.DARK ? 70 : 45;
   return `color-mix(in srgb, ${base} ${denserAlpha}%, rgb(0, 0, 0))`;

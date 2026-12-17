@@ -13,7 +13,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     {
       children,
       variant = ButtonVariant.PRIMARY,
-      size = Size.MD,
+      size = Size.SM,
       disabled = false,
       loading = false,
       fullWidth = false,

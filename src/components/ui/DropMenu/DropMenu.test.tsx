@@ -95,11 +95,7 @@ describe('DropMenu', () => {
 
   it('trigger prop работает без renderContentProp', () => {
     renderWithTheme(
-      <DropMenu
-        items={menuItems}
-        trigger={<Button>Триггер</Button>}
-        onSelectItem={jest.fn()}
-      />,
+      <DropMenu items={menuItems} trigger={<Button>Триггер</Button>} onSelectItem={jest.fn()} />,
     );
 
     fireEvent.click(screen.getByText('Триггер'));

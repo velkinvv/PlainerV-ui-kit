@@ -41,10 +41,7 @@ export const Chips = forwardRef<HTMLDivElement, ChipsProps>(
     ref,
   ) => {
     const theme = useTheme();
-    const accentColors = useMemo(
-      () => resolveControlAccentColors(theme, color),
-      [color, theme],
-    );
+    const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
     const isControlled = valueProp !== undefined;
     const [uncontrolledValue, setUncontrolledValue] = useState<string | string[] | undefined>(
       defaultValue,

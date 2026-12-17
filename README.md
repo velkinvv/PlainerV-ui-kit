@@ -3,10 +3,13 @@
 ![npm version](https://img.shields.io/npm/v/@velkinvv/plainerv)
 ![license](https://img.shields.io/npm/l/@velkinvv/plainerv)
 ![npm downloads](https://img.shields.io/npm/dm/@velkinvv/plainerv)
+[![docs deploy](https://github.com/velkinvv/PlainerV-ui-kit/actions/workflows/docs-deploy.yml/badge.svg)](https://github.com/velkinvv/PlainerV-ui-kit/actions/workflows/docs-deploy.yml)
 
 Современная библиотека UI компонентов с поддержкой темизации и TypeScript.
 
-**Текущая версия:** `0.3.3` · ветка [`v_0.3.3`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.3) · React 18+/19 · styled-components 6.x
+**Текущая версия:** `0.3.4` · ветка [`v_0.3.4`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4) · React 18+/19 · styled-components 6.x
+
+**Документация:** [plainerv.ru](https://plainerv.ru) — собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` при push в `main` — см. раздел [«Деплой документации»](#-деплой-документации).
 
 ## 🚀 Возможности
 
@@ -19,6 +22,16 @@
 - **📚 Storybook** - Интерактивная документация и playground
 - **⚡ Vite** - Плагин `plainervVite()` из `@velkinvv/plainerv/vite` (dedupe, без prebundle кита)
 
+## 📚 Правило для Storybook-историй
+
+Чтобы истории оставались поддерживаемыми и быстрыми в пересборке:
+
+- один `*.stories.tsx` файл — **не более 500 строк**;
+- вместо «одной большой» истории делим сценарии на поднаборы (`Basic`, `States`, `Validation`, `Async` и т. п.);
+- общие данные, хелперы и стили выносим в соседние файлы (`*.stories.data.ts`, `*.stories.helpers.ts`, `*.stories.styles.ts`).
+
+Если файл приближается к лимиту, дробление делаем сразу, без ожидания отдельного рефакторинга.
+
 ## 📦 Установка
 
 Пакет объявляет **peer dependencies** — одна копия React, styled-components и Framer Motion в приложении (без дублей runtime).
@@ -26,7 +39,7 @@
 ```bash
 npm i @velkinvv/plainerv react react-dom styled-components framer-motion
 # или конкретная версия кита:
-npm i @velkinvv/plainerv@0.3.3 react react-dom styled-components framer-motion
+npm i @velkinvv/plainerv@0.3.4 react react-dom styled-components framer-motion
 ```
 
 | Пакет | Диапазон (peer) |
@@ -136,7 +149,7 @@ import '@velkinvv/plainerv/styles';
 - **ThemeMode** — id темы (`ThemeMode.light`, `appThemes.themeMode.ocean`);
 - **ThemeColorScheme** — палитра токенов (`LIGHT` / `DARK`), поле `theme.mode` в styled-components.
 
-Подробнее: [документация Theming](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/theming.mdx) (на сайте: **Web → v0.3.3 → Theming**).
+Подробнее: [документация Theming](https://plainerv.ru/docs/ru/web/v_0.3.4/guides/theming) (на сайте: **Web → v0.3.4 → Theming**).
 
 ### Базовое подключение
 
@@ -206,7 +219,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ## 🎯 Компоненты
 
-**Полный перечень публичных экспортов** — в [документации](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/components-catalog.mdx) (на сайте: **Web → v0.3.3 → Справочник компонентов**). Ниже — краткая группировка.
+**Полный перечень публичных экспортов** — в [документации](https://plainerv.ru/docs/ru/web/v_0.3.4) (на сайте: **Web → v0.3.4**). Ниже — краткая группировка.
 
 ### Кнопки и ссылки
 
@@ -217,7 +230,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ### Ввод и формы
 
-- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.3.3/documentation/content/docs/ru/web/v_0.3.3/components-slider-input.mdx), Storybook **UI Kit → Inputs → SliderInput**.
+- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://plainerv.ru/docs/ru/web/v_0.3.4/components/sliderinput), Storybook **UI Kit → Inputs → SliderInput**.
 - **Form**, **HiddenUsernameField**.
 - **Checkbox**, **CheckboxGroup**, **Switch**, **RadioButton**, **RadioButtonGroup**.
 - **DateInput** (`precision`: день / месяц / год / неделя), **TimeInput**.
@@ -391,14 +404,79 @@ import { Button } from '@velkinvv/plainerv';
 </Button>
 ```
 
-## 📚 Storybook
+## 📚 Документация компонентов (DSL)
 
-Запустите Storybook для интерактивной документации:
+Документация собирается из типизированных описаний `*.docs.tsx` — отдельный файл на компонент, без ручных правок в приложении документации.
+
+### Как описать новый компонент
+
+1. Создайте `src/components/ui/<Component>/<Component>.docs.tsx`.
+2. Оберните объект в `defineComponentDocs` и экспортируйте его **по умолчанию**:
+
+```tsx
+export default defineComponentDocs({
+  meta: { slug: 'tooltip', name: 'Tooltip', group: 'Feedback', platform: 'web', since: '0.3.4', status: 'stable' },
+  description: 'Короткое описание компонента.',
+  examples: [{ id: 'basic', title: 'Базовый', code: '<Tooltip content="Текст"><button>Наведите</button></Tooltip>' }],
+});
+```
+
+Требования, без которых страница не появится или сломается:
+
+- **`export default`** — не `export const`. Иначе файл пройдёт линтер, но выпадет из манифеста.
+- **Компонент импортируется напрямую** из своего файла, не из `./index` — иначе автогенератор не найдёт тип пропсов и таблица будет пустой.
+- **`code` — только строковый литерал**: без интерполяции, без внешних переменных, без хуков и `import`, с одним корневым элементом. Песочница выполняет код как одно JSX-выражение.
+- **`id`** обязателен у каждого примера и у каждой группы вариантов.
+- **Первый пример задаёт Playground**: не ставьте в него `defaultOpen`, автофокус и подобное «активное при монтировании» состояние — оно продублируется в Playground.
+- **JSDoc полям пропсов** в `src/types/ui.ts` — без него колонка «Описание» в таблице пропсов останется пустой.
+
+### Обязательные проверки перед коммитом
+
+```bash
+npm run docs:dsl:lint        # формат описания
+npm run docs:dsl:generate    # CSF-стори из DSL
+npm run docs:manifest        # манифест и llms*.txt
+npm run docs:build           # сборка, prerender, поиск
+npm run docs:check-links     # внутренние ссылки и якоря
+npm run docs:prefix:check    # префикс /docs/ и читаемость без JS
+npm run docs:manifest:check  # свежесть и покрытие «описание → компонент»
+```
+
+Все они выполняются в CI: расхождение описаний с манифестом, битая ссылка или отсутствие пререндера валят сборку.
+
+### Storybook
+
+Storybook остаётся инструментом разработки: истории для него генерируются из тех же `*.docs.tsx`.
 
 ```bash
 cd web
 npm run storybook
 ```
+
+## 🚀 Деплой документации
+
+Сайт документации: **[https://plainerv.ru](https://plainerv.ru)**.
+
+Документация публикуется workflow `.github/workflows/docs-deploy.yml` при push в `main` (слияние релизной ветки) и вручную через **Actions → Docs Deploy → Run workflow** (деплой или откат на предыдущий релиз).
+
+Скрипт `scripts/deploy-docs.sh` выкладывает статику по SSH в `${DOCS_DEPLOY_PATH}/releases/<версия>-<sha>/docs`, атомарно переключает симлинк `current`, поднимает контейнер `plainerv-docs` (nginx в сети `klassar-network`) и перезагружает Nginx Proxy Manager. Если страница не проходит проверку после переключения, возвращается предыдущий релиз.
+
+Один раз настроить:
+
+1. **SSH-ключ** для GitHub Actions: `~/.ssh/plainerv_docs` и `~/.ssh/plainerv_docs.pub`; публичную часть добавить в `authorized_keys` пользователя на сервере, отпечаток хоста получить через `ssh-keyscan -H <хост>`.
+2. **Secrets** (Settings → Secrets and variables → Actions → Secrets):
+   - `DOCS_DEPLOY_HOST` — хост сервера;
+   - `DOCS_DEPLOY_USER` — пользователь SSH (`root`);
+   - `DOCS_DEPLOY_PATH` — каталог релизов, например `/opt/plainerv-docs`;
+   - `DOCS_DEPLOY_SSH_KEY` — приватный ключ целиком;
+   - `DOCS_DEPLOY_KNOWN_HOSTS` — вывод `ssh-keyscan -H <хост>`.
+3. **Variables** (Settings → Secrets and variables → Actions → Variables):
+   - `DOCS_SITE_URL` — домен без `/docs`: `https://plainerv.ru` (обязателен: без него не соберутся canonical, hreflang и sitemap);
+   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`: `https://plainerv.ru/docs/ru/web/v_0.3.4/components/button/`;
+   - `DOCS_DEPLOY_PORT` — порт SSH, по умолчанию `22`.
+4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt.
+
+Контейнер и сеть `klassar-network` поднимаются при первом деплое автоматически; конфигурация лежит в `deploy/docker-compose.docs.yml` и `deploy/nginx/container.conf`. Для отдельного nginx-хоста без NPM остаётся `deploy/nginx/docs.conf`.
 
 ## 🎨 Дизайн система
 
@@ -554,6 +632,14 @@ npm run analyze
 
 *Размеры будут обновлены после первой сборки*
 
+## 📋 Что нового в 0.3.4
+
+- Подготовка релиза **0.3.4** (ветка `v_0.3.4`).
+- **DateInput:** календарь месяца/года открывается в split-layout; `handleBlur` учитывает портальный попап.
+- Документация **v0.3.4** на сайте [plainerv.ru](https://plainerv.ru).
+
+Подробности — в [CHANGELOG.md](CHANGELOG.md).
+
 ## 📋 Что нового в 0.3.3
 
 - Подготовка релиза **0.3.3** (ветка `v_0.3.3`).
@@ -652,14 +738,14 @@ npm run analyze
 
 ## 📋 Что нового в 0.2.1
 
-- **Темизация:** каталог N тем (`defineThemeCatalog`, `themeMode`, `ThemeSelector`), `ThemeColorScheme` / `ThemeMode`, `mergeTheme`, `useMergeTheme`; [Theming](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.2.2/documentation/content/docs/ru/web/v_0.2.2/theming.mdx).
+- **Темизация:** каталог N тем (`defineThemeCatalog`, `themeMode`, `ThemeSelector`), `ThemeColorScheme` / `ThemeMode`, `mergeTheme`, `useMergeTheme`; [Theming](https://plainerv.ru/docs/ru/web/v_0.2.2/guides/theming).
 - **Input:** единая раскладка через `InputFieldShell`; **DataGrid / Table:** синхронизация шапки через `scrollLeft`, исправления `headerToolbar` при горизонтальном скролле.
 
 Подробности — в [CHANGELOG.md](CHANGELOG.md).
 
 ## 📋 Что нового в 0.2.0
 
-- **SliderInput — режим `range`:** диапазон «от / до» (`readonly [number, number]`), поля с **`rangeFromLabel`** / **`rangeToLabel`**, типы **`SliderInputSingleProps`** / **`SliderInputRangeProps`**; исправлен embedded-трек. [Документация](https://github.com/velkinvv/PlainerV-ui-kit/blob/v_0.2.0/documentation/content/docs/ru/web/v_0.2.0/components-slider-input.mdx) · Storybook **SliderInput**.
+- **SliderInput — режим `range`:** диапазон «от / до» (`readonly [number, number]`), поля с **`rangeFromLabel`** / **`rangeToLabel`**, типы **`SliderInputSingleProps`** / **`SliderInputRangeProps`**; исправлен embedded-трек. [Документация](https://plainerv.ru/docs/ru/web/v_0.2.0/guides/components-slider-input) · Storybook **SliderInput**.
 - **DataGrid — выгрузка в Excel:** проп `excelExport`, кнопка в `headerToolbar`, модалка диапазона страниц, SpreadsheetML `.xls` без exceljs; ширины колонок, подписи и цвета из `format` / `render` / `exportValueGetter`.
 - **DataGrid:** декларативное **`columns[].format`** (`TableCellFormat`), пустое состояние, встроенные **refetch** и сброс фильтров.
 - **DataGrid / Table — скролл:** split-layout при **`scrollAreaMaxHeight`** + липкая шапка; **`horizontalScroll`** по умолчанию; скругления из **`theme.tables.borderRadius`**; глобальные стили скроллбаров.
@@ -726,7 +812,9 @@ MIT License - см. [LICENSE](LICENSE) для деталей.
 
 ## 🔗 Ссылки
 
+- [Документация](https://plainerv.ru)
 - [Репозиторий](https://github.com/velkinvv/PlainerV-ui-kit)
+- [Ветка v0.3.4](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4)
 - [Ветка v0.3.3](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.3)
 - [Ветка v0.3.2](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.2)
 - [Ветка v0.3.1](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.1)

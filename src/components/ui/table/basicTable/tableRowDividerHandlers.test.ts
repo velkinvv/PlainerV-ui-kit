@@ -36,9 +36,9 @@ describe('resolveTableHeadToBodyCellDivider', () => {
 
 describe('resolveTableCellBottomBorder', () => {
   it('для тела рисует разделитель на ячейке, а не на tr', () => {
-    expect(
-      resolveTableCellBottomBorder({ isHead: false, theme: themeSlice }),
-    ).toBe(`1px solid ${lightTableTheme.body.rowBorder}`);
+    expect(resolveTableCellBottomBorder({ isHead: false, theme: themeSlice })).toBe(
+      `1px solid ${lightTableTheme.body.rowBorder}`,
+    );
   });
 
   it('для шапки отделяет последнюю строку thead от тела', () => {

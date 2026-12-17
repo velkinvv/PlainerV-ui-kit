@@ -22,7 +22,10 @@ describe('calculateDropdownPosition', () => {
 
   afterEach(() => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: originalInnerWidth });
-    Object.defineProperty(window, 'innerHeight', { configurable: true, value: originalInnerHeight });
+    Object.defineProperty(window, 'innerHeight', {
+      configurable: true,
+      value: originalInnerHeight,
+    });
   });
 
   it('autoFlip — открывает панель вверх, если снизу не хватает места', () => {

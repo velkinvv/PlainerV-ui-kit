@@ -208,7 +208,12 @@ export const Colors: Story = {
       </section>
       <section>
         <ChipStoriesSectionTitle>Chips.color → дети</ChipStoriesSectionTitle>
-        <Chips selectionMode="multiple" defaultValue={['a', 'b']} color="success" aria-label="цвета">
+        <Chips
+          selectionMode="multiple"
+          defaultValue={['a', 'b']}
+          color="success"
+          aria-label="цвета"
+        >
           <Chip value="a">A</Chip>
           <Chip value="b">B</Chip>
           <Chip value="c" color="error">

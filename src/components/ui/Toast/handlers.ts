@@ -54,27 +54,21 @@ export function getToastSurfaceTokens(
     case 'success':
       return {
         accent: context.colors?.success ?? success[500],
-        surface: isDark
-          ? `color-mix(in srgb, ${success[500]} 14%, ${surfaceBase})`
-          : success.bg,
+        surface: isDark ? `color-mix(in srgb, ${success[500]} 14%, ${surfaceBase})` : success.bg,
         titleColor: isDark ? success[400] : success[600],
         bodyColor,
       };
     case 'error':
       return {
         accent: context.colors?.danger ?? danger[500],
-        surface: isDark
-          ? `color-mix(in srgb, ${danger[500]} 14%, ${surfaceBase})`
-          : danger.bg,
+        surface: isDark ? `color-mix(in srgb, ${danger[500]} 14%, ${surfaceBase})` : danger.bg,
         titleColor: isDark ? danger[300] : danger[600],
         bodyColor,
       };
     case 'warning':
       return {
         accent: context.colors?.warning ?? warning[500],
-        surface: isDark
-          ? `color-mix(in srgb, ${warning[500]} 14%, ${surfaceBase})`
-          : warning.bg,
+        surface: isDark ? `color-mix(in srgb, ${warning[500]} 14%, ${surfaceBase})` : warning.bg,
         titleColor: isDark ? warning[400] : grey[900],
         bodyColor,
       };
@@ -89,9 +83,7 @@ export function getToastSurfaceTokens(
     default:
       return {
         accent: context.colors?.info ?? primary[500],
-        surface: isDark
-          ? `color-mix(in srgb, ${primary[500]} 14%, ${surfaceBase})`
-          : primary.bg,
+        surface: isDark ? `color-mix(in srgb, ${primary[500]} 14%, ${surfaceBase})` : primary.bg,
         titleColor: isDark ? primary[300] : primary[700],
         bodyColor,
       };

@@ -5,7 +5,10 @@ import { Overlay } from '../Modal/Modal.style';
 import type { SheetPlacement } from '../../../types/ui';
 import { ThemeColorScheme } from '../../../types/theme';
 import { BorderRadiusHandler } from '../../../handlers/uiHandlers';
-import { getModalContainerBackground, getModalThemeContext } from '../../../handlers/modalGlassHandlers';
+import {
+  getModalContainerBackground,
+  getModalThemeContext,
+} from '../../../handlers/modalGlassHandlers';
 import { glassSurfaceMaterialCss } from '../../../handlers/glassSurfaceHandlers';
 
 /**

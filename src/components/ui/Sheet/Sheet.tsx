@@ -114,8 +114,7 @@ export const Sheet = forwardRef<HTMLElement, SheetProps>(
 
       return ZIndexHandler('modal');
     }, [portalZIndex, overlayInlineStyle?.zIndex]);
-    const floatingPortalRoot =
-      typeof document !== 'undefined' ? document.body : null;
+    const floatingPortalRoot = typeof document !== 'undefined' ? document.body : null;
 
     const panelMotion = useMemo(
       () => getSheetPanelMotion(placement, Boolean(prefersReducedMotion)),
@@ -178,40 +177,44 @@ export const Sheet = forwardRef<HTMLElement, SheetProps>(
           portalRoot={floatingPortalRoot}
         >
           <SheetPanel
-          ref={setPanelRef}
-          $widthCss={widthCss}
-          $heightCss={heightCss}
-          $placement={placement}
-          tabIndex={-1}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={title ? titleId : undefined}
-          className={clsx('ui-sheet', className)}
-          initial={panelMotion.initial}
-          animate={panelMotion.animate}
-          exit={panelMotion.exit}
-          transition={panelMotion.transition}
-          onClick={(event: React.MouseEvent<HTMLDivElement>) => event.stopPropagation()}
-        >
-          {headerSlot ? (
-            <SheetHeader>{headerSlot}</SheetHeader>
-          ) : (
-            (title || showCloseButton) && (
-              <SheetHeader>
-                {title ? <SheetTitle id={titleId}>{title}</SheetTitle> : null}
-                {!title && showCloseButton ? <SheetHeaderSpacer aria-hidden /> : null}
-                {showCloseButton ? (
-                  <CloseButton type="button" onClick={onClose} aria-label="Закрыть">
-                    <Icon name="PhosphorX" size={IconSize.MD} color={theme.colors.textSecondary} />
-                  </CloseButton>
-                ) : null}
-              </SheetHeader>
-            )
-          )}
-          <SheetBody ref={contentRef} tabIndex={-1}>
-            {children}
-          </SheetBody>
-        </SheetPanel>
+            ref={setPanelRef}
+            $widthCss={widthCss}
+            $heightCss={heightCss}
+            $placement={placement}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            className={clsx('ui-sheet', className)}
+            initial={panelMotion.initial}
+            animate={panelMotion.animate}
+            exit={panelMotion.exit}
+            transition={panelMotion.transition}
+            onClick={(event: React.MouseEvent<HTMLDivElement>) => event.stopPropagation()}
+          >
+            {headerSlot ? (
+              <SheetHeader>{headerSlot}</SheetHeader>
+            ) : (
+              (title || showCloseButton) && (
+                <SheetHeader>
+                  {title ? <SheetTitle id={titleId}>{title}</SheetTitle> : null}
+                  {!title && showCloseButton ? <SheetHeaderSpacer aria-hidden /> : null}
+                  {showCloseButton ? (
+                    <CloseButton type="button" onClick={onClose} aria-label="Закрыть">
+                      <Icon
+                        name="PhosphorX"
+                        size={IconSize.MD}
+                        color={theme.colors.textSecondary}
+                      />
+                    </CloseButton>
+                  ) : null}
+                </SheetHeader>
+              )
+            )}
+            <SheetBody ref={contentRef} tabIndex={-1}>
+              {children}
+            </SheetBody>
+          </SheetPanel>
         </FloatingOverlayLayerProvider>
       </SheetOverlay>
     );

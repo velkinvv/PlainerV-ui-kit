@@ -57,10 +57,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   className,
 }) => {
   const theme = useTheme();
-  const accentColors = useMemo(
-    () => resolveControlAccentColors(theme, color),
-    [color, theme],
-  );
+  const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
   const isControlled = pageProp !== undefined;
   const [internalPage, setInternalPage] = useState(() =>
     Math.min(Math.max(1, defaultPage), Math.max(1, totalPages)),

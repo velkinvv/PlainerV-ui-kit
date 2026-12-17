@@ -99,15 +99,13 @@ export function mergeDataGridCellStyleWithBackgroundColor(
 export function getDataGridDisplayColumns<
   Row extends DataGridBaseRow,
   ColumnColorKey extends string = string,
->(
-  columns: readonly DataGridColumn<Row, ColumnColorKey>[],
-): DataGridColumn<Row, ColumnColorKey>[] {
+>(columns: readonly DataGridColumn<Row, ColumnColorKey>[]): DataGridColumn<Row, ColumnColorKey>[] {
   return columns.filter((column) => !column.hide);
 }
 
 /**
- * ╨б╨╛╨┐╨╛╤Б╤В╨░╨▓╨╗╨╡╨╜╨╕╨╡ ╤А╨░╨╖╨╝╨╡╤А╨░ ╨┤╨╕╨╖╨░╨╣╨╜-╤Б╨╕╤Б╤В╨╡╨╝╤Л ╤Б ╨┐╨╗╨╛╤В╨╜╨╛╤Б╤В╤М╤О ╨┐╤А╨╕╨╝╨╕╤В╨╕╨▓╨░ `Table`.
- * @param size - `Size` ╨╕╨╖ ╨┤╨╕╨╖╨░╨╣╨╜-╤Б╨╕╤Б╤В╨╡╨╝╤Л
+ * Сопоставление размера дизайн-системы с плотностью примитива `Table`.
+ * @param size - `Size` из дизайн-системы
  */
 export function dataGridSizeToTableSize(size: Size | undefined): TableSize {
   switch (size) {
@@ -123,9 +121,9 @@ export function dataGridSizeToTableSize(size: Size | undefined): TableSize {
 }
 
 /**
- * ╨б╤А╨╡╨╖ ╤Б╤В╤А╨╛╨║ ╨┤╨╗╤П ╨║╨╗╨╕╨╡╨╜╤В╤Б╨║╨╛╨╣ ╨┐╨░╨│╨╕╨╜╨░╤Ж╨╕╨╕.
- * @param rows - ╨Я╨╛╨╗╨╜╤Л╨╣ ╨╝╨░╤Б╤Б╨╕╨▓ ╤Б╤В╤А╨╛╨║
- * @param model - ╨в╨╡╨║╤Г╤Й╨░╤П ╤Б╤В╤А╨░╨╜╨╕╤Ж╨░ ╨╕ ╤А╨░╨╖╨╝╨╡╤А (╤Б╤В╤А╨░╨╜╨╕╤Ж╨░ ╤Б ╨╜╤Г╨╗╤П)
+ * Срез строк для клиентской пагинации.
+ * @param rows - Полный массив строк
+ * @param model - Текущая страница и размер (страница с нуля)
  */
 export function sliceRowsForPagination<Row extends DataGridBaseRow>(
   rows: readonly Row[],
@@ -138,9 +136,9 @@ export function sliceRowsForPagination<Row extends DataGridBaseRow>(
 }
 
 /**
- * ╨Ч╨╜╨░╤З╨╡╨╜╨╕╨╡ ╤П╤З╨╡╨╣╨║╨╕ ╨┐╨╛ ╨┐╨╛╨╗╤О; ╨┐╨╛╨┤╨┤╨╡╤А╨╢╨╕╨▓╨░╨╡╤В ╨║╨╗╤О╤З╨╕ ╤Б ╤В╨╛╤З╨║╨╛╨╣ (`user.name`).
- * @param row - ╨Ю╨▒╤К╨╡╨║╤В ╤Б╤В╤А╨╛╨║╨╕
- * @param field - ╨Ъ╨╗╤О╤З ╨╕╨╗╨╕ ╨┐╤Г╤В╤М ╤З╨╡╤А╨╡╨╖ `.`
+ * Значение ячейки по полю; поддерживает ключи с точкой (`user.name`).
+ * @param row - Объект строки
+ * @param field - Ключ или путь через `.`
  */
 export function getDataGridCellValue<Row extends DataGridBaseRow>(
   row: Row,
@@ -162,10 +160,10 @@ export function getDataGridCellValue<Row extends DataGridBaseRow>(
 }
 
 /**
- * ╨Я╨╡╤А╨╡╤Б╤В╨░╨▓╨╗╤П╨╡╤В ╤Н╨╗╨╡╨╝╨╡╨╜╤В ╨╝╨░╤Б╤Б╨╕╨▓╨░ ╤Б ╨╕╨╜╨┤╨╡╨║╤Б╨░ `from` ╨╜╨░ `to`.
- * @param list - ╨Ш╤Б╤Е╨╛╨┤╨╜╤Л╨╣ ╤Г╨┐╨╛╤А╤П╨┤╨╛╤З╨╡╨╜╨╜╤Л╨╣ ╤Б╨┐╨╕╤Б╨╛╨║
- * @param from - ╨Ш╨╜╨┤╨╡╨║╤Б ╨┐╨╡╤А╨╡╤В╨░╤Б╨║╨╕╨▓╨░╨╡╨╝╨╛╨│╨╛ ╤Н╨╗╨╡╨╝╨╡╨╜╤В╨░
- * @param to - ╨ж╨╡╨╗╨╡╨▓╨╛╨╣ ╨╕╨╜╨┤╨╡╨║╤Б
+ * Переставляет элемент массива с индекса `from` на `to`.
+ * @param list - Исходный упорядоченный список
+ * @param from - Индекс перетаскиваемого элемента
+ * @param to - Целевой индекс
  */
 export function reorderByIndex<T>(list: readonly T[], from: number, to: number): T[] {
   const arr = [...list];
@@ -180,8 +178,8 @@ export function reorderByIndex<T>(list: readonly T[], from: number, to: number):
 }
 
 /**
- * ╨Э╨╛╤А╨╝╨░╨╗╨╕╨╖╨░╤Ж╨╕╤П `selectedIds` / `disabledIds` ╨▓ `Set`.
- * @param ids - ╨Ь╨╜╨╛╨╢╨╡╤Б╤В╨▓╨╛ ╨╕╨╗╨╕ ╨╝╨░╤Б╤Б╨╕╨▓ id
+ * Нормализация `selectedIds` / `disabledIds` в `Set`.
+ * @param ids - Множество или массив id
  */
 export function toIdSet(ids: ReadonlySet<string> | readonly string[] | undefined): Set<string> {
   if (!ids) {

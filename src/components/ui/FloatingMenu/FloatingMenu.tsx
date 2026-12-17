@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
-import { FloatingMenuDragSource, FloatingMenuOrientation, FloatingMenuPlacement, type FloatingMenuProps } from '@/types/ui';
+import {
+  FloatingMenuDragSource,
+  FloatingMenuOrientation,
+  FloatingMenuPlacement,
+  type FloatingMenuProps,
+} from '@/types/ui';
 import {
   DEFAULT_FLOATING_MENU_DYNAMIC_SIZE_INSET_PX,
   resolveFloatingMenuDynamicMaxSizeCss,
@@ -8,11 +13,7 @@ import {
 } from '@/handlers/floatingMenuOrientationHandlers';
 import { FLOATING_MENU_SIZE_ANIMATION_RELEASE_MS } from '@/handlers/floatingMenuItemPresenceHandlers';
 import { FloatingMenuRootContext, type FloatingMenuRootContextValue } from './FloatingMenuContext';
-import {
-  FloatingMenuBar,
-  FloatingMenuMotionBar,
-  FloatingMenuRoot,
-} from './FloatingMenu.style';
+import { FloatingMenuBar, FloatingMenuMotionBar, FloatingMenuRoot } from './FloatingMenu.style';
 import { clampFloatingMenuToViewport, getFloatingMenuFixedStyles } from './handlers';
 import { FloatingMenuDivider } from './FloatingMenuDivider';
 import { FloatingMenuDragHandle } from './FloatingMenuDragHandle';
@@ -333,7 +334,13 @@ export const FloatingMenu: React.FC<FloatingMenuProps> & {
       const rect = element.getBoundingClientRect();
       setOffset((previousOffset) =>
         previousOffset
-          ? clampFloatingMenuToViewport(previousOffset.x, previousOffset.y, rect.width, rect.height, SAFE)
+          ? clampFloatingMenuToViewport(
+              previousOffset.x,
+              previousOffset.y,
+              rect.width,
+              rect.height,
+              SAFE,
+            )
           : previousOffset,
       );
     };

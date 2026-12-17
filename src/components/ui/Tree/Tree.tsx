@@ -1,18 +1,6 @@
-import React, {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useState,
-} from 'react';
+import React, { forwardRef, useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { clsx } from 'clsx';
-import type {
-  TreeCanDropArgs,
-  TreeDropPosition,
-  TreeItemData,
-  TreeProps,
-} from '../../../types/ui';
+import type { TreeCanDropArgs, TreeDropPosition, TreeItemData, TreeProps } from '../../../types/ui';
 import { Size } from '../../../types/sizes';
 import { TreeProvider, type TreeContextValue } from './TreeContext';
 import { TreeRoot } from './Tree.style';
@@ -97,8 +85,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
   ) => {
     const radioGroupName = useId();
     const selectionControl = resolveTreeSelectionControl(selectionControlProp, checkable);
-    const selectionMode =
-      selectionControl === 'radio' ? 'single' : selectionModeProp;
+    const selectionMode = selectionControl === 'radio' ? 'single' : selectionModeProp;
 
     const resolvedFromProps = useMemo(
       () => resolveTreeItems(itemsProp, children),
@@ -120,13 +107,11 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
     const items = isItemsControlled ? resolvedFromProps : internalItems;
 
     const isExpandedControlled = expandedIdsProp !== undefined;
-    const [internalExpandedIds, setInternalExpandedIds] =
-      useState<string[]>(defaultExpandedIds);
+    const [internalExpandedIds, setInternalExpandedIds] = useState<string[]>(defaultExpandedIds);
     const expandedIds = isExpandedControlled ? expandedIdsProp : internalExpandedIds;
 
     const isSelectedControlled = selectedIdsProp !== undefined;
-    const [internalSelectedIds, setInternalSelectedIds] =
-      useState<string[]>(defaultSelectedIds);
+    const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>(defaultSelectedIds);
     const selectedIds = isSelectedControlled ? selectedIdsProp : internalSelectedIds;
 
     const isCheckedControlled = checkedIdsProp !== undefined;
@@ -178,14 +163,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
           });
         }
       },
-      [
-        isSelectedControlled,
-        items,
-        onItemSelect,
-        onSelectedChange,
-        selectedIds,
-        selectionMode,
-      ],
+      [isSelectedControlled, items, onItemSelect, onSelectedChange, selectedIds, selectionMode],
     );
 
     const checkItem = useCallback(
@@ -205,14 +183,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
         }
         onCheckedChange?.(nextCheckedIds);
       },
-      [
-        checkedIds,
-        checkStrictly,
-        isCheckedControlled,
-        items,
-        onCheckedChange,
-        selectionControl,
-      ],
+      [checkedIds, checkStrictly, isCheckedControlled, items, onCheckedChange, selectionControl],
     );
 
     const handleRowActivate = useCallback(
@@ -230,10 +201,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
     );
 
     const notifyItemClick = useCallback(
-      (
-        itemId: string,
-        event: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>,
-      ) => {
+      (itemId: string, event: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => {
         const clickedItem = findTreeItemById(items, itemId);
         if (!clickedItem) {
           return;
@@ -327,13 +295,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
           onExternalDragOver?.(event);
         }
       },
-      [
-        canDropItem,
-        draggingIds,
-        onExternalDragOver,
-        onExternalDrop,
-        treeDraggable,
-      ],
+      [canDropItem, draggingIds, onExternalDragOver, onExternalDrop, treeDraggable],
     );
 
     const clearDropTarget = useCallback(() => {
@@ -377,14 +339,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
         clearDropTarget();
         setDraggingIds([]);
       },
-      [
-        canDropItem,
-        clearDropTarget,
-        draggingIds,
-        dropPosition,
-        isItemsControlled,
-        onDrop,
-      ],
+      [canDropItem, clearDropTarget, draggingIds, dropPosition, isItemsControlled, onDrop],
     );
 
     const handleExternalDragOver = useCallback(
@@ -429,8 +384,7 @@ const TreeBase = forwardRef<HTMLUListElement, TreeProps>(
 
         if (event.key === 'ArrowUp') {
           event.preventDefault();
-          const nextIndex =
-            currentIndex < 0 ? 0 : Math.max(0, currentIndex - 1);
+          const nextIndex = currentIndex < 0 ? 0 : Math.max(0, currentIndex - 1);
           setFocusedId(visibleItems[nextIndex]?.item.id ?? null);
           return;
         }

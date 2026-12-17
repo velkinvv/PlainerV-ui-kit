@@ -229,10 +229,7 @@ export function getCarouselStackSlidePresentation(
   const slideOffset = slideIndex - activeIndex;
   const isVertical = isCarouselVerticalOrientation(orientation);
 
-  if (
-    slideOffset > DEFAULT_CAROUSEL_STACK_VISIBLE_OFFSET ||
-    slideOffset < -1
-  ) {
+  if (slideOffset > DEFAULT_CAROUSEL_STACK_VISIBLE_OFFSET || slideOffset < -1) {
     return {
       transform: isVertical
         ? `translate3d(0, -${CAROUSEL_STACK_EXIT_TRANSLATE_PERCENT}%, 0) scale(0.9)`

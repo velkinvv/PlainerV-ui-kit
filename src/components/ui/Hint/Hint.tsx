@@ -266,6 +266,7 @@ export const Hint = forwardRef<HTMLDivElement, HintProps>(
             triggerRef={triggerRef}
             tourStep={tourStep}
             visibilityTrigger={visibilityTrigger}
+            aria-describedby={hintId}
             onMouseEnter={eventHandlers.handleMouseEnter}
             onMouseLeave={eventHandlers.handleMouseLeave}
             onFocus={eventHandlers.handleFocus}

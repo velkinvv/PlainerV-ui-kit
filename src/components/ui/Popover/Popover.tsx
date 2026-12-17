@@ -7,10 +7,7 @@ import clsx from 'clsx';
 import { Size } from '@/types/sizes';
 import type { PopoverProps } from '@/types/ui';
 
-import {
-  handleClickOutsideEvent,
-  isClickInsideDropdown,
-} from '../Dropdown/handlers';
+import { handleClickOutsideEvent, isClickInsideDropdown } from '../Dropdown/handlers';
 import { PopoverSurface } from './Popover.style';
 import {
   resolveFloatingOverlayPortalRoot,

@@ -17,8 +17,11 @@ import { getSnackbarSurfaceTokens, type SnackbarThemeContext } from './handlers'
  * @property onActionClick - Клик по кнопке действия: вызывает `onAction` у записи и закрытие
  */
 export interface SnackbarProps {
+  /** Данные полосы: `id`, `message`, `duration`, опционально `actionLabel` и `onAction` */
   snackbar: SnackbarItem;
+  /** Закрытие полосы по `id` (крестик) */
   onClose: (id: string) => void;
+  /** Клик по кнопке действия: вызывает `onAction` записи и закрывает полосу */
   onActionClick: (id: string) => void;
 }
 

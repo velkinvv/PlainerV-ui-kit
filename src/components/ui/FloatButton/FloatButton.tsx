@@ -60,12 +60,7 @@ const FloatButtonContent: React.FC<{
       {label != null ? <span>{label}</span> : null}
       {badgeResolve.visible ? (
         <FloatButtonBadgeSlot>
-          <Badge
-            variant={BadgeVariant.DEFAULT}
-            size={Size.SM}
-            isDot={badgeResolve.isDot}
-            rounded
-          >
+          <Badge variant={BadgeVariant.DEFAULT} size={Size.SM} isDot={badgeResolve.isDot} rounded>
             {badgeResolve.isDot ? null : badgeResolve.content}
           </Badge>
         </FloatButtonBadgeSlot>
@@ -160,11 +155,11 @@ const FloatButtonBase = forwardRef<HTMLElement, FloatButtonProps>(function Float
     if (hasLabel || ariaLabel != null || backTop) {
       return;
     }
+    // eslint-disable-next-line no-console -- предупреждение о доступности кнопки
     console.warn('[FloatButton] Для кнопки без label нужен aria-label.');
   }, [ariaLabel, backTop, hasLabel]);
 
-  const resolvedAriaLabel =
-    ariaLabel ?? (backTop && !hasLabel ? 'Наверх' : undefined);
+  const resolvedAriaLabel = ariaLabel ?? (backTop && !hasLabel ? 'Наверх' : undefined);
 
   const progressRadius = sizePx / 2 + 2;
   const progressCircumference = 2 * Math.PI * progressRadius;
@@ -241,11 +236,7 @@ const FloatButtonBase = forwardRef<HTMLElement, FloatButtonProps>(function Float
       {progressNode}
     </FloatButtonLinkSurface>
   ) : (
-    <FloatButtonSurface
-      {...surfaceProps}
-      type="button"
-      onClick={handleClick}
-    >
+    <FloatButtonSurface {...surfaceProps} type="button" onClick={handleClick}>
       <FloatButtonContent icon={resolvedIcon} label={label} badge={badge} />
       {progressNode}
     </FloatButtonSurface>

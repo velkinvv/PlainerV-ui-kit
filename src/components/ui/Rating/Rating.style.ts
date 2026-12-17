@@ -10,7 +10,8 @@ export const RatingRoot = styled.div<{ $size: Size; $disabled?: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme, $size }) => theme.ratings.sizes[$size].gap};
-  opacity: ${({ $disabled, theme }) => ($disabled ? theme.ratings.colors.disabled === theme.ratings.colors.empty ? 0.55 : 0.55 : 1)};
+  opacity: ${({ $disabled, theme }) =>
+    $disabled ? (theme.ratings.colors.disabled === theme.ratings.colors.empty ? 0.55 : 0.55) : 1};
   pointer-events: ${({ $disabled }) => ($disabled ? 'none' : 'auto')};
 `;
 
@@ -20,7 +21,11 @@ export const RatingRoot = styled.div<{ $size: Size; $disabled?: boolean }>`
 export const RatingValueLabel = styled.span<{ $size: Size }>`
   font-family: Montserrat, sans-serif;
   font-size: ${({ $size }) =>
-    $size === Size.XS || $size === Size.SM ? '12px' : $size === Size.LG || $size === Size.XL ? '16px' : '14px'};
+    $size === Size.XS || $size === Size.SM
+      ? '12px'
+      : $size === Size.LG || $size === Size.XL
+        ? '16px'
+        : '14px'};
   font-weight: 500;
   color: ${({ theme }) => theme.ratings.colors.label};
   min-width: 1.5em;
@@ -135,7 +140,9 @@ export const RatingBarFill = styled.div<{ $fillPercent: number; $fillColor: stri
   width: ${({ $fillPercent }) => `${$fillPercent}%`};
   background: ${({ $fillColor }) => $fillColor};
   border-radius: inherit;
-  transition: width 0.15s ease, background-color 0.2s ease;
+  transition:
+    width 0.15s ease,
+    background-color 0.2s ease;
 `;
 
 /**
@@ -163,7 +170,10 @@ export const RatingFaceButton = styled.label<{
   color: ${({ $active, $muted, $activeColor, $emptyColor }) =>
     $muted ? $emptyColor : $active ? $activeColor : $emptyColor};
   opacity: ${({ $muted }) => ($muted ? 0.35 : 1)};
-  transition: color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
   transform: ${({ $active, $muted }) => ($active && !$muted ? 'scale(1.08)' : 'scale(1)')};
 
   &:focus-within {
@@ -194,7 +204,9 @@ export const RatingDot = styled.label<{
   border-radius: 50%;
   background: ${({ $active, $color, $emptyColor }) => ($active ? $color : $emptyColor)};
   cursor: ${({ $interactive }) => ($interactive ? 'pointer' : 'default')};
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
   transform: ${({ $active }) => ($active ? 'scale(1.1)' : 'scale(1)')};
 
   &:focus-within {

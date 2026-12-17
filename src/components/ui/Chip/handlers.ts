@@ -152,6 +152,5 @@ export const getNextChipFocusIndex = (
  * Роль корневого контейнера группы по режиму выбора.
  * @param selectionMode - Режим выбора
  */
-export const getChipsGroupRole = (
-  selectionMode: ChipsSelectionMode,
-): 'group' | 'radiogroup' => (selectionMode === 'single' ? 'radiogroup' : 'group');
+export const getChipsGroupRole = (selectionMode: ChipsSelectionMode): 'group' | 'radiogroup' =>
+  selectionMode === 'single' ? 'radiogroup' : 'group';

@@ -17,7 +17,7 @@ import {
   type SelectProps,
   type TooltipPosition,
 } from '../../../../types/ui';
-import { IconSize, Size } from '../../../../types/sizes';
+import { Size } from '../../../../types/sizes';
 import { getClearIconSizeForInputField } from '../../../../handlers/iconHandlers';
 import { BadgePresence } from '../../Badge/Badge';
 import { Icon } from '../../Icon/Icon';
@@ -75,6 +75,9 @@ import {
   mapSelectOptionsToDropdownItems,
   reorderSelectDropdownItemsSelectedFirst,
 } from './handlers';
+
+/** Заглушка для скрытого `select`: при контролируемом `value` React требует обработчика `onChange`. */
+const noopSelectChange = (): void => undefined;
 
 /**
  * Селект с панелью как у `Dropdown` (`mode="select"` | `searchSelect`): скрытый нативный `select` для форм.
@@ -640,7 +643,12 @@ export const SelectPanel = forwardRef<HTMLSelectElement, SelectProps>(
               </Label>
             ) : null}
             {additionalLabel ? <AdditionalLabel>{additionalLabel}</AdditionalLabel> : null}
-            <SkeletonEffect size={size} fullWidth={fullWidth} autoWidth={autoWidth} role="presentation" />
+            <SkeletonEffect
+              size={size}
+              fullWidth={fullWidth}
+              autoWidth={autoWidth}
+              role="presentation"
+            />
           </InputControlStack>
         </SelectPanelRoot>
       );
@@ -751,7 +759,11 @@ export const SelectPanel = forwardRef<HTMLSelectElement, SelectProps>(
         )}
         {isLoading ? <LoadingSpinner size={size} /> : null}
         <SelectMultiCountBadgeSlot aria-hidden>
-          <BadgePresence visible={showMultiCountBadge} variant={BadgeVariant.DEFAULT_MAIN} size={size}>
+          <BadgePresence
+            visible={showMultiCountBadge}
+            variant={BadgeVariant.DEFAULT_MAIN}
+            size={size}
+          >
             {multiSelectedCount}
           </BadgePresence>
         </SelectMultiCountBadgeSlot>
@@ -929,7 +941,7 @@ export const SelectPanel = forwardRef<HTMLSelectElement, SelectProps>(
         multiple={isMultiple}
         required={required}
         disabled={selectDisabled}
-        onChange={onChange}
+        onChange={onChange ?? noopSelectChange}
         {...rest}
         value={hiddenSelectValue as string | string[]}
         tabIndex={-1}

@@ -21,11 +21,7 @@ describe('carouselSlideInfoHandlers', () => {
           { displayName: CAROUSEL_IMAGE_DISPLAY_NAME },
           { src: 'https://example.com/main.jpg', alt: 'Горы' },
         ),
-        React.createElement(
-          { displayName: CAROUSEL_CAPTION_DISPLAY_NAME },
-          null,
-          'Горный пейзаж',
-        ),
+        React.createElement({ displayName: CAROUSEL_CAPTION_DISPLAY_NAME }, null, 'Горный пейзаж'),
       ),
     ] as React.ReactElement[];
 

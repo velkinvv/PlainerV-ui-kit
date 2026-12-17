@@ -272,7 +272,11 @@ export const NavigationMenuItem = React.forwardRef<
       $appearance: activeAppearance,
       $status: status,
       $highlightPulse: highlightPulse,
-      className: clsx('ui-navigation-menu-item', highlightPulse && 'ui-navigation-menu-item--highlight-pulse', className),
+      className: clsx(
+        'ui-navigation-menu-item',
+        highlightPulse && 'ui-navigation-menu-item--highlight-pulse',
+        className,
+      ),
       'aria-current': active && !hasNestedBranch ? ('page' as const) : undefined,
       /* Нативный title убираем, если показываем Hint/Tooltip — иначе дублируется «браузерная» подсказка */
       title: hint != null || effectiveTooltip != null ? undefined : resolvedTitle,
@@ -335,7 +339,11 @@ export const NavigationMenuItem = React.forwardRef<
           <NavigationMenuItemIconWrap>
             {icon}
             <NavigationMenuBadgeFloatRoot>
-              <BadgePresence visible={showFloatingBadge} variant={BadgeVariant.DEFAULT} size={Size.SM}>
+              <BadgePresence
+                visible={showFloatingBadge}
+                variant={BadgeVariant.DEFAULT}
+                size={Size.SM}
+              >
                 {badge}
               </BadgePresence>
             </NavigationMenuBadgeFloatRoot>

@@ -193,7 +193,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             </Label>
           )}
           {additionalLabel && <AdditionalLabel>{additionalLabel}</AdditionalLabel>}
-          <SkeletonEffect size={size} fullWidth={fullWidth} autoWidth={autoWidth} role="presentation" />
+          <SkeletonEffect
+            size={size}
+            fullWidth={fullWidth}
+            autoWidth={autoWidth}
+            role="presentation"
+          />
         </InputContainer>
       );
     }

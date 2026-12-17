@@ -5,10 +5,7 @@ import { Size } from '../../../types/sizes';
 import { Card } from '../Card';
 import { Typography } from '../Typography';
 import { DOC_PAGINATION } from '@/components/ui/storyDocs/uiKitDocs';
-import {
-  PaginationStoriesSectionTitle,
-  PaginationStoriesStack,
-} from './Pagination.stories.style';
+import { PaginationStoriesSectionTitle, PaginationStoriesStack } from './Pagination.stories.style';
 
 const meta: Meta<typeof Pagination> = {
   title: 'UI Kit/Navigation/Pagination',

@@ -6,8 +6,8 @@ import { useTableContainerAppearance } from './TableContainerAppearanceContext';
 import { useResolvedTableSurfaceBackgrounds } from './tableSurfaceBackgroundHooks';
 
 /**
- * ╨б╨╡╨║╤Ж╨╕╤П ╨╖╨░╨│╨╛╨╗╨╛╨▓╨║╨░ (`thead`).
- * @param props.children - ╨б╤В╤А╨╛╨║╨╕ ╤Б ╤П╤З╨╡╨╣╨║╨░╨╝╨╕-╨╖╨░╨│╨╛╨╗╨╛╨▓╨║╨░╨╝╨╕
+ * Секция заголовка (`thead`).
+ * @param props.children - Строки с ячейками-заголовками
  */
 export const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
   ({ className, children, style, ...rest }, ref) => {

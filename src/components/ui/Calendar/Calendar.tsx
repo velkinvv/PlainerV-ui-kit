@@ -6,12 +6,12 @@ import React, {
   useState,
   type ComponentProps,
 } from 'react';
-import type {
-  CalendarProps,
-  DropdownMenuItemProps,
-  DropdownMenuItemValue,
+import {
+  ButtonVariant,
+  type CalendarProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuItemValue,
 } from '../../../types/ui';
-import { ButtonVariant } from '../../../types/ui';
 import { Size, IconSize } from '../../../types/sizes';
 import { Icon } from '../Icon/Icon';
 import { Button } from '../buttons/Button/Button';
@@ -107,8 +107,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     ref,
   ) => {
     /** Черновик только в standalone; при `onSelectDate` коммит на стороне родителя (DateInput и т.д.) */
-    const shouldUsePickerDraft =
-      !onSelectDate && Boolean(onPickerChange || modifyPickerValue);
+    const shouldUsePickerDraft = !onSelectDate && Boolean(onPickerChange || modifyPickerValue);
     const shouldDeferPickerCommit = deferPickerCommit ?? shouldUsePickerDraft;
 
     const isControlled = valueProp !== undefined;
@@ -199,11 +198,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
               setInternalValue(resolvedDates.selectedDate);
             }
             onChange?.(resolvedDates.selectedDate);
-          } else if (
-            isRangeMode &&
-            resolvedDates.rangeStart &&
-            resolvedDates.rangeEnd
-          ) {
+          } else if (isRangeMode && resolvedDates.rangeStart && resolvedDates.rangeEnd) {
             onRangeChange?.(resolvedDates.rangeStart, resolvedDates.rangeEnd);
           }
         }
@@ -274,10 +269,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     ]);
 
     const handleDraftClear = useCallback(() => {
-      applyPickerDraftUpdate(
-        { selectedDate: null, rangeStart: null, rangeEnd: null },
-        'clear',
-      );
+      applyPickerDraftUpdate({ selectedDate: null, rangeStart: null, rangeEnd: null }, 'clear');
 
       if (!isControlled) {
         setInternalValue(null);
@@ -428,18 +420,17 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
     const handleDraftDayMouseEnter = useCallback(
       (dayOnly: Date) => {
-        if (shouldUsePickerDraft && selectionMode === 'range' && draftRangeStart && !draftRangeEnd) {
+        if (
+          shouldUsePickerDraft &&
+          selectionMode === 'range' &&
+          draftRangeStart &&
+          !draftRangeEnd
+        ) {
           setDraftRangeHoverDate(dayOnly);
         }
         onDayMouseEnter?.(dayOnly);
       },
-      [
-        shouldUsePickerDraft,
-        selectionMode,
-        draftRangeStart,
-        draftRangeEnd,
-        onDayMouseEnter,
-      ],
+      [shouldUsePickerDraft, selectionMode, draftRangeStart, draftRangeEnd, onDayMouseEnter],
     );
 
     const handleDraftDayMouseLeave = useCallback(() => {
@@ -465,7 +456,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
         );
       }
       return new Date(effectiveVisible.getFullYear(), effectiveVisible.getMonth(), 1);
-    }, [selectionMode, effectiveRangeEnd, effectiveRangeStart, effectiveSelected, effectiveVisible]);
+    }, [
+      selectionMode,
+      effectiveRangeEnd,
+      effectiveRangeStart,
+      effectiveSelected,
+      effectiveVisible,
+    ]);
 
     const handleRollersChange = useCallback(
       (next: Date) => {

@@ -3,10 +3,9 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Alert } from './Alert';
 import { Button } from '../buttons/Button/Button';
 import { ButtonVariant } from '../../../types/ui';
-import { Size } from '../../../types/sizes';
+import { Size, IconSize } from '../../../types/sizes';
 import { DOC_ALERT } from '@/components/ui/storyDocs/uiKitDocs';
 import { Icon } from '../Icon/Icon';
-import { IconSize } from '../../../types/sizes';
 import { AlertStoriesStack } from './Alert.stories.style';
 
 const meta: Meta<typeof Alert> = {

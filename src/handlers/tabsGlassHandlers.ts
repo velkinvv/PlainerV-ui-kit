@@ -1,5 +1,4 @@
-import type { ThemeType } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type ThemeType } from '../types/theme';
 import { isOverlayPanelGlassTheme } from './overlayPanelGlassHandlers';
 import { overlayPanelBackdropFilterFromTheme } from './overlayPanelShadowHandlers';
 import { mixColorWithTransparent } from './glassColorHandlers';

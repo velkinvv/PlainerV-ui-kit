@@ -288,7 +288,10 @@ export function readStoredThemeMode<TThemeMode extends string>(
   }
 
   const axesFromNewStorage = readStoredThemeAxes(themeModes);
-  if (axesFromNewStorage?.themeMode && themeModes.includes(axesFromNewStorage.themeMode as TThemeMode)) {
+  if (
+    axesFromNewStorage?.themeMode &&
+    themeModes.includes(axesFromNewStorage.themeMode as TThemeMode)
+  ) {
     return axesFromNewStorage.themeMode as TThemeMode;
   }
 
@@ -296,10 +299,16 @@ export function readStoredThemeMode<TThemeMode extends string>(
   if (legacyMode === ThemeMode.dark && themeModes.includes(ThemeMode.dark as TThemeMode)) {
     return ThemeMode.dark as TThemeMode;
   }
-  if (legacyMode === ThemeMode.glassLight && themeModes.includes(ThemeMode.glassLight as TThemeMode)) {
+  if (
+    legacyMode === ThemeMode.glassLight &&
+    themeModes.includes(ThemeMode.glassLight as TThemeMode)
+  ) {
     return ThemeMode.glassLight as TThemeMode;
   }
-  if (legacyMode === ThemeMode.glassDark && themeModes.includes(ThemeMode.glassDark as TThemeMode)) {
+  if (
+    legacyMode === ThemeMode.glassDark &&
+    themeModes.includes(ThemeMode.glassDark as TThemeMode)
+  ) {
     return ThemeMode.glassDark as TThemeMode;
   }
   if (legacyMode === ThemeMode.kidsLight || legacyMode === 'kidsLight') {

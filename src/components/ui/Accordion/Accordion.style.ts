@@ -79,7 +79,8 @@ export const AccordionContainer = styled.div<{
 export const AccordionTrigger = styled.button<{ $size?: Size }>`
   width: 100%;
   padding: ${({ theme, $size = Size.MD }) => theme.accordions.sizes[$size].padding};
-  background: ${({ theme }) => getAccordionSurfaceTokens(getAccordionThemeContext(theme)).background};
+  background: ${({ theme }) =>
+    getAccordionSurfaceTokens(getAccordionThemeContext(theme)).background};
   border: none;
   cursor: ${({ theme }) => theme.accordions.settings.cursor.clickable};
   display: flex;
@@ -143,7 +144,8 @@ export const AccordionItemContainer = styled.div<{
   $position?: AccordionItemPosition;
 }>`
   overflow: ${({ theme }) => theme.accordions.settings.overflow};
-  background: ${({ theme }) => getAccordionSurfaceTokens(getAccordionThemeContext(theme)).background};
+  background: ${({ theme }) =>
+    getAccordionSurfaceTokens(getAccordionThemeContext(theme)).background};
   ${({ theme }) => accordionGlassBackdropCss(getAccordionThemeContext(theme))}
 
   /* Границы и радиусы согласно позиции элемента */

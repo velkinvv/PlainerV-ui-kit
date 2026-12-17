@@ -78,9 +78,8 @@ export const isLayoutSidebarBelowBreakpoint = (
  * matchMedia для «ниже порога».
  * @param breakpoint - Ключ
  */
-export const getLayoutSidebarBreakpointMediaQuery = (
-  breakpoint: LayoutSidebarBreakpoint,
-): string => `(max-width: ${LAYOUT_BREAKPOINT_THRESHOLD_PX[breakpoint] - 1}px)`;
+export const getLayoutSidebarBreakpointMediaQuery = (breakpoint: LayoutSidebarBreakpoint): string =>
+  `(max-width: ${LAYOUT_BREAKPOINT_THRESHOLD_PX[breakpoint] - 1}px)`;
 
 /**
  * CSS-ширина из числа (px) или готовой строки.

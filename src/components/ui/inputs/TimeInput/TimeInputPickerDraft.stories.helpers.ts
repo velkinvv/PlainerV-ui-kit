@@ -6,10 +6,7 @@ import type { TimePickerDraftContext, TimeRange } from '../../../../types/ui';
  * @param hourOffset — смещение в часах от времени начала
  */
 export function createRangeEndPlusHoursModifier(hourOffset: number) {
-  return (
-    draft: string | TimeRange,
-    _context?: TimePickerDraftContext,
-  ): TimeRange | undefined => {
+  return (draft: string | TimeRange, _context?: TimePickerDraftContext): TimeRange | undefined => {
     if (typeof draft !== 'object' || !draft.start) {
       return undefined;
     }

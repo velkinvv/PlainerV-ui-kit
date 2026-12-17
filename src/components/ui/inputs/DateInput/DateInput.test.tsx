@@ -10,6 +10,12 @@ const renderWithTheme = (component: React.ReactElement) => {
   return render(<ThemeProvider>{component}</ThemeProvider>);
 };
 
+/** Календарь открывается кликом по иконке: фокус и клик по полю его не открывают. */
+const openCalendar = () => {
+  const iconButton = screen.getByTestId('icon-IconPlainerCalendar-XS').parentElement;
+  fireEvent.click(iconButton!);
+};
+
 // Mock the Icon component
 jest.mock('../../Icon/Icon', () => ({
   Icon: ({ name, size }: { name: string; size: string }) => (
@@ -98,11 +104,15 @@ describe('DateInput', () => {
     });
   });
 
-  it('opens calendar on input focus', async () => {
+  it('opens calendar on icon click and keeps it closed on input focus', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
     const input = screen.getByRole('textbox');
     fireEvent.focus(input);
+
+    expect(screen.queryByText('Очистить')).not.toBeInTheDocument();
+
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -112,8 +122,7 @@ describe('DateInput', () => {
   it('closes calendar when clicking outside', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -160,24 +169,20 @@ describe('DateInput', () => {
   it('displays current month and year in calendar', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       const currentDate = new Date();
-      const monthYear = currentDate.toLocaleDateString('ru-RU', {
-        month: 'long',
-        year: 'numeric',
-      });
-      expect(screen.getByText(monthYear)).toBeInTheDocument();
+      const monthName = currentDate.toLocaleDateString('ru-RU', { month: 'long' });
+      expect(screen.getByText(monthName)).toBeInTheDocument();
+      expect(screen.getAllByText(String(currentDate.getFullYear())).length).toBeGreaterThan(0);
     });
   });
 
   it('shows weekday headers', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Пн')).toBeInTheDocument();
@@ -193,8 +198,7 @@ describe('DateInput', () => {
   it('shows navigation buttons', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByTestId('icon-IconPlainerArrowLeft-SM')).toBeInTheDocument();
@@ -202,11 +206,34 @@ describe('DateInput', () => {
     });
   });
 
+  it('не закрывает day-пикер после выбора года в split month/year', async () => {
+    renderWithTheme(<DateInput {...defaultProps} value="2026-08-22" />);
+
+    const iconButton = screen.getByTestId('icon-IconPlainerCalendar-XS').parentElement;
+    fireEvent.click(iconButton!);
+
+    await waitFor(() => {
+      expect(screen.getByText('Очистить')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: '2026' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('2025')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getAllByText('2025').at(-1)!);
+
+    await waitFor(() => {
+      expect(screen.getByText('Очистить')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: '2025' })).toBeInTheDocument();
+    });
+  });
+
   it('shows clear button', async () => {
     renderWithTheme(<DateInput {...defaultProps} />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -216,8 +243,7 @@ describe('DateInput', () => {
   it('shows apply button in range mode', async () => {
     renderWithTheme(<DateInput {...defaultProps} range />);
 
-    const input = screen.getByRole('textbox');
-    fireEvent.click(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Применить')).toBeInTheDocument();
@@ -298,7 +324,7 @@ describe('DateInput', () => {
     const input = screen.getByRole('textbox');
 
     // Открываем календарь
-    fireEvent.focus(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -309,7 +335,8 @@ describe('DateInput', () => {
 
     // Проверяем, что календарь переключился на март 2024
     await waitFor(() => {
-      expect(screen.getByText('март 2024 г.')).toBeInTheDocument();
+      expect(screen.getAllByText('март').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('2024').length).toBeGreaterThan(0);
     });
   });
 
@@ -320,7 +347,7 @@ describe('DateInput', () => {
     const input = screen.getByRole('textbox');
 
     // Открываем календарь
-    fireEvent.focus(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -331,7 +358,8 @@ describe('DateInput', () => {
 
     // Проверяем, что календарь переключился на август 2025 (месяц начала диапазона)
     await waitFor(() => {
-      expect(screen.getByText('август 2025 г.')).toBeInTheDocument();
+      expect(screen.getAllByText('август').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('2025').length).toBeGreaterThan(0);
     });
 
     expect(input).toHaveValue('06.08.2025');
@@ -344,7 +372,7 @@ describe('DateInput', () => {
     const input = screen.getByRole('textbox');
 
     // Открываем календарь
-    fireEvent.focus(input);
+    openCalendar();
 
     await waitFor(() => {
       expect(screen.getByText('Очистить')).toBeInTheDocument();
@@ -355,7 +383,8 @@ describe('DateInput', () => {
 
     // Проверяем, что календарь переключился на март 2024
     await waitFor(() => {
-      expect(screen.getByText('март 2024 г.')).toBeInTheDocument();
+      expect(screen.getAllByText('март').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('2024').length).toBeGreaterThan(0);
     });
   });
 
@@ -563,9 +592,12 @@ describe('DateInput', () => {
 
     fireEvent.click(screen.getByTestId('date-input-period-year-2025'));
     expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByTestId('date-input-period-picker')).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('date-input-period-month-0'));
     expect(onChange).toHaveBeenCalledWith('2025-01');
+    // Выбор месяца завершает ввод в режиме monthYear — попап закрывается.
+    expect(screen.queryByTestId('date-input-period-picker')).not.toBeInTheDocument();
   });
 
   it('не отключает месяц, если minDate внутри этого месяца', async () => {

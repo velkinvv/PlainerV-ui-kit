@@ -1,10 +1,7 @@
 import { createGlobalStyle, css } from 'styled-components';
 import './fonts.css';
 import { globalScrollbarStyles } from './globalScrollbarStyles';
-import {
-  hasThemePageBackground,
-  themePageBackgroundCss,
-} from '../handlers/pageBackgroundHandlers';
+import { hasThemePageBackground, themePageBackgroundCss } from '../handlers/pageBackgroundHandlers';
 
 /**
  * Глобальные стили приложения
@@ -41,7 +38,9 @@ const GlobalStylesComponent = createGlobalStyle`
             background: transparent;
           `
         : css`
-            transition: color 0.3s ease, background-color 0.3s ease;
+            transition:
+              color 0.3s ease,
+              background-color 0.3s ease;
           `}
   }
 

@@ -1,7 +1,4 @@
-import {
-  getActionBarItemOccupiedWidthPx,
-  splitActionBarItemsByContainerWidth,
-} from './handlers';
+import { getActionBarItemOccupiedWidthPx, splitActionBarItemsByContainerWidth } from './handlers';
 
 describe('ActionBar handlers', () => {
   const sampleItems = [
@@ -21,7 +18,9 @@ describe('ActionBar handlers', () => {
 
     expect(splitResult.visibleItems.length).toBeGreaterThan(0);
     expect(splitResult.hiddenItems.length).toBeGreaterThan(0);
-    expect(splitResult.visibleItems.length + splitResult.hiddenItems.length).toBe(sampleItems.length);
+    expect(splitResult.visibleItems.length + splitResult.hiddenItems.length).toBe(
+      sampleItems.length,
+    );
   });
 
   it('splitActionBarItemsByContainerWidth возвращает все элементы видимыми при достаточной ширине', () => {
@@ -41,6 +40,8 @@ describe('ActionBar handlers', () => {
   it('splitActionBarItemsByContainerWidth работает для компактного размера', () => {
     const splitResult = splitActionBarItemsByContainerWidth(sampleItems, 80, 32, 1);
 
-    expect(splitResult.visibleItems.length + splitResult.hiddenItems.length).toBe(sampleItems.length);
+    expect(splitResult.visibleItems.length + splitResult.hiddenItems.length).toBe(
+      sampleItems.length,
+    );
   });
 });

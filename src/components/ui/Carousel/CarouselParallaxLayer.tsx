@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
 import { clsx } from 'clsx';
 import type { CarouselParallaxLayerProps } from '../../../types/ui';
-import type { CarouselParallaxLayerPreset } from '../../../handlers/carouselParallaxHandlers';
 import {
   formatCarouselParallaxLayerTransform,
   getCarouselParallaxLayerTransform,
   getCarouselParallaxPresetRatio,
   getCarouselParallaxLayerTransition,
   resolveCarouselParallaxRatio,
+  type CarouselParallaxLayerPreset,
 } from '../../../handlers/carouselParallaxHandlers';
 import { useCarouselParallaxContext } from './CarouselParallaxContext';
 import { useCarouselSlideInteractionContext } from './CarouselSlideInteractionContext';
@@ -32,7 +32,11 @@ export const CarouselParallaxLayer: React.FC<CarouselParallaxLayerProps> = ({
 
   const parallaxRatio = useMemo(() => {
     if (!parallaxContext?.enabled) {
-      return resolveCarouselParallaxRatio(false, parallax, getCarouselParallaxPresetRatio(layerPreset));
+      return resolveCarouselParallaxRatio(
+        false,
+        parallax,
+        getCarouselParallaxPresetRatio(layerPreset),
+      );
     }
 
     return resolveCarouselParallaxRatio(

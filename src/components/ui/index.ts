@@ -471,3 +471,9 @@ export type {
   DateTimeInputProps,
   DateTimeInputRangeProps,
 } from '@/types/ui';
+
+export { Typography } from './Typography';
+export type { TypographyProps, TypographyVariant } from './Typography';
+
+export { ValueMotion, ValueMotionPresence } from './ValueMotion';
+export type { ValueMotionPresenceProps, ValueMotionProps } from './ValueMotion';

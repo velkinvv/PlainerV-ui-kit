@@ -1,7 +1,4 @@
-import {
-  DEFAULT_INPUT_FIELD_WIDTH_PX,
-  getInputFieldWidthCss,
-} from './inputFieldLayoutHandlers';
+import { DEFAULT_INPUT_FIELD_WIDTH_PX, getInputFieldWidthCss } from './inputFieldLayoutHandlers';
 
 describe('inputFieldLayoutHandlers', () => {
   it('getInputFieldWidthCss: по умолчанию фиксированная ширина', () => {

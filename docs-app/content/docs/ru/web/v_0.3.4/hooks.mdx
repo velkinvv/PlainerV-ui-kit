@@ -1,0 +1,205 @@
+---
+title: Hooks
+description: Публичные хуки кита — медиа-запросы, события, хранилище, уведомления, тема и навигация (v0.3.4)
+---
+
+# Hooks
+
+Все хуки экспортируются из корня пакета:
+
+```tsx
+import { useModal, useDebounce, useToast } from '@velkinvv/plainerv';
+```
+
+| Хук                                                    | Что делает                              |
+| ------------------------------------------------------ | --------------------------------------- |
+| `useMediaQuery`                                        | Подписка на CSS-медиазапрос             |
+| `useWindowSize` / `useScreenSize` / `useAvailableSize` | Размеры окна, экрана, доступной области |
+| `useIsDesktop`                                         | Десктопная раскладка по ширине окна     |
+| `useDebounce`                                          | Отложенное значение                     |
+| `useLocalStorage`                                      | Состояние, сохраняемое между сессиями   |
+| `useClickOutside`                                      | Клик или тач вне элемента               |
+| `useKeyPress`                                          | Обработчик клавиши с модификатором      |
+| `useScrollPosition`                                    | Позиция прокрутки окна или элемента     |
+| `useModal`                                             | Открытие/закрытие модального состояния  |
+| `useToast` + `ToastProvider`                           | Стек всплывающих уведомлений            |
+| `useSnackbar` + `SnackbarProvider`                     | Компактная полоса уведомлений           |
+| `useMergeTheme`                                        | Слияние override с активной темой       |
+| `useNavigationMenuExpand`                              | Раскрытие компактного меню навигации    |
+| `useUiMotionPresets`                                   | Пресеты анимаций из темы                |
+
+## Медиа и размеры
+
+```tsx
+import { useMediaQuery, useIsDesktop, useWindowSize } from '@velkinvv/plainerv';
+
+const isNarrow = useMediaQuery('(max-width: 768px)');
+const isDesktop = useIsDesktop(); // порог 1025px
+const wideScreen = useIsDesktop(1440); // свой порог
+const { width, height } = useWindowSize();
+```
+
+- `useMediaQuery(query)` — возвращает `boolean`, пересчитывается на `change`. Начальное значение `false` до первого эффекта, поэтому при SSR первый рендер считается «не совпало».
+- `useWindowSize()` — `innerWidth`/`innerHeight`, обновляется на `resize`.
+- `useScreenSize()` — размеры экрана (`window.screen`), `useAvailableSize()` — доступная область без панелей браузера.
+- `useIsDesktop(minInnerWidthPx = 1025)` — композиция над `useWindowSize`; константа `DESKTOP_MIN_INNER_WIDTH_PX`.
+
+## Ввод и события
+
+```tsx
+import { useClickOutside, useDebounce, useKeyPress } from '@velkinvv/plainerv';
+
+const [query, setQuery] = useState('');
+const debouncedQuery = useDebounce(query, 300);
+
+const menuRef = useClickOutside<HTMLDivElement>(() => setOpen(false));
+
+useKeyPress({
+  targetKey: ['Escape', 'Esc'],
+  handler: () => setOpen(false),
+  enabled: isOpen,
+});
+```
+
+- `useDebounce(value, delay)` — значение обновляется после `delay` мс простоя.
+- `useClickOutside(handler, enabled = true)` — возвращает `ref`; обработчик вызывается на `mousedown` и `touchstart` вне элемента.
+- `useKeyPress({ targetKey, handler, modifier?, preventDefault?, enabled? })` — **принимает объект**, а не позиционные аргументы; `targetKey` может быть строкой или массивом, сравнение без учёта регистра, слушатель вешается на `document`.
+
+## Состояние и хранилище
+
+```tsx
+import { useLocalStorage, useModal } from '@velkinvv/plainerv';
+
+const [density, setDensity, resetDensity] = useLocalStorage('table-density', 'md');
+const { isOpen, open, close, toggle } = useModal();
+```
+
+- `useLocalStorage<T>(key, initialValue)` — `[value, setValue, removeValue]`; `setValue` принимает значение или функцию, как `useState`. Значение читается и пишется через `JSON.parse`/`JSON.stringify`, изменения из других вкладок подхватываются по событию `storage`. Ошибки доступа (приватный режим, запрет хранилища) подавляются — остаётся `initialValue`.
+- `useModal(initialState = false)` — `{ isOpen, open, close, toggle }`, состояние только в памяти.
+
+## Скролл
+
+```tsx
+import { useScrollPosition } from '@velkinvv/plainerv';
+
+const { x, y } = useScrollPosition({ throttle: 100 });
+const scrolled = y > 24;
+```
+
+`useScrollPosition({ element?, throttle = 100, enabled = true })` слушает `scroll` с `passive: true` и отдаёт `{ x, y }`. Без `element` считается позиция окна; с элементом — его `scrollLeft`/`scrollTop`. Обновление значений троттлится, поэтому в кадре возможна задержка до `throttle` мс.
+
+## Уведомления
+
+### `useToast` и `ToastProvider`
+
+```tsx
+import { ThemeProvider, ToastProvider, useToast } from '@velkinvv/plainerv';
+
+function Root() {
+  return (
+    <ThemeProvider>
+      <ToastProvider placement="top-right" limit={3} stacked>
+        <App />
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
+
+function SaveButton() {
+  const { showToast } = useToast();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        // второй аргумент — тип уведомления: 'success' | 'error' | 'warning' | 'info' | 'neutral'
+        showToast('Профиль сохранён', 'success', 'Готово', 4000, {
+          actionLabel: 'Отменить',
+          onAction: () => revert(),
+          pauseOnHover: true,
+        })
+      }
+    >
+      Сохранить
+    </button>
+  );
+}
+```
+
+`useToast` возвращает `toasts`, `showToast`, `updateToast`, `isActiveToast`, `hideToast`, `clearToasts`, `pauseToasts`, `playToasts`.
+
+| Параметр `ToastProvider`                                                 | Значение                                                 |
+| ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `placement`                                                              | `top-right` (по умолчанию), `top-center`, `bottom-right` |
+| `defaultAppearance`                                                      | Внешний вид новых записей                                |
+| `limit`                                                                  | Сколько тостов видно одновременно (`0` — без лимита)     |
+| `newestOnTop`                                                            | Новые записи сверху                                      |
+| `stacked`                                                                | Плотное наложение стека                                  |
+| `pauseOnHover` / `pauseOnFocusLoss` / `closeOnClick` / `showProgressBar` | Поведение по умолчанию для всех записей                  |
+
+Пятый аргумент `showToast` — `ShowToastOptions`: `appearance`, `actionLabel`, `onAction`, `toastId`, `preventDuplicate`, `dedupeStrategy` (`id` / `content` / `both`), `pauseOnHover`, `pauseOnFocusLoss`, `closeOnClick`, `showProgressBar`.
+
+### `useSnackbar` и `SnackbarProvider`
+
+```tsx
+import { SnackbarProvider, useSnackbar } from '@velkinvv/plainerv';
+
+function Root() {
+  return (
+    <SnackbarProvider placement="bottom-center">
+      <App />
+    </SnackbarProvider>
+  );
+}
+
+function DeleteRow() {
+  const { showSnackbar } = useSnackbar();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        showSnackbar('Строка удалена', { duration: 6000, actionLabel: 'Вернуть', onAction: undo })
+      }
+    >
+      Удалить
+    </button>
+  );
+}
+```
+
+`useSnackbar` возвращает `snackbars`, `showSnackbar`, `hideSnackbar`, `clearSnackbars`. `ShowSnackbarOptions` — `duration` (по умолчанию 4000 мс, `0` — без автозакрытия), `actionLabel`, `onAction`. Позиции: `bottom-center`, `bottom-left`, `bottom-right`.
+
+**Важно:** оба провайдера монтируют стек в `document.body`, поэтому хук работает только внутри соответствующего провайдера. `ThemeProvider` нужен выше — компоненты читают токены темы.
+
+## Тема
+
+```tsx
+import { useMergeTheme } from '@velkinvv/plainerv';
+
+const brandTheme = useMergeTheme({ colors: { primary: '#0D9488' } }, { themeMode: 'ocean' });
+```
+
+`useMergeTheme(themeOverride, options?)` сливает override с базовой темой: `options.baseTheme`, иначе тема из каталога по `themeMode`, иначе встроенная `light`/`dark` по `colorScheme`. Подробнее — [Theming](/docs/ru/web/v_0.3.4/guides/theming).
+
+## Навигация и анимации
+
+```tsx
+import { NavigationMenuExpandInteraction, useNavigationMenuExpand } from '@velkinvv/plainerv';
+
+const { isExpanded, effectiveCollapsed, expandRootProps, setExpanded } = useNavigationMenuExpand({
+  expandInteraction: NavigationMenuExpandInteraction.HOVER,
+  defaultExpanded: false,
+});
+```
+
+`useNavigationMenuExpand` держит состояние раскрытия компактного меню и отдаёт готовые обработчики (`expandRootProps`: `onMouseEnter`, `onMouseLeave`, `onClick`, `aria-expanded`). При `expandInteraction: NONE` хук не управляет раскрытием и `effectiveCollapsed` берётся из пропа `collapsed`.
+
+`useUiMotionPresets()` возвращает пресеты анимаций из темы — используйте их вместо собственных `transition`, чтобы движения совпадали с китом и отключались при `prefers-reduced-motion`.
+
+## См. также
+
+- [Theming](/docs/ru/web/v_0.3.4/guides/theming)
+- [Toast](/docs/ru/web/v_0.3.4/components/toast)
+- [Snackbar](/docs/ru/web/v_0.3.4/components/snackbar)
+- [Sidemenu](/docs/ru/web/v_0.3.4/components/sidemenu)

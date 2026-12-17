@@ -1,7 +1,5 @@
 import { ActionBarOrientation } from '../types/ui';
-import {
-  sidemenuDynamicHeightLayoutTransition,
-} from './sidemenuDynamicHeightHandlers';
+import { sidemenuDynamicHeightLayoutTransition } from './sidemenuDynamicHeightHandlers';
 
 /** Отступ по умолчанию для max-size динамической панели ActionBar (px) */
 export const DEFAULT_ACTION_BAR_DYNAMIC_SIZE_INSET_PX = 16;

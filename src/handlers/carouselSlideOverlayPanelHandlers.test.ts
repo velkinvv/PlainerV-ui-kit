@@ -3,6 +3,7 @@ import {
   CarouselSlideOverlayAlign,
   CarouselSlideOverlayPanelGradient,
   CarouselSlideOverlayPanelPlacement,
+  CarouselSlideOverlayPlacement,
 } from '../types/ui';
 import {
   CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME,
@@ -12,17 +13,15 @@ import {
   resolveCarouselSlideOverlayPanelPlacement,
   resolveCarouselSlideOverlayPanelContent,
 } from './carouselSlideOverlayPanelHandlers';
-import { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from './carouselSlideOverlayHandlers';
-import { splitCarouselSlideChildren } from './carouselSlideOverlayHandlers';
-import { CarouselSlideOverlayPlacement } from '../types/ui';
+import {
+  CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME,
+  splitCarouselSlideChildren,
+} from './carouselSlideOverlayHandlers';
 
 describe('carouselSlideOverlayPanelHandlers', () => {
   it('splitCarouselSlideChildren отделяет OverlayPanel от контента и зон', () => {
     const slideChildren = [
-      React.createElement(
-        { displayName: 'CarouselImage' },
-        { src: 'image.jpg', alt: 'Фото' },
-      ),
+      React.createElement({ displayName: 'CarouselImage' }, { src: 'image.jpg', alt: 'Фото' }),
       React.createElement(
         { displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME },
         { placement: CarouselSlideOverlayPanelPlacement.BOTTOM },
@@ -44,11 +43,7 @@ describe('carouselSlideOverlayPanelHandlers', () => {
 
   it('extractCarouselSlideOverlayPanels возвращает только панели', () => {
     const slideChildren = [
-      React.createElement(
-        { displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME },
-        {},
-        'Панель',
-      ),
+      React.createElement({ displayName: CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME }, {}, 'Панель'),
       React.createElement('span', null, 'Контент'),
     ];
 
@@ -63,10 +58,7 @@ describe('carouselSlideOverlayPanelHandlers', () => {
 
   it('resolveCarouselSlideOverlayPanelGradient подбирает дефолт по placement', () => {
     expect(
-      resolveCarouselSlideOverlayPanelGradient(
-        undefined,
-        CarouselSlideOverlayPanelPlacement.TOP,
-      ),
+      resolveCarouselSlideOverlayPanelGradient(undefined, CarouselSlideOverlayPanelPlacement.TOP),
     ).toBe(CarouselSlideOverlayPanelGradient.TOP);
 
     expect(

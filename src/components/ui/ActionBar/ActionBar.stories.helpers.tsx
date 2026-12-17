@@ -1,9 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import {
-  ActionBarSize,
-  ButtonVariant,
-  type ActionBarItemDefinition,
-} from '../../../types/ui';
+import { ActionBarSize, ButtonVariant, type ActionBarItemDefinition } from '../../../types/ui';
 import { IconSize } from '../../../types/sizes';
 import { Icon } from '../Icon/Icon';
 import { ActionBar } from './ActionBar';

@@ -1,5 +1,4 @@
-import type { Colors, SnackbarTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type SnackbarTheme } from '../types/theme';
 import { neutral } from '../variables/colors/neutral';
 import { primary } from '../variables/colors/primary';
 import { mixColorWithTransparent, withHexAlpha } from './glassColorHandlers';

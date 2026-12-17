@@ -74,12 +74,13 @@ export const Tag = forwardRef<HTMLElement, TagProps>(
 
     useLayoutEffect(() => {
       const element = labelRef.current;
-      if (!element || !tooltipWhenTruncated) {
+      const hasTruncationLimit = Boolean(widthCss ?? maxWidthCss);
+      if (!element || !hasTruncationLimit) {
         setIsTextTruncated(false);
         return;
       }
       setIsTextTruncated(element.scrollWidth > element.clientWidth);
-    }, [children, tooltipWhenTruncated, maxWidth, width, metrics.fontSize]);
+    }, [children, widthCss, maxWidthCss, metrics.fontSize]);
 
     const useNativeButton = rootElement === 'button';
     const clickable = Boolean(onClick) && !disabled;
@@ -129,11 +130,17 @@ export const Tag = forwardRef<HTMLElement, TagProps>(
     }
 
     const ellipsisActive = Boolean(widthCss ?? maxWidthCss);
+    /** Без `tooltipWhenTruncated` полный текст иначе терялся бы: ellipsis скрывает его визуально */
+    const truncationTitle =
+      isTextTruncated && !tooltipWhenTruncated && typeof children === 'string'
+        ? children
+        : undefined;
 
     const tagInner = (
       <TagRoot
         ref={ref}
         {...rest}
+        {...(truncationTitle ? { title: truncationTitle } : {})}
         as={rootElement}
         {...(useNativeButton ? { type: 'button' as const, disabled } : {})}
         role={role}

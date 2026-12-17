@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState } from 'react';
 import { Tree } from './Tree';
-import { Size } from '../../../types/sizes';
+import { Size, IconSize } from '../../../types/sizes';
 import { DOC_TREE } from '@/components/ui/storyDocs/uiKitDocs';
-import type { TreeDropArgs, TreeItemData } from '../../../types/ui';
-import { HintPosition, TooltipPosition } from '../../../types/ui';
+import {
+  HintPosition,
+  TooltipPosition,
+  type TreeDropArgs,
+  type TreeItemData,
+} from '../../../types/ui';
 import { Icon } from '../Icon/Icon';
-import { IconSize } from '../../../types/sizes';
 import {
   TreeStoriesCaption,
   TreeStoriesExternalZone,
@@ -111,9 +114,7 @@ export const TooltipAndHint: Story = {
   name: 'Tooltip и Hint',
   render: () => (
     <TreeStoriesStack>
-      <TreeStoriesCaption>
-        Hint приоритетнее Tooltip (как у NavigationMenu.Item)
-      </TreeStoriesCaption>
+      <TreeStoriesCaption>Hint приоритетнее Tooltip (как у NavigationMenu.Item)</TreeStoriesCaption>
       <Tree aria-label="Подсказки" defaultExpandedIds={['docs']}>
         <Tree.Item
           id="docs"
@@ -199,8 +200,8 @@ export const Controlled: Story = {
     return (
       <TreeStoriesStack>
         <TreeStoriesCaption>
-          expanded: {expandedIds.join(', ') || '—'}; selected:{' '}
-          {selectedIds.join(', ') || '—'}; checked: {checkedIds.join(', ') || '—'}
+          expanded: {expandedIds.join(', ') || '—'}; selected: {selectedIds.join(', ') || '—'};
+          checked: {checkedIds.join(', ') || '—'}
         </TreeStoriesCaption>
         <Tree
           aria-label="Контролируемое дерево"
@@ -283,21 +284,11 @@ export const Sizes: Story = {
     <TreeStoriesStack>
       <div>
         <TreeStoriesCaption>SM</TreeStoriesCaption>
-        <Tree
-          aria-label="SM"
-          size={Size.SM}
-          items={demoItems}
-          defaultExpandedIds={['docs']}
-        />
+        <Tree aria-label="SM" size={Size.SM} items={demoItems} defaultExpandedIds={['docs']} />
       </div>
       <div>
         <TreeStoriesCaption>MD</TreeStoriesCaption>
-        <Tree
-          aria-label="MD"
-          size={Size.MD}
-          items={demoItems}
-          defaultExpandedIds={['docs']}
-        />
+        <Tree aria-label="MD" size={Size.MD} items={demoItems} defaultExpandedIds={['docs']} />
       </div>
     </TreeStoriesStack>
   ),

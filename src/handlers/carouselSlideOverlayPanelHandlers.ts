@@ -1,15 +1,13 @@
 import React from 'react';
-import type {
-  CarouselSlideInfo,
-  CarouselSlideOverlayPanelGradient,
-  CarouselSlideOverlayPanelPlacement,
-  CarouselSlideOverlayPanelProps,
-  CarouselSlideOverlayAlign,
-} from '../types/ui';
 import {
   CarouselSlideOverlayAlign as OverlayAlignEnum,
   CarouselSlideOverlayPanelGradient as OverlayPanelGradientEnum,
   CarouselSlideOverlayPanelPlacement as OverlayPanelPlacementEnum,
+  type CarouselSlideInfo,
+  type CarouselSlideOverlayAlign,
+  type CarouselSlideOverlayPanelGradient,
+  type CarouselSlideOverlayPanelPlacement,
+  type CarouselSlideOverlayPanelProps,
 } from '../types/ui';
 import { CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME } from './carouselSlideOverlayConstants';
 
@@ -42,7 +40,11 @@ export function getCarouselSlideOverlayPanelLayout(
         : 'flex-start';
 
   const textAlignment =
-    align === OverlayAlignEnum.CENTER ? 'center' : align === OverlayAlignEnum.END ? 'right' : 'left';
+    align === OverlayAlignEnum.CENTER
+      ? 'center'
+      : align === OverlayAlignEnum.END
+        ? 'right'
+        : 'left';
 
   if (placement === OverlayPanelPlacementEnum.CENTER) {
     return {

@@ -38,7 +38,16 @@ describe('ratingHandlers', () => {
   });
 
   it('defaultGetRatingLabelText на русском', () => {
-    expect(defaultGetRatingLabelText(1)).toMatch(/1/);
-    expect(defaultGetRatingLabelText(5)).toMatch(/5/);
+    expect(defaultGetRatingLabelText(1)).toBe('1 балл');
+    expect(defaultGetRatingLabelText(2)).toBe('2 балла');
+    expect(defaultGetRatingLabelText(5)).toBe('5 баллов');
+    expect(defaultGetRatingLabelText(11)).toBe('11 баллов');
+    expect(defaultGetRatingLabelText(21)).toBe('21 балл');
+  });
+
+  it('defaultGetRatingLabelText форматирует дробные с запятой', () => {
+    expect(defaultGetRatingLabelText(0.5)).toBe('0,5 балла');
+    expect(defaultGetRatingLabelText(2.5)).toBe('2,5 балла');
+    expect(defaultGetRatingLabelText(4.5)).toBe('4,5 балла');
   });
 });

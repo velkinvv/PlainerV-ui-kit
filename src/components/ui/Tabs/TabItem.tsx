@@ -118,10 +118,7 @@ export const TabItem: React.FC<TabItemProps> & {
 }) => {
   const theme = useTheme();
   const groupContext = useTabItemGroupContext();
-  const standaloneAccent = useMemo(
-    () => resolveControlAccentColors(theme, 'primary'),
-    [theme],
-  );
+  const standaloneAccent = useMemo(() => resolveControlAccentColors(theme, 'primary'), [theme]);
   const accentColor = groupContext?.accentColor ?? standaloneAccent.checked;
   const focusRingColor = groupContext?.focusRingColor ?? standaloneAccent.focusRing;
   const spinnerColor = accentColor;
@@ -423,10 +420,7 @@ export const TabItemGroup: React.FC<TabItemGroupProps> = ({
   ...props
 }) => {
   const theme = useTheme();
-  const accentColors = useMemo(
-    () => resolveControlAccentColors(theme, color),
-    [color, theme],
-  );
+  const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
   const resolvedVariant = resolveTabsVariant(direction, variantProp);
 
   const resolvedFilledSegmentTriggers = Boolean(filledSegmentTriggers);

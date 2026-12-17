@@ -1,12 +1,12 @@
 import React from 'react';
-import type {
-  CarouselSlideInfo,
-  CarouselSlideOverlayAlign,
-  CarouselSlideOverlayPlacement,
-  CarouselSlideOverlayPanelProps,
-  CarouselSlideOverlayProps,
+import {
+  CarouselSlideOverlayAlign as OverlayAlignEnum,
+  type CarouselSlideInfo,
+  type CarouselSlideOverlayAlign,
+  type CarouselSlideOverlayPlacement,
+  type CarouselSlideOverlayPanelProps,
+  type CarouselSlideOverlayProps,
 } from '../types/ui';
-import { CarouselSlideOverlayAlign as OverlayAlignEnum } from '../types/ui';
 import {
   CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME,
   CAROUSEL_SLIDE_OVERLAY_PANEL_DISPLAY_NAME,
@@ -15,7 +15,8 @@ import {
 export { CAROUSEL_SLIDE_OVERLAY_DISPLAY_NAME } from './carouselSlideOverlayConstants';
 
 /** Ключ зоны оверлея: placement + align */
-export type CarouselSlideOverlayZoneKey = `${CarouselSlideOverlayPlacement}-${CarouselSlideOverlayAlign}`;
+export type CarouselSlideOverlayZoneKey =
+  `${CarouselSlideOverlayPlacement}-${CarouselSlideOverlayAlign}`;
 
 /** Группа оверлеев в одной зоне */
 export type CarouselSlideOverlayZoneGroup = {
@@ -98,7 +99,10 @@ export function splitCarouselSlideChildren(
 export function groupCarouselSlideOverlaysByZone(
   overlayElements: React.ReactElement<CarouselSlideOverlayProps>[],
 ): CarouselSlideOverlayZoneGroup[] {
-  const zoneMap = new Map<CarouselSlideOverlayZoneKey, React.ReactElement<CarouselSlideOverlayProps>[]>();
+  const zoneMap = new Map<
+    CarouselSlideOverlayZoneKey,
+    React.ReactElement<CarouselSlideOverlayProps>[]
+  >();
 
   for (const overlayElement of overlayElements) {
     const placement = overlayElement.props?.placement;

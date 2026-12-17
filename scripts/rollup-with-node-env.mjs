@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
  */
 const packageRootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const environmentName = process.argv[2] === 'development' ? 'development' : 'production';
+const isWatchMode = process.argv.includes('--watch');
 
 const packageRequire = createRequire(path.join(packageRootDirectory, 'package.json'));
 
@@ -29,7 +30,14 @@ const nodeOptionsWithHeap = /\bmax-old-space-size\b/.test(existingNodeOptions)
   ? existingNodeOptions
   : [existingNodeOptions, '--max-old-space-size=8192'].filter(Boolean).join(' ');
 
-const childProcessResult = spawnSync(process.execPath, [rollupCliPath, '-c', 'rollup.config.mjs'], {
+const rollupArguments = [
+  rollupCliPath,
+  '-c',
+  'rollup.config.mjs',
+  ...(isWatchMode ? ['--watch'] : []),
+];
+
+const childProcessResult = spawnSync(process.execPath, rollupArguments, {
   cwd: packageRootDirectory,
   stdio: 'inherit',
   env: {

@@ -1,9 +1,8 @@
 import React from 'react';
 import type { Size } from '../../../types/sizes';
-import { RadioButtonLabelPosition } from '../../../types/ui';
+import { RadioButtonLabelPosition, type TreeSelectionControl } from '../../../types/ui';
 import { Checkbox } from '../Checkbox';
 import { RadioButton } from '../RadioButton';
-import type { TreeSelectionControl } from '../../../types/ui';
 import { TreeControlSlot } from './Tree.style';
 
 type TreeNodeControlProps = {

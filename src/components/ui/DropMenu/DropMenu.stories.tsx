@@ -115,7 +115,14 @@ export const RenderContentProp: Story = {
     <DropMenu
       items={sampleItems}
       onSelectItem={fn()}
-      renderContentProp={({ buttonRef, menuState, handleClick, handleKeyDown, statusIcon, disabled }) => (
+      renderContentProp={({
+        buttonRef,
+        menuState,
+        handleClick,
+        handleKeyDown,
+        statusIcon,
+        disabled,
+      }) => (
         <Button
           ref={buttonRef as React.Ref<HTMLButtonElement>}
           type="button"

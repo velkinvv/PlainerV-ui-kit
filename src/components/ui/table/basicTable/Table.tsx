@@ -25,10 +25,7 @@ import { useResolvedTableSurfaceBackgrounds } from './tableSurfaceBackgroundHook
  * @param props.className — CSS-класс
  * @param props.children — секции `TableHead`, `TableBody`, …
  */
-function TableInner<
-  RowColorKey extends string = string,
-  ColumnColorKey extends string = string,
->(
+function TableInner<RowColorKey extends string = string, ColumnColorKey extends string = string>(
   {
     stickyHeader = false,
     size = 'md',
@@ -44,91 +41,89 @@ function TableInner<
   }: TableProps<RowColorKey, ColumnColorKey>,
   ref: React.ForwardedRef<HTMLTableElement>,
 ) {
-    const resolvedSurfaces = useResolvedTableSurfaceBackgrounds(surfaceBackgrounds);
-    const tableBodyScroll = useTableBodyScroll();
-    const { horizontalScroll } = useTableHorizontalScroll();
+  const resolvedSurfaces = useResolvedTableSurfaceBackgrounds(surfaceBackgrounds);
+  const tableBodyScroll = useTableBodyScroll();
+  const { horizontalScroll } = useTableHorizontalScroll();
 
-    const splitScrollEnabled =
-      shouldUseTableBodyOnlyVerticalScroll(stickyHeader, tableBodyScroll?.bodyScrollMaxHeight) &&
-      tableBodyScroll?.bodyScrollHost === 'split-tables';
+  const splitScrollEnabled =
+    shouldUseTableBodyOnlyVerticalScroll(stickyHeader, tableBodyScroll?.bodyScrollMaxHeight) &&
+    tableBodyScroll?.bodyScrollHost === 'split-tables';
 
-    const bodyScrollMaxHeight = splitScrollEnabled
-      ? tableBodyScroll?.bodyScrollMaxHeight
-      : undefined;
+  const bodyScrollMaxHeight = splitScrollEnabled ? tableBodyScroll?.bodyScrollMaxHeight : undefined;
 
-    const partitionedChildren = useMemo(
-      () => (splitScrollEnabled ? partitionTableChildren(children) : null),
-      [children, splitScrollEnabled],
-    );
+  const partitionedChildren = useMemo(
+    () => (splitScrollEnabled ? partitionTableChildren(children) : null),
+    [children, splitScrollEnabled],
+  );
 
-    const tableElementRef = useRef<HTMLTableElement | null>(null);
-    const legacyBodyScrollOnTbody = bodyScrollMaxHeight != null && !splitScrollEnabled;
+  const tableElementRef = useRef<HTMLTableElement | null>(null);
+  const legacyBodyScrollOnTbody = bodyScrollMaxHeight != null && !splitScrollEnabled;
 
-    useTableBodyScrollbarGutterSync(tableElementRef, legacyBodyScrollOnTbody);
-    useTableBodyColumnWidthSync(
-      tableElementRef,
-      shouldUseTableBodyColumnWidthSync(legacyBodyScrollOnTbody),
-      horizontalScroll,
-    );
+  useTableBodyScrollbarGutterSync(tableElementRef, legacyBodyScrollOnTbody);
+  useTableBodyColumnWidthSync(
+    tableElementRef,
+    shouldUseTableBodyColumnWidthSync(legacyBodyScrollOnTbody),
+    horizontalScroll,
+  );
 
-    const assignTableRef = useCallback(
-      (tableElement: HTMLTableElement | null) => {
-        tableElementRef.current = tableElement;
-        if (typeof ref === 'function') {
-          ref(tableElement);
-          return;
-        }
-        if (ref) {
-          ref.current = tableElement;
-        }
-      },
-      [ref],
-    );
+  const assignTableRef = useCallback(
+    (tableElement: HTMLTableElement | null) => {
+      tableElementRef.current = tableElement;
+      if (typeof ref === 'function') {
+        ref(tableElement);
+        return;
+      }
+      if (ref) {
+        ref.current = tableElement;
+      }
+    },
+    [ref],
+  );
 
-    const ctx = useMemo(
-      () => ({ size, striped, stickyHeader, columnDividers, rowColorMap, columnColorMap }),
-      [size, striped, stickyHeader, columnDividers, rowColorMap, columnColorMap],
-    );
+  const ctx = useMemo(
+    () => ({ size, striped, stickyHeader, columnDividers, rowColorMap, columnColorMap }),
+    [size, striped, stickyHeader, columnDividers, rowColorMap, columnColorMap],
+  );
 
-    const styledTableProps = {
-      className,
-      style,
-      $stickyHeader: stickyHeader,
-      $striped: striped,
-      $surfaces: resolvedSurfaces,
-      /** Только для legacy tbody-scroll; в split-layout не передаём — иначе второй вертикальный скролл на `tbody`. */
-      $bodyScrollMaxHeight: splitScrollEnabled ? undefined : bodyScrollMaxHeight,
-      $horizontalScroll: horizontalScroll,
-      ...rest,
-    };
+  const styledTableProps = {
+    className,
+    style,
+    $stickyHeader: stickyHeader,
+    $striped: striped,
+    $surfaces: resolvedSurfaces,
+    /** Только для legacy tbody-scroll; в split-layout не передаём — иначе второй вертикальный скролл на `tbody`. */
+    $bodyScrollMaxHeight: splitScrollEnabled ? undefined : bodyScrollMaxHeight,
+    $horizontalScroll: horizontalScroll,
+    ...rest,
+  };
 
-    if (
-      splitScrollEnabled &&
-      partitionedChildren != null &&
-      bodyScrollMaxHeight != null &&
-      bodyScrollMaxHeight !== ''
-    ) {
-      return (
-        <TableRootProvider value={ctx}>
-          <TableBodyScrollSplitLayout
-            ref={ref}
-            partitionedChildren={partitionedChildren}
-            bodyScrollMaxHeight={bodyScrollMaxHeight}
-            horizontalScroll={horizontalScroll}
-            tableProps={styledTableProps}
-            resolvedSurfaces={resolvedSurfaces}
-          />
-        </TableRootProvider>
-      );
-    }
-
+  if (
+    splitScrollEnabled &&
+    partitionedChildren != null &&
+    bodyScrollMaxHeight != null &&
+    bodyScrollMaxHeight !== ''
+  ) {
     return (
       <TableRootProvider value={ctx}>
-        <StyledTable ref={assignTableRef} {...styledTableProps}>
-          {children}
-        </StyledTable>
+        <TableBodyScrollSplitLayout
+          ref={ref}
+          partitionedChildren={partitionedChildren}
+          bodyScrollMaxHeight={bodyScrollMaxHeight}
+          horizontalScroll={horizontalScroll}
+          tableProps={styledTableProps}
+          resolvedSurfaces={resolvedSurfaces}
+        />
       </TableRootProvider>
     );
+  }
+
+  return (
+    <TableRootProvider value={ctx}>
+      <StyledTable ref={assignTableRef} {...styledTableProps}>
+        {children}
+      </StyledTable>
+    </TableRootProvider>
+  );
 }
 
 TableInner.displayName = 'Table';

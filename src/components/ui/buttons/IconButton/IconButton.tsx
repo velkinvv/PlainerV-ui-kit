@@ -10,7 +10,7 @@ import { omitMotionConflictingDomHandlers } from '../../../../handlers/styledCom
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   {
     variant = ButtonVariant.PRIMARY,
-    size = Size.MD,
+    size = Size.SM,
     disabled = false,
     loading = false,
     fullWidth = false,

@@ -451,7 +451,7 @@ export interface ButtonGroupProps extends Omit<BaseComponentProps, 'children'> {
   children: ReactNode;
   orientation?: ButtonGroupOrientation;
   attached?: boolean;
-  /** Размер сегментов (для радиуса краёв при `attached`) */
+  /** Размер дочерних кнопок (если у кнопки не задан свой `size`) */
   size?: Size;
   attachedShape?: ButtonGroupAttachedShape;
   fullWidth?: boolean;
@@ -1071,16 +1071,25 @@ export type TagStatusDisplay = 'surface' | 'marker';
  */
 export interface TagProps
   extends BaseComponentProps, Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** Текст или разметка внутри тега (при `skeleton` не рендерится) */
   children?: React.ReactNode;
+  /** Палитра темы: `neutral`, `primary`, `danger`, `info`, `success`, `warning`, расширенные акценты и `custom` для своих цветов */
   colorVariant?: TagColorVariant;
+  /** `filled` — мягкая заливка, `outline` — только обводка на фоне поверхности */
   appearance?: TagAppearance;
   /** Статус через заливку всего тега или через цветной маркер слева */
   statusDisplay?: TagStatusDisplay;
+  /** Высота, отступы и типографика: `XS`–`XL` (по умолчанию `SM`) */
   size?: Size;
+  /** Иконка перед текстом (слот помечен `aria-hidden`) */
   leftIcon?: React.ReactNode;
+  /** Иконка после текста (слот помечен `aria-hidden`) */
   rightIcon?: React.ReactNode;
+  /** Делает тег кликабельным: `role="button"`, `tabIndex=0` и активация по Enter/Space */
   onClick?: React.MouseEventHandler<HTMLElement>;
+  /** Неактивное состояние: приглушённая заливка, курсор `not-allowed`, выход из tab-порядка */
   disabled?: boolean;
+  /** Плейсхолдер загрузки: шиммер вместо содержимого и `aria-busy="true"` */
   skeleton?: boolean;
   /** Ширина полоски скелетона в пикселях */
   skeletonWidth?: number;
@@ -1204,13 +1213,21 @@ export type ChipsSelectionMode = 'none' | 'single' | 'multiple';
  */
 export interface ChipProps
   extends BaseComponentProps, Omit<React.HTMLAttributes<HTMLElement>, 'children' | 'onClick'> {
+  /** Текст или контент чипа */
   children?: React.ReactNode;
+  /** Размер: влияет на высоту, отступы и шрифт (`SM` по умолчанию) */
   size?: Size;
+  /** Вид заливки: `filled` (мягкий фон) или `outline` (обводка) */
   appearance?: ChipAppearance;
+  /** Визуально выбранное состояние (вне группы или переопределение группового) */
   selected?: boolean;
+  /** Блокирует клик, выбор и удаление */
   disabled?: boolean;
+  /** Иконка перед текстом */
   leftIcon?: React.ReactNode;
+  /** Иконка после текста; скрывается при `onClose` */
   rightIcon?: React.ReactNode;
+  /** Число справа от текста; `0` и `undefined` не показываются */
   badge?: number;
   /**
    * Удаление чипа. Клик по крестику не всплывает как выбор.
@@ -1218,12 +1235,15 @@ export interface ChipProps
    */
   onClose?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onClick?: React.MouseEventHandler<HTMLElement>;
-  /** Идентификатор значения в группе `Chips` */
+  /** Идентификатор значения в группе `Chips` (без него чип не участвует в выборе) */
   value?: string;
+  /** Показывать `Tooltip` с полным текстом, когда подпись обрезана */
   tooltipWhenTruncated?: boolean;
+  /** Контент тултипа при обрезке; по умолчанию берётся строковый `children` */
   tooltipContent?: React.ReactNode;
-  /** Максимальная ширина чипа (часто вместе с `tooltipWhenTruncated`) */
+  /** Максимальная ширина чипа (число — px); текст обрезается через ellipsis */
   maxWidth?: number | string;
+  /** Корневой элемент: `span` или `button` */
   as?: 'span' | 'button';
   /**
    * Акцент выбранного чипа: пресет темы или CSS-цвет. Default: `primary`.
@@ -1249,20 +1269,26 @@ export interface ChipsProps
     BaseComponentProps,
     Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   selectionMode?: ChipsSelectionMode;
+  /** Controlled значение: строка для `single`, массив строк для `multiple` */
   value?: string | string[];
+  /** Uncontrolled начальное значение группы */
   defaultValue?: string | string[];
   /**
    * Смена выбранного значения группы.
    * @param nextValue - Для `single` — строка; для `multiple` — массив строк
    */
   onChange?: (nextValue: string | string[]) => void;
+  /** Блокирует выбор во всей группе */
   disabled?: boolean;
+  /** Размер дочерних чипов по умолчанию */
   size?: Size;
+  /** Вид заливки дочерних чипов по умолчанию */
   appearance?: ChipAppearance;
   /**
    * Дефолтный акцент выбранных чипов: пресет или CSS-цвет. Default: `primary`.
    */
   color?: ControlColor | string;
+  /** Элементы `Chip`; при выборе у каждого нужен `value` */
   children?: React.ReactNode;
 }
 
@@ -1606,61 +1632,61 @@ export type LayoutSidebarCollapseReason = 'trigger' | 'breakpoint';
 
 /**
  * Пропсы корня каркаса страницы.
- * @property hasSidebar - Принудительно ряд, если Sidebar не прямой child
- * @property scrollMode - page (окно) или content (скролл у Content)
- * @property minHeight - CSS min-height корня
  */
 export interface LayoutProps extends BaseComponentProps {
+  /** Принудительно раскладывает корень в строку, если `Sidebar` не прямой child */
   hasSidebar?: boolean;
+  /** Что прокручивается: окно (`page`) или область `Content` (`content`) */
   scrollMode?: LayoutScrollMode;
+  /** CSS `min-height` корня; число трактуется как px */
   minHeight?: string | number;
 }
 
 /**
  * Пропсы шапки каркаса.
- * @property sticky - position sticky у верхнего края
  */
 export interface LayoutHeaderProps extends BaseComponentProps {
+  /** Прижимает шапку к верхнему краю прокручиваемой области (`position: sticky`) */
   sticky?: boolean;
 }
 
 /**
  * Пропсы подвала каркаса.
  */
-export interface LayoutFooterProps extends BaseComponentProps {}
+export type LayoutFooterProps = BaseComponentProps;
 
 /**
  * Пропсы основной области каркаса.
  */
-export interface LayoutContentProps extends BaseComponentProps {}
+export type LayoutContentProps = BaseComponentProps;
 
 /**
  * Пропсы боковой колонки каркаса.
- * @property width - Развёрнутая ширина (px или CSS)
- * @property collapsedWidth - Ширина в collapsed; 0 — триггер у края
- * @property collapsed - Контролируемое состояние
- * @property defaultCollapsed - Начальное состояние
- * @property onCollapsedChange - (collapsed, reason) => void
- * @property collapsible - Показать триггер
- * @property trigger - Кастомный триггер; null — скрыть
- * @property placement - start | end
- * @property overlay - Развёрнутый вне потока
- * @property sticky - CSS sticky
- * @property breakpoint - Свернуть ниже порога окна
- * @property onBreakpointChange - (isBelow) => void
  */
 export interface LayoutSidebarProps extends BaseComponentProps {
+  /** Ширина в развёрнутом состоянии: число в px или CSS-значение */
   width?: number | string;
+  /** Ширина в свёрнутом состоянии; `0` — панель исчезает, триггер встаёт у края */
   collapsedWidth?: number | string;
+  /** Контролируемое состояние сворачивания */
   collapsed?: boolean;
+  /** Начальное состояние при неконтролируемом режиме */
   defaultCollapsed?: boolean;
+  /** Колбэк смены состояния и причиной: триггер или брейкпоинт */
   onCollapsedChange?: (collapsed: boolean, reason: LayoutSidebarCollapseReason) => void;
+  /** Показывает встроенный триггер сворачивания */
   collapsible?: boolean;
+  /** Кастомный триггер; `null` скрывает его */
   trigger?: React.ReactNode | null;
+  /** Логическая сторона колонки: `start` или `end` */
   placement?: LayoutSidebarPlacement;
+  /** Выводит развёрнутую панель из потока поверх контента */
   overlay?: boolean;
+  /** Прижимает панель к верхнему краю прокручиваемой области */
   sticky?: boolean;
+  /** Сворачивает панель, когда окно уже указанной точки останова */
   breakpoint?: LayoutSidebarBreakpoint;
+  /** Колбэк при пересечении порога брейкпоинта */
   onBreakpointChange?: (isBelow: boolean) => void;
 }
 
@@ -2015,22 +2041,38 @@ export enum AvatarStatus {
  * @property onIconClick - Обработчик клика по иконке
  */
 export interface AvatarProps extends BaseComponentProps {
-  id?: string; // Уникальный идентификатор аватара
+  /** Уникальный идентификатор аватара, передаётся первым аргументом в `onClick` */
+  id?: string;
+  /** URL изображения; при ошибке загрузки аватар переключается на инициалы */
   src?: string;
+  /** Альтернативный текст изображения; при отсутствии берётся `userName`, затем «Пользователь» */
   alt?: string;
+  /** Размер аватара: диаметр, кегль инициалов и размер бейджа */
   size?: Size;
+  /** Произвольный запасной контент вместо инициалов: иконка, эмодзи, текст */
   fallback?: React.ReactNode;
-  onClick?: (id?: string) => void; // Обработчик клика с передачей id аватара
+  /** Обработчик клика; получает `id` аватара. Сам по себе не делает аватар доступным с клавиатуры */
+  onClick?: (id?: string) => void;
+  /** Состояние с иконкой в углу: `offline`, `avatar`, `close`, `pin`, `sub`, `contact`, `like`, `unpin` */
   state?: AvatarState;
+  /** Текст для состояния `avatar`, например «+4» в переполненной группе */
   text?: string;
+  /** Кастомная иконка в углу; показывается дополнительно к иконке состояния */
   icon?: React.ReactNode;
-  status?: AvatarStatus; // Статус пользователя для определения цвета Badge
-  messageCount?: number; // Количество сообщений для отображения в Badge
+  /** Статус пользователя: задаёт цвет бейджа с количеством сообщений */
+  status?: AvatarStatus;
+  /** Количество сообщений в бейдже: 0–9 показываются как есть, числа больше 9 — как «9+» */
+  messageCount?: number;
+  /** Обработчик клика по иконке состояния или кнопке закрытия */
   onIconClick?: () => void;
-  userName?: string; // Имя пользователя, будет использовано внутри тултипа и для генерации инициалов (в случае если не задано или не найдено изображение)
-  showTooltip?: boolean; // Отображение тултипа
-  tooltipText?: string; // Кастомный текст для тултипа
-  cursor?: 'default' | 'pointer'; // Тип курсора
+  /** Имя пользователя: источник инициалов, цвета фона, `alt` и текста подсказки */
+  userName?: string;
+  /** Оборачивать аватар в `Tooltip` с подсказкой */
+  showTooltip?: boolean;
+  /** Текст подсказки; имеет приоритет над `userName` и `alt` */
+  tooltipText?: string;
+  /** Курсор при наведении; при `onClick` компонент сам включает анимацию нажатия */
+  cursor?: 'default' | 'pointer';
 }
 
 /**
@@ -2056,14 +2098,22 @@ export enum AvatarGroupVariant {
  * @property className - Дополнительные CSS классы
  */
 export interface AvatarGroupProps extends BaseComponentProps {
+  /** Список аватаров: пропсы `Avatar` без обёртки; `id` нужен для `onAvatarSelect` */
   avatars: AvatarProps[];
+  /** Способ раскладки: `stack` (наложение, по умолчанию), `row` (в ряд) или `grid` (сетка 3×2) */
   variant?: AvatarGroupVariant;
+  /** Сколько аватаров показать до счётчика «+N»; для `grid` игнорируется — там всегда 6 */
   maxVisible?: number;
+  /** Общий размер аватаров; каждый аватар может переопределить его своим `size` */
   size?: Size;
-  spacing?: number; // Отступ между аватарами в пикселях (для row варианта)
+  /** Отступ между аватарами в пикселях; действует только для варианта `row` */
+  spacing?: number;
+  /** Оборачивать аватары в `Tooltip`; аватар с собственным `showTooltip` это значение переопределяет */
   showTooltip?: boolean;
-  onCounterClick?: (remainingAvatars: AvatarProps[]) => void; // Обработчик клика по счетчику дополнительных аватаров
-  onAvatarSelect?: (id: string) => void; // Колбек на выбор аватара (по клику или нажатию клавиши)
+  /** Обработчик клика по счётчику «+N»: получает аватары, которые не поместились */
+  onCounterClick?: (remainingAvatars: AvatarProps[]) => void;
+  /** Колбек выбора аватара: получает `id` аватара, если он задан в `avatars` */
+  onAvatarSelect?: (id: string) => void;
 }
 
 /**
@@ -2087,14 +2137,24 @@ export enum CardVariant {
  * @property onClick - Обработчик клика
  */
 export interface CardProps extends BaseComponentProps {
+  /** Визуальный стиль поверхности: `elevated` (тень), `outlined` (обводка) или `filled` (заливка) */
   variant?: CardVariant;
+  /** Размер карточки: влияет на скругления и масштаб типографики */
   size?: Size;
+  /** Внутренние отступы, независимы от `size` */
   padding?: Size;
+  /** Эффект при наведении курсора (только визуальный, не делает карточку интерактивной) */
   hoverable?: boolean;
+  /** Интерактивная карточка: курсор-указатель; вместе с `onClick` добавляет `role="button"` и обработку Enter/Space */
   clickable?: boolean;
+  /** Растягивает карточку на всю ширину контейнера */
   fullWidth?: boolean;
+  /** Инлайн-стили корневого элемента */
   style?: React.CSSProperties;
+  /** Обработчик клика по карточке */
   onClick?: () => void;
+  /** Дополнительная обработка клавиш; вызывается перед встроенной активацией по Enter/Space */
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>;
 }
 
 /**
@@ -2308,10 +2368,15 @@ export type SheetProps = DrawerProps;
  * @property disabled - Отключить подсказку
  */
 export interface TooltipProps extends BaseComponentProps {
+  /** Содержимое подсказки: текст или произвольный `ReactNode` */
   content: React.ReactNode;
+  /** Предпочтительное направление; у границы вьюпорта меняется на противоположное */
   position?: TooltipPosition;
+  /** Размер подсказки из общей шкалы `Size` */
   size?: Size;
+  /** Задержка показа от наведения или фокуса, мс */
   delay?: number;
+  /** Отключить подсказку и снять триггер с табуляции */
   disabled?: boolean;
 }
 
@@ -3771,9 +3836,13 @@ export interface CarouselParallaxLayerProps extends BaseComponentProps {
  * @property lastItemBorderRadius - Скругление нижних углов у последнего элемента (по умолчанию `true`)
  */
 export interface AccordionProps extends BaseComponentProps {
+  /** Раскрыть при монтировании секцию с `value="default"` */
   defaultOpen?: boolean;
-  allowMultiple?: boolean; // Позволяет открывать несколько элементов одновременно
-  autoClose?: boolean; // Автоматически закрывать другие элементы при открытии нового
+  /** Позволяет открывать несколько элементов одновременно */
+  allowMultiple?: boolean;
+  /** Закрывать ранее открытую секцию при открытии новой; приоритетнее `allowMultiple` */
+  autoClose?: boolean;
+  /** Вызывается при изменении состояния любой секции */
   onChange?: (isOpen: boolean) => void;
   /** Если `false`, у первого элемента аккордеона убираются верхние скругления */
   firstItemBorderRadius?: boolean;
@@ -4252,24 +4321,43 @@ export enum RatingColorScale {
  * @property colorScale — default | traffic | string[] цветов
  */
 export interface RatingProps extends BaseComponentProps {
+  /** Визуальный вариант: `icons` (по умолчанию), `bar`, `faces` или `dots` */
   variant?: RatingVariant | `${RatingVariant}`;
+  /** Контролируемое значение; `null` — оценка не выставлена */
   value?: number | null;
+  /** Стартовое значение в неконтролируемом режиме (по умолчанию `null`) */
   defaultValue?: number | null;
+  /** Смена значения; при сбросе повторным кликом приходит `null` */
   onChange?: (value: number | null) => void;
+  /** Предварительное значение при наведении (визуальный отклик, не меняет оценку) */
   onHoverChange?: (value: number | null) => void;
+  /** Верхняя граница шкалы (по умолчанию 5) */
   max?: number;
+  /** Шаг оценки: `1` — целые, `0.5` — половины (по умолчанию 1) */
   precision?: number;
+  /** Размер шкалы (XS, SM, MD, LG, XL) */
   size?: Size;
+  /** Только отображение: взаимодействие отключено, значение объявляется скринридером */
   readOnly?: boolean;
+  /** Блокировка взаимодействия и приглушённые цвета; семантика значения не объявляется */
   disabled?: boolean;
+  /** Имя группы радиокнопок; по умолчанию генерируется автоматически */
   name?: string;
+  /** Подпись шага для скринридера (по умолчанию «3 балла») */
   getLabelText?: (value: number) => string;
+  /** Показывать числовое значение рядом со шкалой */
   showValueLabel?: boolean;
+  /** Повторный клик по текущей оценке сбрасывает значение в `null` */
   clearable?: boolean;
+  /** Своя иконка заполненного слота (только вариант `icons`) */
   icon?: React.ReactNode;
+  /** Своя иконка пустого слота (только вариант `icons`) */
   emptyIcon?: React.ReactNode;
+  /** Подсвечивать только выбранное лицо вместо диапазона; по умолчанию включено для `faces` */
   highlightSelectedOnly?: boolean;
+  /** Цветовая шкала: `default`, `traffic` (по умолчанию для `bar`) или массив цветов */
   colorScale?: RatingColorScale | `${RatingColorScale}` | string[];
+  /** Подпись для скринридера в режиме `readOnly`; по умолчанию «Оценка N из M» */
   'aria-label'?: string;
 }
 
@@ -4296,14 +4384,23 @@ export enum SpinnerVariant {
  * @property ariaLabel - Текст для screen readers (по умолчанию "Загрузка")
  */
 export interface SpinnerProps extends BaseComponentProps {
+  /** Размер спиннера (`Size.XS`–`Size.XL`) */
   size?: Size;
+  /** Цвет анимации: любой CSS-цвет, по умолчанию `#68d5f8` */
   color?: string;
+  /** Визуальный вариант: `circle`, `dots`, `bars` или `pulse` */
   variant?: SpinnerVariant | 'circle' | 'dots' | 'bars' | 'pulse';
+  /** Длительность одного цикла в секундах, ограничена диапазоном 0.1–5 */
   speed?: number;
+  /** Толщина линии в пикселях для `circle` и `pulse`, ограничена диапазоном 1–10 */
   thickness?: number;
+  /** Подпись рядом со спиннером; строка или число попадают в `aria-label` */
   label?: ReactNode;
+  /** Позиция подписи относительно спиннера, по умолчанию `bottom` */
   labelPosition?: 'top' | 'bottom' | 'left' | 'right';
+  /** Растянуть обёртку на контейнер и центрировать спиннер */
   centered?: boolean;
+  /** Явный текст для screen readers; приоритетнее `label` */
   ariaLabel?: string;
   /** Инлайн-стили корневого элемента спиннера */
   style?: React.CSSProperties;
@@ -4343,18 +4440,31 @@ export enum SkeletonGroupDirection {
  * @property ariaLabel - Текст для screen readers (по умолчанию "Загрузка контента")
  */
 export interface SkeletonProps extends BaseComponentProps {
+  /** Ширина: число в пикселях или CSS-значение (по умолчанию `100%`) */
   width?: number | string;
+  /** Высота: число в пикселях или CSS-значение (по умолчанию `16px`) */
   height?: number | string;
+  /** Форма плейсхолдера: `rect` (по умолчанию) или `circle` */
   shape?: 'rect' | 'circle';
+  /** Включить анимацию shimmer; значение попадает в `aria-busy` */
   animated?: boolean;
+  /** Длительность цикла анимации в секундах, ограничена диапазоном 0.1–5 */
   animationSpeed?: number;
+  /** Количество повторений, минимум 1; при значении больше 1 рендерится группа */
   count?: number;
+  /** Отображать как `inline-block`, чтобы плейсхолдер стоял в строке с текстом */
   inline?: boolean;
+  /** Отступ между копиями при `count > 1`, в пикселях */
   gap?: number;
+  /** Направление группы копий: `column` (по умолчанию) или `row` */
   direction?: SkeletonGroupDirection | 'row' | 'column';
+  /** Предустановка размеров: `text`, `avatar`, `button` или `custom` */
   variant?: SkeletonVariant | 'text' | 'avatar' | 'button' | 'custom';
+  /** Кастомное скругление, переопределяет значение из `shape` */
   borderRadius?: number | string;
+  /** Текст для скринридера, по умолчанию «Загрузка контента» */
   ariaLabel?: string;
+  /** Инлайн-стили корневого элемента */
   style?: React.CSSProperties;
 }
 
@@ -4364,7 +4474,9 @@ export interface SkeletonProps extends BaseComponentProps {
  * @property size - Размер разделителя
  */
 export interface DividerProps extends BaseComponentProps {
+  /** Ориентация линии: `horizontal` (по умолчанию) или `vertical` */
   orientation?: DividerOrientation;
+  /** Толщина линии из общей шкалы `Size` */
   size?: Size;
 }
 
@@ -4806,33 +4918,48 @@ export interface SnackbarProviderProps {
  * @property ellipsisAriaLabel - Подпись для `aria-label` у сегмента `ellipsis` (доступность)
  */
 export interface BreadcrumbItem {
+  /** Уникальный идентификатор пункта */
   id?: string | number;
+  /** Текст пункта */
   label: ReactNode;
+  /** Адрес ссылки; вместе с `onClick` пункт рендерится ссылкой */
   href?: string;
+  /** Значение `target` для ссылки */
   target?: React.HTMLAttributeAnchorTarget;
+  /** Значение `rel` для ссылки */
   rel?: string;
+  /** Обработчик клика; без `href` пункт рендерится кнопкой */
   onClick?: (event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  /**
+   * Признак текущей страницы. Если не задан, текущим считается последний пункт
+   * без `href` и `onClick`
+   */
   current?: boolean;
+  /** CSS-класс пункта */
   className?: string;
+  /** Отключить пункт: рендерится текстом с `aria-disabled` */
   disabled?: boolean;
+  /** Иконка перед текстом пункта */
   icon?: ReactNode;
+  /** Оформление текущего пункта: `pill` — капсула, `plain` — обычный текст */
   crumbStyle?: 'plain' | 'pill';
+  /** Сегмент «…» для скрытых уровней; обычно используется с `onClick` */
   ellipsis?: boolean;
+  /** Подпись кнопки «…» для скринридеров */
   ellipsisAriaLabel?: string;
 }
 
 /**
- * Пропсы компонента «хлебные крошки».
- * @property items - Цепочка пунктов (минимум один)
- * @property separator - Разделитель между пунктами (по умолчанию стрелка из иконки)
- * @property ariaLabel - Подпись для `nav` (`aria-label`, по умолчанию «Навигационная цепочка»)
- * @property size - Размер текста (`Size.SM` | `Size.MD` и т.д.)
- * @property className - Класс на корневом `nav`
+ * Пропсы компонента «хлебные крошки»: навигационная цепочка на `nav` / `ol`.
  */
 export interface BreadcrumbProps extends BaseComponentProps {
+  /** Цепочка пунктов (минимум один) */
   items: BreadcrumbItem[];
+  /** Разделитель между пунктами (по умолчанию стрелка из иконки) */
   separator?: ReactNode;
+  /** Подпись для `nav` (`aria-label`, по умолчанию «Навигационная цепочка») */
   ariaLabel?: string;
+  /** Размер текста (`Size.SM` | `Size.MD` и т.д.) */
   size?: Size;
 }
 
@@ -5786,19 +5913,27 @@ export interface GridBreakpoint {
  */
 export interface GridProps extends BaseComponentProps {
   // Основные настройки
+  /** Режим работы сетки: `container` ограничивает ширину контейнером, `fullscreen` — на всю ширину */
   mode?: GridMode;
+  /** Использовать режим контейнера вместо полноэкранного */
   container?: boolean;
 
   // Колонки и строки
+  /** Число колонок: число, CSS-строка или объект `GridBreakpoint` с точками останова */
   columns?: number | string | GridBreakpoint;
+  /** Число строк: число, CSS-строка или объект `GridBreakpoint` с точками останова */
   rows?: number | string | GridBreakpoint;
 
   // Отступы
+  /** Отступ между ячейками по обеим осям */
   gap?: number | string | GridBreakpoint;
+  /** Отступ между строками */
   rowGap?: number | string | GridBreakpoint;
+  /** Отступ между колонками */
   columnGap?: number | string | GridBreakpoint;
 
   // Выравнивание
+  /** Распределение колонок по горизонтали */
   justifyContent?:
     | 'start'
     | 'end'
@@ -5807,21 +5942,31 @@ export interface GridProps extends BaseComponentProps {
     | 'space-around'
     | 'space-between'
     | 'space-evenly';
+  /** Выравнивание ячеек по вертикали внутри строки */
   alignItems?: 'start' | 'end' | 'center' | 'stretch' | 'baseline';
 
   // Размеры
+  /** Ширина сетки */
   width?: string | number;
+  /** Высота сетки; без неё выравнивание по вертикали не видно */
   height?: string | number;
+  /** Минимальная высота сетки */
   minHeight?: string | number;
+  /** Максимальная высота сетки */
   maxHeight?: string | number;
 
   // Дополнительные настройки
+  /** Подгонять число колонок под ширину контейнера (`auto-fit`) */
   autoFit?: boolean;
+  /** Заполнять строку колонками с сохранением пустых треков (`auto-fill`) */
   autoFill?: boolean;
+  /** Минимальная ширина колонки в режимах `autoFit` и `autoFill` */
   minColumnWidth?: string | number;
+  /** Максимальная ширина колонки */
   maxColumnWidth?: string | number;
 
   // Стили
+  /** Инлайн-стили корневого элемента сетки */
   style?: React.CSSProperties;
 }
 

@@ -28,14 +28,7 @@ export type ActionBarDynamicSizeDemoProps = {
   initialOrientation?: ActionBarOrientation;
 };
 
-const dynamicSizeInitialItemIds = [
-  'search',
-  'edit',
-  'archive',
-  'favorite',
-  'schedule',
-  'share',
-];
+const dynamicSizeInitialItemIds = ['search', 'edit', 'archive', 'favorite', 'schedule', 'share'];
 
 /**
  * Интерактивное демо ActionBar с **dynamicSize**:
@@ -162,7 +155,11 @@ export const ActionBarDynamicSizeDemo: React.FC<ActionBarDynamicSizeDemoProps> =
       </ActionBarDynamicSizeDemoOrientationToggle>
 
       <ActionBarDynamicSizeDemoControls>
-        <ActionBarDynamicSizeDemoButton type="button" onClick={handleAddItem} disabled={!canAddItem}>
+        <ActionBarDynamicSizeDemoButton
+          type="button"
+          onClick={handleAddItem}
+          disabled={!canAddItem}
+        >
           {addButtonLabel}
         </ActionBarDynamicSizeDemoButton>
         <ActionBarDynamicSizeDemoButton

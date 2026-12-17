@@ -51,9 +51,7 @@ function TableRowInner<RowColorKey extends string = string>(
     [rowColor, rowColorKey, tableRootContext.rowColorMap, theme.colors],
   );
 
-  const mergedStyle = resolvedRowColor
-    ? { ...style, backgroundColor: resolvedRowColor }
-    : style;
+  const mergedStyle = resolvedRowColor ? { ...style, backgroundColor: resolvedRowColor } : style;
 
   return (
     <StyledTr

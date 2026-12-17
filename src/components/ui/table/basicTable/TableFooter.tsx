@@ -5,8 +5,8 @@ import { TableSectionProvider } from './TableContext';
 import { useResolvedTableSurfaceBackgrounds } from './tableSurfaceBackgroundHooks';
 
 /**
- * ╨б╨╡╨║╤Ж╨╕╤П ╨┐╨╛╨┤╨▓╨░╨╗╨░ (`tfoot`), ╨╜╨░╨┐╤А╨╕╨╝╨╡╤А ┬л╨Ч╨░╨│╤А╤Г╨╖╨╕╤В╤М ╨╡╤Й╤С┬╗.
- * @param props.children - ╨б╤В╤А╨╛╨║╨╕ ╨┐╨╛╨┤╨▓╨░╨╗╨░
+ * Секция подвала (`tfoot`), например «Загрузить ещё».
+ * @param props.children - Строки подвала
  */
 export const TableFooter = forwardRef<HTMLTableSectionElement, TableFooterProps>(
   ({ className, children, style, ...rest }, ref) => {

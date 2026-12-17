@@ -30,29 +30,34 @@ export type UseValuePulseMotionOptions = {
  * @param options — ключ содержимого и флаги анимации
  */
 export function useValuePulseMotion(options: UseValuePulseMotionOptions) {
-  const {
-    contentKey,
-    motionEnabled = true,
-    interactive = false,
-    layoutEnabled = false,
-  } = options;
+  const { contentKey, motionEnabled = true, interactive = false, layoutEnabled = false } = options;
 
   const reducedMotion = useReducedMotion();
   const controls = useAnimationControls();
-  const isFirstRenderRef = useRef(true);
+  const hasEnteredRef = useRef(false);
   const previousContentKeyRef = useRef<string | null>(null);
   const isMotionActive = motionEnabled && !reducedMotion;
+
+  // В StrictMode эффекты запускаются дважды (mount → cleanup → mount):
+  // cleanup у `useAnimationControls` останавливает начатую анимацию появления,
+  // поэтому сбрасываем флаг входа, чтобы повторный запуск снова показал элемент.
+  useEffect(() => {
+    return () => {
+      hasEnteredRef.current = false;
+      previousContentKeyRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isMotionActive) {
       void controls.set({ scale: 1, opacity: 1 });
+      hasEnteredRef.current = true;
       previousContentKeyRef.current = contentKey;
-      isFirstRenderRef.current = false;
       return;
     }
 
-    if (isFirstRenderRef.current) {
-      isFirstRenderRef.current = false;
+    if (!hasEnteredRef.current) {
+      hasEnteredRef.current = true;
       previousContentKeyRef.current = contentKey;
       void controls.start({
         ...uiMotionBadgeVisible(reducedMotion),

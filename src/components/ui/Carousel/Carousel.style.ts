@@ -154,8 +154,11 @@ export const CarouselTrack = styled.div<{
     $orientation === CarouselOrientation.VERTICAL ? 'column' : 'row'};
   width: 100%;
   height: 100%;
-  transform: ${({ $activeIndex, $dragOffsetPx = 0, $orientation = CarouselOrientation.HORIZONTAL }) =>
-    getCarouselTrackTransformValue($activeIndex, $dragOffsetPx, $orientation)};
+  transform: ${({
+    $activeIndex,
+    $dragOffsetPx = 0,
+    $orientation = CarouselOrientation.HORIZONTAL,
+  }) => getCarouselTrackTransformValue($activeIndex, $dragOffsetPx, $orientation)};
   transition: ${({ $transition, $isDragging }) => ($isDragging ? 'none' : $transition)};
   will-change: transform;
 `;
@@ -580,8 +583,7 @@ export const CarouselThumbnailButton = styled.button<{
     const tokens = getCarouselSurfaceTokens(getCarouselThemeContext(theme));
 
     return css`
-      border: 2px solid
-        ${$active ? tokens.thumbnailActiveBorder : tokens.thumbnailInactiveBorder};
+      border: 2px solid ${$active ? tokens.thumbnailActiveBorder : tokens.thumbnailInactiveBorder};
       box-shadow: ${$active ? `0 0 0 1px ${tokens.thumbnailActiveBorder}` : 'none'};
       transform: ${$active ? 'scale(1.02)' : 'none'};
       opacity: ${$active ? 1 : 0.72};

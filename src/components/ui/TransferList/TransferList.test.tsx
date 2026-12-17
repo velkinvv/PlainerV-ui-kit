@@ -80,14 +80,7 @@ describe('TransferList', () => {
   });
 
   it('простой value контролирует правую панель', () => {
-    wrap(
-      <TransferList
-        items={demoItems}
-        value={['2']}
-        searchable={false}
-        draggable={false}
-      />,
-    );
+    wrap(<TransferList items={demoItems} value={['2']} searchable={false} draggable={false} />);
 
     const rightPanel = screen.getByText('Выбранные').closest('section') as HTMLElement;
     expect(within(rightPanel).getByLabelText('Пункт 2')).toBeInTheDocument();
@@ -130,14 +123,7 @@ describe('TransferList', () => {
   });
 
   it('item.disabled нельзя отметить', () => {
-    wrap(
-      <TransferList
-        items={demoItems}
-        defaultValue={[]}
-        searchable={false}
-        draggable={false}
-      />,
-    );
+    wrap(<TransferList items={demoItems} defaultValue={[]} searchable={false} draggable={false} />);
 
     expect(screen.getByLabelText('Пункт 3')).toBeDisabled();
   });

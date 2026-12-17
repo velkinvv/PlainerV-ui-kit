@@ -46,8 +46,6 @@ export function resolveCarouselActiveIndex({
   activeSlideIdProp,
   slideInfoList,
   internalIndex,
-  defaultActiveIndex,
-  defaultSlideId,
   slideCount,
 }: ResolveCarouselActiveIndexParams): number {
   if (slideCount <= 0) {

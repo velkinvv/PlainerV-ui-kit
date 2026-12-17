@@ -150,6 +150,8 @@ export const AccordionTriggerComponent: React.FC<AccordionTriggerProps> = ({
   return (
     <AccordionTrigger
       className={clsx('ui-accordion-trigger', className)}
+      type="button"
+      aria-expanded={isOpen}
       onClick={() => toggleItem(itemId)}
       data-state={isOpen ? 'open' : 'closed'}
       {...props}

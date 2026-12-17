@@ -1,5 +1,4 @@
-import type { Colors, TooltipTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import type { Colors, ThemeColorScheme, TooltipTheme } from '../types/theme';
 import {
   withHexAlpha,
   GLASS_OVERLAY_FILLED_ALPHA,

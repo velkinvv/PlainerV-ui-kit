@@ -26,7 +26,7 @@ export function getCarouselPointerPrimaryCoordinate(
  */
 export function resolveCarouselSwipeDirection(
   deltaPrimary: number,
-  orientation: CarouselOrientation = CarouselOrientation.HORIZONTAL,
+  _orientation: CarouselOrientation = CarouselOrientation.HORIZONTAL,
   thresholdPx: number = SWIPE_THRESHOLD_PX,
 ): 'previous' | 'next' | null {
   if (Math.abs(deltaPrimary) < thresholdPx) {

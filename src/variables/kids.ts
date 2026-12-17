@@ -208,7 +208,10 @@ export const kidsThemePalettes: Record<KidsAudienceVariant, KidsPaletteSet> = {
  * @param audience — мальчики или девочки
  * @param paletteVariant — светлая или тёмная основа
  */
-export function getKidsThemePalette(audience: KidsAudienceVariant, paletteVariant: KidsPaletteVariant) {
+export function getKidsThemePalette(
+  audience: KidsAudienceVariant,
+  paletteVariant: KidsPaletteVariant,
+) {
   return kidsThemePalettes[audience][paletteVariant];
 }
 

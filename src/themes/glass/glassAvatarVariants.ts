@@ -64,12 +64,7 @@ export function createGlassAvatarThemeOverride(
   const textColor = isDarkBase ? neutral[100] : neutral[800];
   const disabledTextColor = neutral[400];
 
-  const glassVariant = createAvatarGlassVariant(
-    baseColor,
-    hoverColor,
-    activeColor,
-    borderSubtle,
-  );
+  const glassVariant = createAvatarGlassVariant(baseColor, hoverColor, activeColor, borderSubtle);
 
   return {
     settings: {

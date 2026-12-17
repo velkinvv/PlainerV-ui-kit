@@ -4,6 +4,8 @@ import path from 'node:path';
 const packageRootDirectoryPath = process.cwd();
 const distDirectoryPath = path.join(packageRootDirectoryPath, 'dist');
 const viteDistDirectoryPath = path.join(distDirectoryPath, 'vite');
+/** В dev-сборке sourcemap-файлы генерируются намеренно (emitSourceMaps = !isProduction). */
+const isProductionBuild = process.argv.includes('--production');
 
 const requiredArtifactRelativePaths = [
   'index.cjs.js',
@@ -12,12 +14,25 @@ const requiredArtifactRelativePaths = [
   'styles.css',
   'styles/fonts.css',
   'styles/fonts/montserrat/Montserrat-Regular.ttf',
+  'styles/fonts/montserrat/Montserrat-Regular.woff2',
   'vite/index.js',
   'vite/index.d.ts',
   'vite/plainervVite.js',
 ];
 
 const relativeImportPattern = /from\s+['"](\.{1,2}\/[^'"]+)['"]/g;
+const blockCommentPattern = /\/\*[\s\S]*?\*\//g;
+const lineCommentPattern = /(?<![:"'`\\])\/\/[^\n]*/g;
+
+/**
+ * В dev-сборке rollup сохраняет комментарии, поэтому закомментированные импорты
+ * не должны считаться битыми. Комментарии заменяем пробелами, сохраняя переносы строк.
+ */
+function stripComments(fileContent) {
+  return fileContent
+    .replace(blockCommentPattern, (commentMatch) => commentMatch.replace(/[^\n]/g, ' '))
+    .replace(lineCommentPattern, (commentMatch) => commentMatch.replace(/[^\n]/g, ' '));
+}
 
 async function fileExists(targetFilePath) {
   try {
@@ -69,12 +84,51 @@ async function verifyRequiredArtifacts() {
 /**
  * В dist/vite относительные импорты должны содержать .js — иначе Node ESM (vite.config) падает на Windows.
  */
+/**
+ * url() в styles.css и styles/fonts.css должны вести на существующие файлы
+ * внутри пакета: путь '../variables/fonts/...' выводил за пределы dist,
+ * и браузер получал 404 на шрифты.
+ */
+async function verifyCssRelativeUrls() {
+  const cssArtifactRelativePaths = ['styles.css', 'styles/fonts.css'];
+  const brokenUrlMessages = [];
+  const cssUrlPattern = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+  const absoluteUrlPattern = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
+
+  for (const cssRelativePath of cssArtifactRelativePaths) {
+    const cssAbsolutePath = path.join(distDirectoryPath, cssRelativePath);
+    const cssContent = await readFile(cssAbsolutePath, 'utf8');
+
+    for (const match of cssContent.matchAll(cssUrlPattern)) {
+      const url = match[2].trim();
+
+      if (!url || absoluteUrlPattern.test(url)) {
+        continue;
+      }
+
+      const urlPath = url.split(/[?#]/)[0];
+      const targetFilePath = path.resolve(path.dirname(cssAbsolutePath), urlPath);
+      const hasTargetFile = await fileExists(targetFilePath);
+
+      if (!hasTargetFile) {
+        brokenUrlMessages.push(`${cssRelativePath} -> ${url}`);
+      }
+    }
+  }
+
+  if (brokenUrlMessages.length === 0) {
+    return;
+  }
+
+  throw new Error(`Битые url() в CSS пакета: ${brokenUrlMessages.join('; ')}`);
+}
+
 async function verifyViteDistNodeEsmImports() {
   const viteJavaScriptFilePaths = await collectJavaScriptFilePaths(viteDistDirectoryPath);
   const invalidImportMessages = [];
 
   for (const javaScriptFilePath of viteJavaScriptFilePaths) {
-    const fileContent = await readFile(javaScriptFilePath, 'utf8');
+    const fileContent = stripComments(await readFile(javaScriptFilePath, 'utf8'));
     const relativeImportPaths = [...fileContent.matchAll(relativeImportPattern)].map(
       (regexpMatchResult) => regexpMatchResult[1],
     );
@@ -102,9 +156,7 @@ async function verifyViteDistNodeEsmImports() {
     return;
   }
 
-  throw new Error(
-    `Некорректные ESM-импорты в dist/vite: ${invalidImportMessages.join('; ')}`,
-  );
+  throw new Error(`Некорректные ESM-импорты в dist/vite: ${invalidImportMessages.join('; ')}`);
 }
 
 async function verifyNoMissingRelativeImports() {
@@ -116,7 +168,7 @@ async function verifyNoMissingRelativeImports() {
       continue;
     }
 
-    const fileContent = await readFile(javaScriptFilePath, 'utf8');
+    const fileContent = stripComments(await readFile(javaScriptFilePath, 'utf8'));
     const relativeImportPaths = [...fileContent.matchAll(relativeImportPattern)].map(
       (regexpMatchResult) => regexpMatchResult[1],
     );
@@ -147,9 +199,7 @@ async function verifyNoMissingRelativeImports() {
     return;
   }
 
-  throw new Error(
-    `Найдены битые относительные импорты в dist: ${brokenImportMessages.join('; ')}`,
-  );
+  throw new Error(`Найдены битые относительные импорты в dist: ${brokenImportMessages.join('; ')}`);
 }
 
 /** ESM entry с диреективой use client для Next.js App Router. */
@@ -158,10 +208,7 @@ async function verifyEsmClientDirective() {
   const esmEntryContent = await readFile(esmEntryPath, 'utf8');
   const trimmedContent = esmEntryContent.trimStart();
 
-  if (
-    !trimmedContent.startsWith("'use client';") &&
-    !trimmedContent.startsWith('"use client";')
-  ) {
+  if (!trimmedContent.startsWith("'use client';") && !trimmedContent.startsWith('"use client";')) {
     throw new Error(
       'dist/index.esm.js должен начинаться с директивы use client (Next.js App Router)',
     );
@@ -170,8 +217,13 @@ async function verifyEsmClientDirective() {
 
 /**
  * В tarball npm не должно быть .map: иначе Vite ищет ../src из index.esm.js.map и ругается.
+ * В dev-сборке sourcemap'ы генерируются намеренно, поэтому проверка применяется только к production.
  */
 async function verifyNoSourceMapFilesInDist() {
+  if (!isProductionBuild) {
+    return;
+  }
+
   const sourceMapFilePaths = [];
 
   async function walk(currentDirectoryPath) {
@@ -207,7 +259,9 @@ async function verifyPublishReadme() {
   const hasReadmeFile = await fileExists(readmePath);
 
   if (!hasReadmeFile) {
-    throw new Error('Отсутствует README.md в корне пакета — npm покажет «This package does not have a README»');
+    throw new Error(
+      'Отсутствует README.md в корне пакета — npm покажет «This package does not have a README»',
+    );
   }
 
   const readmeContent = await readFile(readmePath, 'utf8');
@@ -243,6 +297,7 @@ async function runPackageVerification() {
   await verifyPublishReadme();
   await verifyPackageExports();
   await verifyRequiredArtifacts();
+  await verifyCssRelativeUrls();
   await verifyViteDistNodeEsmImports();
   await verifyNoMissingRelativeImports();
   await verifyEsmClientDirective();

@@ -2,7 +2,11 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ThemeProvider } from '../../../themes/ThemeProvider';
 import { Carousel } from './Carousel';
-import { CarouselAnimation, CarouselOrientation, CarouselSlideOverlayPanelPlacement } from '../../../types/ui';
+import {
+  CarouselAnimation,
+  CarouselOrientation,
+  CarouselSlideOverlayPanelPlacement,
+} from '../../../types/ui';
 
 const renderWithTheme = (component: React.ReactElement) =>
   render(<ThemeProvider>{component}</ThemeProvider>);
@@ -112,7 +116,9 @@ describe('Carousel', () => {
       </Carousel>,
     );
 
-    expect(screen.getByRole('progressbar', { name: 'Прогресс просмотра слайдов' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('progressbar', { name: 'Прогресс просмотра слайдов' }),
+    ).toBeInTheDocument();
   });
 
   it('рендерит контентную панель OverlayPanel поверх слайда', () => {

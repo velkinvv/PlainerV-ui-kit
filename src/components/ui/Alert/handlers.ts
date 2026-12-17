@@ -211,4 +211,3 @@ export const shouldRenderAlertBottomAction = (
   action: ReactNode | undefined,
   actionPlacement: AlertActionPlacement,
 ): boolean => action != null && actionPlacement === 'bottom';
-

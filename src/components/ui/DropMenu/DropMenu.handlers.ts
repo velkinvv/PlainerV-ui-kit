@@ -1,8 +1,4 @@
-import type {
-  DropdownMenuItemValue,
-  DropdownProps,
-  DropMenuProps,
-} from '../../../types/ui';
+import type { DropdownMenuItemValue, DropdownProps, DropMenuProps } from '../../../types/ui';
 
 /**
  * Результат маппинга публичных пропсов `DropMenu` → пропсы `Dropdown`.

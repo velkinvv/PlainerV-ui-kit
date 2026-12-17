@@ -17,11 +17,26 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       fullWidth = false,
       className,
       onClick,
+      onKeyDown,
       ...props
     },
     ref,
   ) => {
     const uiMotion = useUiMotionPresets();
+    const isInteractive = clickable && Boolean(onClick);
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(event);
+
+      if (!isInteractive || event.defaultPrevented) {
+        return;
+      }
+
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onClick?.();
+      }
+    };
 
     return (
       <StyledCard
@@ -32,8 +47,11 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         hoverable={hoverable}
         clickable={clickable}
         fullWidth={fullWidth}
+        role={isInteractive ? 'button' : undefined}
+        tabIndex={isInteractive ? 0 : undefined}
         className={clsx('ui-card', className)}
         onClick={onClick}
+        onKeyDown={handleKeyDown}
         {...uiMotion.card({ hoverable, clickable })}
         {...props}
       >

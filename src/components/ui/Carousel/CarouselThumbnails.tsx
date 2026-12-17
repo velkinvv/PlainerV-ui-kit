@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import type { CarouselSlideThumbnail } from '../../../handlers/carouselThumbnailHandlers';
 import {
   getCarouselThumbnailAriaLabel,
   scrollCarouselThumbnailListToIndex,
+  type CarouselSlideThumbnail,
 } from '../../../handlers/carouselThumbnailHandlers';
 import {
   CarouselThumbnailButton,

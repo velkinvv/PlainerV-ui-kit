@@ -1,5 +1,4 @@
-import type { ThemeType } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type ThemeType } from '../types/theme';
 import { isGlassColorScheme } from './glassSurfaceHandlers';
 import { mixColorWithTransparent } from './glassColorHandlers';
 
@@ -46,7 +45,9 @@ export function isCarouselGlassTheme(context: CarouselThemeContext): boolean {
  * Glass-палитра карусели — лёгкая прозрачность из `onAccent` / `overlay`.
  * @param context — контекст темы
  */
-export function getCarouselGlassSurfaceTokens(context: CarouselThemeContext): CarouselSurfaceTokens {
+export function getCarouselGlassSurfaceTokens(
+  context: CarouselThemeContext,
+): CarouselSurfaceTokens {
   const isDark = context.mode === ThemeColorScheme.DARK;
   const backdropFilter = context.surfaceMaterial?.backdropFilter;
   const onAccent = context.colors.onAccent ?? context.colors.backgroundSecondary;

@@ -1,7 +1,6 @@
 import React from 'react';
 import { clsx } from 'clsx';
-import type { TransferListVariant } from '../../../types/ui';
-import { ButtonVariant } from '../../../types/ui';
+import { ButtonVariant, type TransferListVariant } from '../../../types/ui';
 import { IconSize, Size } from '../../../types/sizes';
 import { IconButton } from '../buttons/IconButton/IconButton';
 import { Icon } from '../Icon/Icon';

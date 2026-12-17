@@ -167,8 +167,7 @@ export const CheckboxBox = styled.div.withConfig({
  * @param size - размер чекбокса (SM=10px, MD=12px, LG=14px - пропорционально размеру чекбокса)
  */
 export const CheckIcon = styled.div.withConfig({
-  shouldForwardProp: (propName) =>
-    !['checked', 'indeterminate', 'size'].includes(String(propName)),
+  shouldForwardProp: (propName) => !['checked', 'indeterminate', 'size'].includes(String(propName)),
 })<{ checked: boolean; indeterminate?: boolean; size?: Size }>`
   opacity: ${({ checked, indeterminate }) => (checked || indeterminate ? 1 : 0)};
   transition: ${TransitionHandler()};

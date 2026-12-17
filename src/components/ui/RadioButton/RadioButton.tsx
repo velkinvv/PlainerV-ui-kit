@@ -137,10 +137,7 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
     /** Подавляет второй click по input после клика по подписи (label → программный click на radio). */
     const suppressNextInputClickRef = useRef(false);
     const theme = useTheme();
-    const accentColors = useMemo(
-      () => resolveControlAccentColors(theme, color),
-      [color, theme],
-    );
+    const accentColors = useMemo(() => resolveControlAccentColors(theme, color), [color, theme]);
     const stableRadioUid = useId();
     const radioDomId = idProp ?? stableRadioUid;
     const radioFooterErrorIdentifier = useId();

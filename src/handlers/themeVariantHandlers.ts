@@ -1,9 +1,4 @@
-import {
-  ThemeColorScheme,
-  ThemeMode,
-  ThemeVariant,
-  type BuiltinThemeMode,
-} from '../types/theme';
+import { ThemeColorScheme, ThemeMode, ThemeVariant, type BuiltinThemeMode } from '../types/theme';
 
 /** Ключ localStorage для варианта оформления (standard / glass / kidsBoys / …). */
 export const THEME_VARIANT_STORAGE_KEY = 'plainerv-theme-variant';
@@ -63,7 +58,9 @@ export function resolveBuiltinThemeMode(
   }
 
   if (normalizedVariant === ThemeVariant.kidsGirls) {
-    return colorScheme === ThemeColorScheme.DARK ? ThemeMode.kidsGirlsDark : ThemeMode.kidsGirlsLight;
+    return colorScheme === ThemeColorScheme.DARK
+      ? ThemeMode.kidsGirlsDark
+      : ThemeMode.kidsGirlsLight;
   }
 
   if (normalizedVariant === ThemeVariant.kidsBoys) {
@@ -173,7 +170,9 @@ export function readStoredThemeAxes<TThemeMode extends string>(
     return undefined;
   }
 
-  const storedVariant = normalizeThemeVariant(window.localStorage.getItem(THEME_VARIANT_STORAGE_KEY));
+  const storedVariant = normalizeThemeVariant(
+    window.localStorage.getItem(THEME_VARIANT_STORAGE_KEY),
+  );
   const storedColorScheme = window.localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
 
   if (storedVariant && isThemeColorScheme(storedColorScheme)) {

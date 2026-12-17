@@ -1,9 +1,6 @@
 import React, { createContext, useContext } from 'react';
 import type { Size } from '../../../types/sizes';
-import type {
-  SegmentedControlAppearance,
-  SegmentedControlSelectionMode,
-} from '../../../types/ui';
+import type { SegmentedControlAppearance, SegmentedControlSelectionMode } from '../../../types/ui';
 
 /**
  * Контекст группы сегментов.
@@ -57,6 +54,4 @@ export const SegmentedControlProvider = ({
 }: {
   value: SegmentedControlContextValue;
   children: React.ReactNode;
-}) => (
-  <SegmentedControlContext.Provider value={value}>{children}</SegmentedControlContext.Provider>
-);
+}) => <SegmentedControlContext.Provider value={value}>{children}</SegmentedControlContext.Provider>;

@@ -2,7 +2,11 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { useReducedMotion } from 'framer-motion';
 import { useTheme } from 'styled-components';
-import { ButtonVariant, type LayoutSidebarCollapseReason, type LayoutSidebarProps } from '../../../types/ui';
+import {
+  ButtonVariant,
+  type LayoutSidebarCollapseReason,
+  type LayoutSidebarProps,
+} from '../../../types/ui';
 import { IconSize } from '../../../types/sizes';
 import { IconButton } from '../buttons/IconButton/IconButton';
 import { Icon } from '../Icon/Icon';
@@ -124,7 +128,9 @@ export const LayoutSidebar: React.FC<LayoutSidebarProps> = ({
   };
 
   const chevronIcon = (
-    <LayoutSidebarTriggerIcon $rotationDeg={getLayoutSidebarTriggerRotationDeg(placement, collapsed)}>
+    <LayoutSidebarTriggerIcon
+      $rotationDeg={getLayoutSidebarTriggerRotationDeg(placement, collapsed)}
+    >
       <Icon name="IconPlainerChevronDown" size={IconSize.SM} color="currentColor" />
     </LayoutSidebarTriggerIcon>
   );

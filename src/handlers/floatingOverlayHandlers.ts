@@ -86,4 +86,3 @@ export function getFloatingOverlayPlacementStyle(options: {
     ...(zIndex === undefined ? {} : { zIndex }),
   };
 }
-

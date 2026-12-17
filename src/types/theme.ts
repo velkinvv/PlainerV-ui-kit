@@ -2312,11 +2312,41 @@ export type RadioButtonTheme = {
  */
 export type RatingTheme = {
   sizes: {
-    [Size.XS]: { iconSize: string; barHeight: string; barWidth: string; dotSize: string; gap: string };
-    [Size.SM]: { iconSize: string; barHeight: string; barWidth: string; dotSize: string; gap: string };
-    [Size.MD]: { iconSize: string; barHeight: string; barWidth: string; dotSize: string; gap: string };
-    [Size.LG]: { iconSize: string; barHeight: string; barWidth: string; dotSize: string; gap: string };
-    [Size.XL]: { iconSize: string; barHeight: string; barWidth: string; dotSize: string; gap: string };
+    [Size.XS]: {
+      iconSize: string;
+      barHeight: string;
+      barWidth: string;
+      dotSize: string;
+      gap: string;
+    };
+    [Size.SM]: {
+      iconSize: string;
+      barHeight: string;
+      barWidth: string;
+      dotSize: string;
+      gap: string;
+    };
+    [Size.MD]: {
+      iconSize: string;
+      barHeight: string;
+      barWidth: string;
+      dotSize: string;
+      gap: string;
+    };
+    [Size.LG]: {
+      iconSize: string;
+      barHeight: string;
+      barWidth: string;
+      dotSize: string;
+      gap: string;
+    };
+    [Size.XL]: {
+      iconSize: string;
+      barHeight: string;
+      barWidth: string;
+      dotSize: string;
+      gap: string;
+    };
   };
   colors: {
     empty: string;

@@ -1,14 +1,11 @@
 import React from 'react';
 import type { CarouselSlideInfo } from '../../../types/ui';
-import type { CarouselSlideOverlayZoneGroup } from '../../../handlers/carouselSlideOverlayHandlers';
 import {
   getCarouselSlideOverlayFlexAlignment,
   resolveCarouselSlideOverlayContent,
+  type CarouselSlideOverlayZoneGroup,
 } from '../../../handlers/carouselSlideOverlayHandlers';
-import {
-  CarouselSlideOverlayLayer,
-  CarouselSlideOverlayZone,
-} from './CarouselSlideOverlay.style';
+import { CarouselSlideOverlayLayer, CarouselSlideOverlayZone } from './CarouselSlideOverlay.style';
 import { CarouselParallaxLayer } from './CarouselParallaxLayer';
 
 /** Пропсы слоя оверлеев слайда */

@@ -1,5 +1,4 @@
-import type { Colors, PillTheme } from '../types/theme';
-import { ThemeColorScheme } from '../types/theme';
+import { ThemeColorScheme, type Colors, type PillTheme } from '../types/theme';
 import { mixColorWithTransparent, withHexAlpha } from './glassColorHandlers';
 
 /** Палитра поверхностей Pill для default / hover / selected */

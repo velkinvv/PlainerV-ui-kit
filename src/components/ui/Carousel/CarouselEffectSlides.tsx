@@ -1,14 +1,14 @@
 import React from 'react';
-import {
-  CarouselAnimation,
-  CarouselOrientation,
-  type CarouselSlideProps,
-} from '../../../types/ui';
+import type { CarouselAnimation, CarouselOrientation, CarouselSlideProps } from '../../../types/ui';
 import {
   getCarouselEffectSlidePresentation,
   shouldRenderCarouselEffectSlide,
 } from '../../../handlers/carouselEffectHandlers';
-import { CarouselEffectSlide, CarouselEffectSlideInner, CarouselEffectViewport } from './CarouselEffect.style';
+import {
+  CarouselEffectSlide,
+  CarouselEffectSlideInner,
+  CarouselEffectViewport,
+} from './CarouselEffect.style';
 
 /** Поддерживаемые эффектные анимации карусели */
 export type CarouselEffectAnimationType =

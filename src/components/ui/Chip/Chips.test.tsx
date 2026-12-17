@@ -30,12 +30,7 @@ describe('Chips', () => {
   it('multiple: onChange отдаёт массив и переключает', () => {
     const handleChange = jest.fn();
     renderWithTheme(
-      <Chips
-        selectionMode="multiple"
-        value={['a']}
-        onChange={handleChange}
-        aria-label="Мульти"
-      >
+      <Chips selectionMode="multiple" value={['a']} onChange={handleChange} aria-label="Мульти">
         <Chip value="a">A</Chip>
         <Chip value="b">B</Chip>
       </Chips>,

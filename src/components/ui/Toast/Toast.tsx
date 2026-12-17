@@ -110,8 +110,7 @@ const ToastCardView: React.FC<{
   };
 }> = ({ toast, onClose, themeContext, onPauseTimer, onResumeTimer, timing }) => {
   const tokens = getToastSurfaceTokens(toast.type, themeContext);
-  const iconColor =
-    themeContext.mode === ThemeColorScheme.DARK ? neutral[400] : grey[500];
+  const iconColor = themeContext.mode === ThemeColorScheme.DARK ? neutral[400] : grey[500];
   const progressPercent =
     timing && timing.duration > 0
       ? Math.max(0, Math.min(100, (timing.remaining / timing.duration) * 100))

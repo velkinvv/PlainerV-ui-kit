@@ -39,8 +39,7 @@ const builtinThemeModes = Object.values(ThemeMode) as string[];
 export function resolveStorybookGlobalsAxes(
   globals: StorybookThemeGlobals = {},
 ): StorybookThemeAxes {
-  const themeVariant =
-    normalizeThemeVariant(globals.themeVariant) ?? ThemeVariant.standard;
+  const themeVariant = normalizeThemeVariant(globals.themeVariant) ?? ThemeVariant.standard;
   const colorScheme = isThemeColorScheme(globals.colorScheme)
     ? globals.colorScheme
     : ThemeColorScheme.LIGHT;

@@ -1,6 +1,9 @@
 ﻿import styled, { css } from 'styled-components';
 import { createStyledShouldForwardProp } from '../../../../handlers/styledComponentHandlers';
-import { overlayPanelBoxShadowFromTheme, overlayPanelSurfaceCss } from '../../../../handlers/overlayPanelShadowHandlers';
+import {
+  overlayPanelBoxShadowFromTheme,
+  overlayPanelSurfaceCss,
+} from '../../../../handlers/overlayPanelShadowHandlers';
 import { getInputFieldWidthCss } from '../../../../handlers/inputFieldLayoutHandlers';
 import { BorderRadiusHandler, TransitionHandler } from '../../../../handlers/uiHandlers';
 import { Size } from '../../../../types/sizes';
@@ -156,7 +159,8 @@ export const CalendarPopup = styled.div.withConfig({
         `}
   margin-top: ${({ $portaled }) => ($portaled ? '0' : '4px')};
   padding: 16px;
-  min-width: 280px;
+  /* Увеличенная ширина, чтобы month/year в split-layout стабильно помещались с отступом */
+  min-width: 380px;
 `;
 
 // Стилизованные компоненты для сегментированного ввода даты
