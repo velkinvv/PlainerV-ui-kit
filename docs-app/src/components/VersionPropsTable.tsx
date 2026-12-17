@@ -18,6 +18,14 @@ const propsLoaders = import.meta.glob<{ default: VersionPropsPayload }>(
   '../generated/versions/*/props.json',
 );
 
+const versionPropsLoaders = new Map<string, () => Promise<{ default: VersionPropsPayload }>>();
+Object.entries(propsLoaders).forEach(([path, loader]) => {
+  const match = path.match(/\.\.\/generated\/versions\/([^/]+)\/props\.json$/);
+  if (!match) return;
+  if (typeof loader !== 'function') return;
+  versionPropsLoaders.set(match[1], loader);
+});
+
 /**
  * Таблица пропсов архивной версии: данные берутся из деклараций опубликованного
  * пакета этой версии (`scripts/build-version-props.mjs`). Файла может не быть —
@@ -41,14 +49,8 @@ export const VersionPropsTable = ({
     setItems(null);
     setIsMissing(false);
 
-    const loaderPath = `../generated/versions/${version}/props.json`;
-    if (!Object.prototype.hasOwnProperty.call(propsLoaders, loaderPath)) {
-      setIsMissing(true);
-      return;
-    }
-
-    const loaderCandidate = propsLoaders[loaderPath];
-    if (typeof loaderCandidate !== 'function') {
+    const loaderCandidate = versionPropsLoaders.get(version);
+    if (!loaderCandidate) {
       setIsMissing(true);
       return;
     }
