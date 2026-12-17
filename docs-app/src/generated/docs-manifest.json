@@ -1152,7 +1152,7 @@
               "id": "variant-skeleton",
               "title": "SKELETON",
               "code": "<Button variant={ButtonVariant.SKELETON}>Primary</Button>",
-              "description": ""
+              "description": "Скелетон кнопка для загрузки"
             }
           ]
         }
@@ -1656,7 +1656,7 @@
               "id": "inactivebuttonvariant-skeleton",
               "title": "SKELETON",
               "code": "<ButtonGroup inactiveButtonVariant={ButtonVariant.SKELETON} attached ariaLabel=\"Формат\">\n  <Button variant=\"outline\">День</Button>\n  <Button variant=\"outline\">Неделя</Button>\n</ButtonGroup>",
-              "description": ""
+              "description": "Скелетон кнопка для загрузки"
             }
           ]
         }
@@ -2709,7 +2709,7 @@
               "id": "variant-skeleton",
               "title": "SKELETON",
               "code": "<IconButton\n  aria-label=\"Избранное\"\n  variant={ButtonVariant.SKELETON}\n  icon={<Icon name=\"IconExHeart\" size={IconSize.MD} />}\n/>",
-              "description": ""
+              "description": "Скелетон кнопка для загрузки"
             }
           ]
         }
@@ -2826,12 +2826,12 @@
                     "value": "\"primary\""
                   },
                   {
-                    "label": "Outline",
-                    "value": "\"outline\""
-                  },
-                  {
                     "label": "Secondary",
                     "value": "\"secondary\""
+                  },
+                  {
+                    "label": "Outline",
+                    "value": "\"outline\""
                   }
                 ]
               },
@@ -3178,12 +3178,12 @@
                 "initial": "\"outline\"",
                 "options": [
                   {
-                    "label": "Filled",
-                    "value": "\"filled\""
-                  },
-                  {
                     "label": "Outline",
                     "value": "\"outline\""
+                  },
+                  {
+                    "label": "Filled",
+                    "value": "\"filled\""
                   }
                 ]
               },
@@ -5236,7 +5236,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<AvatarGroup\n  size={Size.XL}\n  maxVisible={3}\n  avatars={[\n    { userName: 'Анна Смирнова' },\n    { userName: 'Борис Петров' },\n    { userName: 'Вера Козлова' },\n    { userName: 'Глеб Морозов' },\n  ]}\n/>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -5807,7 +5807,7 @@
               "id": "variant-info",
               "title": "INFO",
               "code": "<Badge variant={BadgeVariant.INFO}>3</Badge>",
-              "description": ""
+              "description": "Информационный бейдж"
             }
           ]
         }
@@ -6752,7 +6752,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Carousel aria-label=\"SM\" size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -7618,7 +7618,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Chip size={Size.XL}>SM</Chip>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -7861,16 +7861,16 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Error",
-                    "value": "\"error\""
-                  },
-                  {
                     "label": "Loading",
                     "value": "\"loading\""
                   },
                   {
                     "label": "Ready",
                     "value": "\"ready\""
+                  },
+                  {
+                    "label": "Error",
+                    "value": "\"error\""
                   }
                 ]
               },
@@ -7881,16 +7881,16 @@
                 "initial": "\"end\"",
                 "options": [
                   {
-                    "label": "End",
-                    "value": "\"end\""
-                  },
-                  {
                     "label": "Center",
                     "value": "\"center\""
                   },
                   {
                     "label": "Start",
                     "value": "\"start\""
+                  },
+                  {
+                    "label": "End",
+                    "value": "\"end\""
                   },
                   {
                     "label": "Space between",
@@ -7905,12 +7905,12 @@
                 "initial": "\"overlay\"",
                 "options": [
                   {
-                    "label": "Skeleton",
-                    "value": "\"skeleton\""
-                  },
-                  {
                     "label": "Overlay",
                     "value": "\"overlay\""
+                  },
+                  {
+                    "label": "Skeleton",
+                    "value": "\"skeleton\""
                   }
                 ]
               },
@@ -8589,15 +8589,15 @@
               "description": ""
             },
             {
-              "id": "paginationtoolbaralign-right",
-              "title": "Right",
-              "code": "<DataGrid\n  paginationToolbarAlign={'right'}\n  tableId=\"employees-grid\"\n  columns={[\n    { field: 'name', headerName: 'Имя', sortable: true },\n    { field: 'role', headerName: 'Роль', sortable: true },\n    { field: 'status', headerName: 'Статус' },\n  ]}\n  rows={[\n    { id: 'u-1', name: 'Анна Иванова', role: 'Designer', status: 'Active' },\n    { id: 'u-2', name: 'Иван Петров', role: 'Frontend', status: 'Pending' },\n    { id: 'u-3', name: 'Мария Смирнова', role: 'QA', status: 'Active' },\n  ]}\n  totalRows={3}\n  size={Size.MD}\n/>",
-              "description": ""
-            },
-            {
               "id": "paginationtoolbaralign-center",
               "title": "Center",
               "code": "<DataGrid\n  paginationToolbarAlign={'center'}\n  tableId=\"employees-grid\"\n  columns={[\n    { field: 'name', headerName: 'Имя', sortable: true },\n    { field: 'role', headerName: 'Роль', sortable: true },\n    { field: 'status', headerName: 'Статус' },\n  ]}\n  rows={[\n    { id: 'u-1', name: 'Анна Иванова', role: 'Designer', status: 'Active' },\n    { id: 'u-2', name: 'Иван Петров', role: 'Frontend', status: 'Pending' },\n    { id: 'u-3', name: 'Мария Смирнова', role: 'QA', status: 'Active' },\n  ]}\n  totalRows={3}\n  size={Size.MD}\n/>",
+              "description": ""
+            },
+            {
+              "id": "paginationtoolbaralign-right",
+              "title": "Right",
+              "code": "<DataGrid\n  paginationToolbarAlign={'right'}\n  tableId=\"employees-grid\"\n  columns={[\n    { field: 'name', headerName: 'Имя', sortable: true },\n    { field: 'role', headerName: 'Роль', sortable: true },\n    { field: 'status', headerName: 'Статус' },\n  ]}\n  rows={[\n    { id: 'u-1', name: 'Анна Иванова', role: 'Designer', status: 'Active' },\n    { id: 'u-2', name: 'Иван Петров', role: 'Frontend', status: 'Pending' },\n    { id: 'u-3', name: 'Мария Смирнова', role: 'QA', status: 'Active' },\n  ]}\n  totalRows={3}\n  size={Size.MD}\n/>",
               "description": ""
             }
           ]
@@ -8742,7 +8742,7 @@
           },
           {
             "name": "selectedIds",
-            "type": "readonly string[] | ReadonlySet<string>",
+            "type": "ReadonlySet<string> | readonly string[]",
             "required": false,
             "defaultValue": "",
             "description": "Контролируемые выбранные id (`Set` или массив).",
@@ -8750,7 +8750,7 @@
           },
           {
             "name": "disabledIds",
-            "type": "readonly string[] | ReadonlySet<string>",
+            "type": "ReadonlySet<string> | readonly string[]",
             "required": false,
             "defaultValue": "",
             "description": "Строки без возможности выбора.",
@@ -8758,7 +8758,7 @@
           },
           {
             "name": "onRowSelectionChange",
-            "type": "(nextIds: string[], reason: \"row\" | \"clear\" | \"header\") => void",
+            "type": "(nextIds: string[], reason: \"row\" | \"header\" | \"clear\") => void",
             "required": false,
             "defaultValue": "",
             "description": "(nextIds, reason) — reason: `row` | `header` | `clear`.",
@@ -9110,7 +9110,7 @@
           },
           {
             "name": "expandedRowIds",
-            "type": "readonly string[] | ReadonlySet<string>",
+            "type": "ReadonlySet<string> | readonly string[]",
             "required": false,
             "defaultValue": "",
             "description": "Контролируемые раскрытые id.",
@@ -9318,7 +9318,7 @@
           },
           {
             "name": "headerToolbarAlign",
-            "type": "\"end\" | \"center\" | \"start\" | \"space-between\"",
+            "type": "\"center\" | \"start\" | \"end\" | \"space-between\"",
             "required": false,
             "defaultValue": "'end'",
             "description": "Горизонтальное выравнивание содержимого `headerToolbar`.",
@@ -10067,24 +10067,24 @@
                 "initial": "\"default\"",
                 "options": [
                   {
-                    "label": "Success",
-                    "value": "\"success\""
+                    "label": "Default",
+                    "value": "\"default\""
                   },
                   {
-                    "label": "Info",
-                    "value": "\"info\""
+                    "label": "Success",
+                    "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
                   },
                   {
-                    "label": "Default",
-                    "value": "\"default\""
-                  },
-                  {
                     "label": "Danger",
                     "value": "\"danger\""
+                  },
+                  {
+                    "label": "Info",
+                    "value": "\"info\""
                   }
                 ]
               },
@@ -10434,12 +10434,12 @@
                 "initial": "\"linear\"",
                 "options": [
                   {
-                    "label": "Circle",
-                    "value": "\"circle\""
-                  },
-                  {
                     "label": "Linear",
                     "value": "\"linear\""
+                  },
+                  {
+                    "label": "Circle",
+                    "value": "\"circle\""
                   },
                   {
                     "label": "Circle info",
@@ -10474,20 +10474,20 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Success",
-                    "value": "\"success\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
+                    "label": "Await",
+                    "value": "\"await\""
                   },
                   {
                     "label": "Loading",
                     "value": "\"loading\""
                   },
                   {
-                    "label": "Await",
-                    "value": "\"await\""
+                    "label": "Success",
+                    "value": "\"success\""
+                  },
+                  {
+                    "label": "Error",
+                    "value": "\"error\""
                   }
                 ]
               },
@@ -11277,7 +11277,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Progress value={50} label=\"XS\" size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -11305,6 +11305,12 @@
               "description": ""
             },
             {
+              "id": "status-await",
+              "title": "Await",
+              "code": "<Progress value={75} label=\"Градиент\" showGradient status={'await'} />",
+              "description": ""
+            },
+            {
               "id": "status-success",
               "title": "Success",
               "code": "<Progress value={75} label=\"Градиент\" showGradient status={'success'} />",
@@ -11314,12 +11320,6 @@
               "id": "status-error",
               "title": "Error",
               "code": "<Progress value={75} label=\"Градиент\" showGradient status={'error'} />",
-              "description": ""
-            },
-            {
-              "id": "status-await",
-              "title": "Await",
-              "code": "<Progress value={75} label=\"Градиент\" showGradient status={'await'} />",
               "description": ""
             }
           ]
@@ -11436,7 +11436,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"error\" | \"loading\" | \"await\"",
+            "type": "\"await\" | \"loading\" | \"success\" | \"error\"",
             "required": false,
             "defaultValue": "",
             "description": "Состояние прогресса; допустимые значения: `await` (ожидание), `loading` (загрузка), `success` (успех), `error` (ошибка)",
@@ -11452,7 +11452,7 @@
           },
           {
             "name": "onStatusChange",
-            "type": "(status: \"success\" | \"error\" | \"loading\" | \"await\") => void",
+            "type": "(status: \"await\" | \"loading\" | \"success\" | \"error\") => void",
             "required": false,
             "defaultValue": "",
             "description": "Колбек, вызываемый при изменении статуса",
@@ -12098,7 +12098,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Rating size={Size.XL} defaultValue={3} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -12246,7 +12246,7 @@
           },
           {
             "name": "colorScale",
-            "type": "\"default\" | string[] | RatingColorScale | \"traffic\"",
+            "type": "RatingColorScale | \"default\" | \"traffic\" | string[]",
             "required": false,
             "defaultValue": "",
             "description": "Цветовая шкала: `default`, `traffic` (по умолчанию для `bar`) или массив цветов",
@@ -12669,28 +12669,32 @@
                 "initial": "\"neutral\"",
                 "options": [
                   {
-                    "label": "Success",
-                    "value": "\"success\""
+                    "label": "Neutral",
+                    "value": "\"neutral\""
                   },
                   {
-                    "label": "Info",
-                    "value": "\"info\""
-                  },
-                  {
-                    "label": "Warning",
-                    "value": "\"warning\""
+                    "label": "Secondary",
+                    "value": "\"secondary\""
                   },
                   {
                     "label": "Primary",
                     "value": "\"primary\""
                   },
                   {
-                    "label": "Cyan",
-                    "value": "\"cyan\""
+                    "label": "Danger",
+                    "value": "\"danger\""
                   },
                   {
-                    "label": "Pink",
-                    "value": "\"pink\""
+                    "label": "Info",
+                    "value": "\"info\""
+                  },
+                  {
+                    "label": "Success",
+                    "value": "\"success\""
+                  },
+                  {
+                    "label": "Warning",
+                    "value": "\"warning\""
                   },
                   {
                     "label": "Purple",
@@ -12701,20 +12705,16 @@
                     "value": "\"teal\""
                   },
                   {
-                    "label": "Danger",
-                    "value": "\"danger\""
+                    "label": "Cyan",
+                    "value": "\"cyan\""
+                  },
+                  {
+                    "label": "Pink",
+                    "value": "\"pink\""
                   },
                   {
                     "label": "Custom",
                     "value": "\"custom\""
-                  },
-                  {
-                    "label": "Neutral",
-                    "value": "\"neutral\""
-                  },
-                  {
-                    "label": "Secondary",
-                    "value": "\"secondary\""
                   }
                 ]
               },
@@ -13224,15 +13224,9 @@
               "description": ""
             },
             {
-              "id": "colorvariant-cyan",
-              "title": "Cyan",
-              "code": "<Tag colorVariant={'cyan'}>neutral</Tag>",
-              "description": ""
-            },
-            {
-              "id": "colorvariant-pink",
-              "title": "Pink",
-              "code": "<Tag colorVariant={'pink'}>neutral</Tag>",
+              "id": "colorvariant-secondary",
+              "title": "Secondary",
+              "code": "<Tag colorVariant={'secondary'}>neutral</Tag>",
               "description": ""
             },
             {
@@ -13248,15 +13242,21 @@
               "description": ""
             },
             {
-              "id": "colorvariant-custom",
-              "title": "Custom",
-              "code": "<Tag colorVariant={'custom'}>neutral</Tag>",
+              "id": "colorvariant-cyan",
+              "title": "Cyan",
+              "code": "<Tag colorVariant={'cyan'}>neutral</Tag>",
               "description": ""
             },
             {
-              "id": "colorvariant-secondary",
-              "title": "Secondary",
-              "code": "<Tag colorVariant={'secondary'}>neutral</Tag>",
+              "id": "colorvariant-pink",
+              "title": "Pink",
+              "code": "<Tag colorVariant={'pink'}>neutral</Tag>",
+              "description": ""
+            },
+            {
+              "id": "colorvariant-custom",
+              "title": "Custom",
+              "code": "<Tag colorVariant={'custom'}>neutral</Tag>",
               "description": ""
             }
           ]
@@ -13267,15 +13267,15 @@
           "columns": 2,
           "items": [
             {
-              "id": "statusdisplay-marker",
-              "title": "Marker",
-              "code": "<Tag statusDisplay={'marker'}>Черновик</Tag>",
-              "description": ""
-            },
-            {
               "id": "statusdisplay-surface",
               "title": "Surface",
               "code": "<Tag statusDisplay={'surface'}>Черновик</Tag>",
+              "description": ""
+            },
+            {
+              "id": "statusdisplay-marker",
+              "title": "Marker",
+              "code": "<Tag statusDisplay={'marker'}>Черновик</Tag>",
               "description": ""
             }
           ]
@@ -16411,20 +16411,20 @@
                 "initial": "\"info\"",
                 "options": [
                   {
-                    "label": "Success",
-                    "value": "\"success\""
-                  },
-                  {
                     "label": "Info",
                     "value": "\"info\""
                   },
                   {
-                    "label": "Warning",
-                    "value": "\"warning\""
-                  },
-                  {
                     "label": "Danger",
                     "value": "\"danger\""
+                  },
+                  {
+                    "label": "Success",
+                    "value": "\"success\""
+                  },
+                  {
+                    "label": "Warning",
+                    "value": "\"warning\""
                   }
                 ]
               },
@@ -16627,16 +16627,16 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Button",
-                    "value": "\"button\""
-                  },
-                  {
                     "label": "Text",
-                    "value": "\"text\""
+                    "value": "SkeletonVariant.TEXT"
                   },
                   {
                     "label": "Avatar",
                     "value": "SkeletonVariant.AVATAR"
+                  },
+                  {
+                    "label": "Button",
+                    "value": "SkeletonVariant.BUTTON"
                   },
                   {
                     "label": "Custom",
@@ -16651,12 +16651,12 @@
                 "initial": "\"rect\"",
                 "options": [
                   {
-                    "label": "Circle",
-                    "value": "\"circle\""
-                  },
-                  {
                     "label": "Rect",
                     "value": "\"rect\""
+                  },
+                  {
+                    "label": "Circle",
+                    "value": "\"circle\""
                   }
                 ]
               },
@@ -16668,7 +16668,7 @@
                 "options": [
                   {
                     "label": "Row",
-                    "value": "\"row\""
+                    "value": "SkeletonGroupDirection.ROW"
                   },
                   {
                     "label": "Column",
@@ -16982,7 +16982,7 @@
           },
           {
             "name": "shape",
-            "type": "\"circle\" | \"rect\"",
+            "type": "\"rect\" | \"circle\"",
             "required": false,
             "defaultValue": "'rect'",
             "description": "Форма скелетона",
@@ -17030,7 +17030,7 @@
           },
           {
             "name": "direction",
-            "type": "\"row\" | SkeletonGroupDirection | \"column\"",
+            "type": "SkeletonGroupDirection | \"row\" | \"column\"",
             "required": false,
             "defaultValue": "SkeletonGroupDirection.COLUMN",
             "description": "Направление группы элементов",
@@ -17038,7 +17038,7 @@
           },
           {
             "name": "variant",
-            "type": "\"button\" | \"text\" | SkeletonVariant | \"avatar\" | \"custom\"",
+            "type": "SkeletonVariant | \"text\" | \"avatar\" | \"button\" | \"custom\"",
             "required": false,
             "defaultValue": "",
             "description": "Предустановленный вариант скелетона",
@@ -17241,19 +17241,15 @@
                 "prop": "variant",
                 "kind": "enum",
                 "label": "Вариант",
-                "initial": "__default__",
+                "initial": "SpinnerVariant.CIRCLE",
                 "options": [
                   {
-                    "label": "По умолчанию",
-                    "value": "__default__"
-                  },
-                  {
                     "label": "Circle",
-                    "value": "\"circle\""
+                    "value": "SpinnerVariant.CIRCLE"
                   },
                   {
                     "label": "Dots",
-                    "value": "\"dots\""
+                    "value": "SpinnerVariant.DOTS"
                   },
                   {
                     "label": "Bars",
@@ -17300,6 +17296,10 @@
                 "initial": "\"bottom\"",
                 "options": [
                   {
+                    "label": "Top",
+                    "value": "\"top\""
+                  },
+                  {
                     "label": "Bottom",
                     "value": "\"bottom\""
                   },
@@ -17310,10 +17310,6 @@
                   {
                     "label": "Right",
                     "value": "\"right\""
-                  },
-                  {
-                    "label": "Top",
-                    "value": "\"top\""
                   }
                 ]
               },
@@ -17588,7 +17584,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Spinner speed={0.5} size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -17637,7 +17633,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Spinner thickness={1} size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -17665,7 +17661,7 @@
           },
           {
             "name": "variant",
-            "type": "\"circle\" | \"dots\" | SpinnerVariant | \"bars\" | \"pulse\"",
+            "type": "SpinnerVariant | \"circle\" | \"dots\" | \"bars\" | \"pulse\"",
             "required": false,
             "defaultValue": "SpinnerVariant.CIRCLE",
             "description": "Визуальный вариант спиннера",
@@ -17697,7 +17693,7 @@
           },
           {
             "name": "labelPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
             "required": false,
             "defaultValue": "'bottom'",
             "description": "Позиция текста относительно спиннера",
@@ -19031,7 +19027,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Checkbox size={Size.XL} label=\"SM\" />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -19328,12 +19324,12 @@
                     "value": "\"success\""
                   },
                   {
-                    "label": "Warning",
-                    "value": "\"warning\""
-                  },
-                  {
                     "label": "Error",
                     "value": "\"error\""
+                  },
+                  {
+                    "label": "Warning",
+                    "value": "\"warning\""
                   }
                 ]
               },
@@ -19785,7 +19781,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<RadioButton size={Size.XL} label=\"SM\" />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -20005,7 +20001,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"success\" | \"error\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Визуальный статус обводки и палитры",
@@ -20348,7 +20344,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Switch size={Size.XL} label=\"SM\" />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -21119,16 +21115,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -22176,15 +22172,15 @@
               "description": ""
             },
             {
-              "id": "textalign-right",
-              "title": "Right",
-              "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        textAlign={'right'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
-              "description": ""
-            },
-            {
               "id": "textalign-center",
               "title": "Center",
               "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        textAlign={'center'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
+              "description": ""
+            },
+            {
+              "id": "textalign-right",
+              "title": "Right",
+              "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        textAlign={'right'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
               "description": ""
             }
           ]
@@ -22194,12 +22190,6 @@
           "title": "Варианты: precision",
           "columns": 3,
           "items": [
-            {
-              "id": "precision-monthyear",
-              "title": "MonthYear",
-              "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        precision={'monthYear'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
-              "description": ""
-            },
             {
               "id": "precision-day",
               "title": "Day",
@@ -22216,6 +22206,12 @@
               "id": "precision-year",
               "title": "Year",
               "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        precision={'year'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
+              "description": ""
+            },
+            {
+              "id": "precision-monthyear",
+              "title": "MonthYear",
+              "code": "() => {\n  const [value, setValue] = React.useState('2026-08-15');\n  const [changes, setChanges] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <DateInput\n        precision={'monthYear'}\n        label=\"Дата\"\n        value={value}\n        onChange={(next) => {\n          setChanges((count) => count + 1);\n          setValue(next && next.target ? next.target.value : next);\n        }}\n      />\n      <span style={{ fontSize: '13px', color: '#5b6779' }}>Изменений: {changes}</span>\n    </div>\n  );\n}",
               "description": ""
             },
             {
@@ -22349,7 +22345,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Статус компонента для изменения цвета бордера",
@@ -22476,54 +22472,6 @@
             "deprecated": false
           },
           {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Показывает успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Сообщение об ошибке",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Состояние skeleton",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "'left'",
-            "description": "Выравнивание текста; значения: `left`, `center`, `right`",
-            "deprecated": false
-          },
-          {
             "name": "readOnly",
             "type": "boolean",
             "required": false,
@@ -22548,11 +22496,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Сообщение об ошибке",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Показывает успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -22588,11 +22560,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "'left'",
+            "description": "Выравнивание текста; значения: `left`, `center`, `right`",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "false",
             "description": "Статус загрузки данных",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Состояние skeleton",
             "deprecated": false
           },
           {
@@ -22620,6 +22608,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -22629,7 +22625,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -22875,16 +22871,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -23274,7 +23270,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "",
@@ -23449,54 +23445,6 @@
             "deprecated": false
           },
           {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Показывает успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Сообщение об ошибке",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Состояние skeleton",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "'left'",
-            "description": "Выравнивание текста в поле",
-            "deprecated": false
-          },
-          {
             "name": "readOnly",
             "type": "boolean",
             "required": false,
@@ -23521,11 +23469,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Сообщение об ошибке",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Показывает успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -23561,11 +23533,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "'left'",
+            "description": "Выравнивание текста в поле",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "false",
             "description": "Статус загрузки данных",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Состояние skeleton",
             "deprecated": false
           },
           {
@@ -23593,6 +23581,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -23602,7 +23598,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -23702,16 +23698,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -23750,10 +23746,6 @@
                 "initial": "\"field\"",
                 "options": [
                   {
-                    "label": "Trigger",
-                    "value": "\"trigger\""
-                  },
-                  {
                     "label": "Field",
                     "value": "\"field\""
                   },
@@ -23764,6 +23756,10 @@
                   {
                     "label": "File",
                     "value": "\"file\""
+                  },
+                  {
+                    "label": "Trigger",
+                    "value": "\"trigger\""
                   }
                 ]
               },
@@ -23792,9 +23788,9 @@
                 "initial": false
               },
               {
-                "prop": "skeleton",
+                "prop": "autoWidth",
                 "kind": "boolean",
-                "label": "Скелетон",
+                "label": "Auto width",
                 "initial": false
               }
             ]
@@ -23965,7 +23961,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Явный статус обводки",
@@ -24068,46 +24064,6 @@
             "deprecated": false
           },
           {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Текст ошибки и статус обводки",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Скелетон",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "На всю ширину контейнера",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
             "name": "required",
             "type": "boolean",
             "required": false,
@@ -24124,11 +24080,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Текст ошибки и статус обводки",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст (скрывается при error/success)",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "На всю ширину контейнера",
             "deprecated": false
           },
           {
@@ -24172,11 +24152,27 @@
             "deprecated": false
           },
           {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Скелетон",
+            "deprecated": false
+          },
+          {
             "name": "extraText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Дополнительный текст, отображаемый ниже компонента",
+            "deprecated": false
+          },
+          {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
             "deprecated": false
           },
           {
@@ -24189,7 +24185,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -24289,16 +24285,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -24341,12 +24337,12 @@
                     "value": "\"left\""
                   },
                   {
-                    "label": "Right",
-                    "value": "\"right\""
-                  },
-                  {
                     "label": "Center",
                     "value": "\"center\""
+                  },
+                  {
+                    "label": "Right",
+                    "value": "\"right\""
                   }
                 ]
               },
@@ -25027,7 +25023,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Input label=\"SM\" size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -25056,12 +25052,6 @@
           "columns": 3,
           "items": [
             {
-              "id": "tooltipposition-bottom",
-              "title": "Bottom",
-              "code": "<Input\n  tooltipPosition={'bottom'}\n  label=\"Email\"\n  placeholder=\"name@example.com\"\n  fullWidth\n/>",
-              "description": ""
-            },
-            {
               "id": "tooltipposition-left",
               "title": "Left",
               "code": "<Input tooltipPosition={'left'} label=\"Email\" placeholder=\"name@example.com\" fullWidth />",
@@ -25077,6 +25067,12 @@
               "id": "tooltipposition-top",
               "title": "Top",
               "code": "<Input tooltipPosition={'top'} label=\"Email\" placeholder=\"name@example.com\" fullWidth />",
+              "description": ""
+            },
+            {
+              "id": "tooltipposition-bottom",
+              "title": "Bottom",
+              "code": "<Input\n  tooltipPosition={'bottom'}\n  label=\"Email\"\n  placeholder=\"name@example.com\"\n  fullWidth\n/>",
               "description": ""
             }
           ]
@@ -25137,7 +25133,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Цвет обводки по статусу (без текста ошибки; для текста используйте error/helperText)",
@@ -25297,7 +25293,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция Tooltip или Hint",
@@ -25410,16 +25406,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -25578,46 +25574,6 @@
         "exclude": [],
         "items": [
           {
-            "name": "prefix",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
-            "deprecated": false
-          },
-          {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Показывает успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Сообщение об ошибке",
-            "deprecated": false
-          },
-          {
-            "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
-            "required": false,
-            "defaultValue": "",
-            "description": "Статус компонента для изменения цвета бордера",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Состояние skeleton",
-            "deprecated": false
-          },
-          {
             "name": "size",
             "type": "Size",
             "required": false,
@@ -25626,51 +25582,19 @@
             "deprecated": false
           },
           {
-            "name": "variant",
-            "type": "TextInputVariant",
-            "required": false,
-            "defaultValue": "InputVariant.DEFAULT",
-            "description": "Вид рамки поля",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "leftIcon",
+            "name": "prefix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка слева",
+            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
-            "name": "rightIcon",
+            "name": "suffix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка справа",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "'left'",
-            "description": "Выравнивание текста в поле",
+            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
@@ -25690,11 +25614,35 @@
             "deprecated": false
           },
           {
-            "name": "suffix",
+            "name": "variant",
+            "type": "TextInputVariant",
+            "required": false,
+            "defaultValue": "InputVariant.DEFAULT",
+            "description": "Вид рамки поля",
+            "deprecated": false
+          },
+          {
+            "name": "leftIcon",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
+            "description": "Иконка слева",
+            "deprecated": false
+          },
+          {
+            "name": "rightIcon",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Иконка справа",
+            "deprecated": false
+          },
+          {
+            "name": "status",
+            "type": "\"error\" | \"success\" | \"warning\"",
+            "required": false,
+            "defaultValue": "",
+            "description": "Статус компонента для изменения цвета бордера",
             "deprecated": false
           },
           {
@@ -25706,11 +25654,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Сообщение об ошибке",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Показывает успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -25746,11 +25718,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "'left'",
+            "description": "Выравнивание текста в поле",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "false",
             "description": "Статус загрузки данных",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Состояние skeleton",
             "deprecated": false
           },
           {
@@ -25770,6 +25758,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -25779,7 +25775,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -25838,7 +25834,7 @@
             "type": "(values: string[]) => void",
             "required": false,
             "defaultValue": "",
-            "description": "",
+            "description": "Колбэк при любом изменении списка токенов.",
             "deprecated": false
           },
           {
@@ -25894,7 +25890,7 @@
             "type": "boolean",
             "required": false,
             "defaultValue": "",
-            "description": "",
+            "description": "Показывать крестик снятия на каждом токене (по умолчанию `true`, если поле не `readOnly` и не `disabled`).",
             "deprecated": false
           },
           {
@@ -25902,7 +25898,7 @@
             "type": "number",
             "required": false,
             "defaultValue": "",
-            "description": "",
+            "description": "Ограничение длины одного токена (`maxLength` у внутреннего поля).",
             "deprecated": false
           }
         ]
@@ -25960,16 +25956,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -26020,12 +26016,12 @@
                     "value": "\"left\""
                   },
                   {
-                    "label": "Right",
-                    "value": "\"right\""
-                  },
-                  {
                     "label": "Center",
                     "value": "\"center\""
+                  },
+                  {
+                    "label": "Right",
+                    "value": "\"right\""
                   }
                 ]
               },
@@ -26140,46 +26136,6 @@
         "exclude": [],
         "items": [
           {
-            "name": "prefix",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
-            "deprecated": false
-          },
-          {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Показывает успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Сообщение об ошибке",
-            "deprecated": false
-          },
-          {
-            "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
-            "required": false,
-            "defaultValue": "",
-            "description": "Статус компонента для изменения цвета бордера",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Состояние skeleton",
-            "deprecated": false
-          },
-          {
             "name": "size",
             "type": "Size",
             "required": false,
@@ -26188,51 +26144,19 @@
             "deprecated": false
           },
           {
-            "name": "variant",
-            "type": "TextInputVariant",
-            "required": false,
-            "defaultValue": "",
-            "description": "Вариант оформления: `default` или `clear` (селектор и дата — только в `Select` / `DateInput`)",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "leftIcon",
+            "name": "prefix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка слева",
+            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
-            "name": "rightIcon",
+            "name": "suffix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка справа",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "",
-            "description": "Выравнивание текста в поле",
+            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
@@ -26252,11 +26176,35 @@
             "deprecated": false
           },
           {
-            "name": "suffix",
+            "name": "variant",
+            "type": "TextInputVariant",
+            "required": false,
+            "defaultValue": "",
+            "description": "Вариант оформления: `default` или `clear` (селектор и дата — только в `Select` / `DateInput`)",
+            "deprecated": false
+          },
+          {
+            "name": "leftIcon",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
+            "description": "Иконка слева",
+            "deprecated": false
+          },
+          {
+            "name": "rightIcon",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Иконка справа",
+            "deprecated": false
+          },
+          {
+            "name": "status",
+            "type": "\"error\" | \"success\" | \"warning\"",
+            "required": false,
+            "defaultValue": "",
+            "description": "Статус компонента для изменения цвета бордера",
             "deprecated": false
           },
           {
@@ -26268,11 +26216,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Сообщение об ошибке",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Показывает успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -26308,11 +26280,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "",
+            "description": "Выравнивание текста в поле",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "",
             "description": "Статус загрузки данных",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Состояние skeleton",
             "deprecated": false
           },
           {
@@ -26340,6 +26328,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -26349,7 +26345,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -26449,16 +26445,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -26517,16 +26513,16 @@
                 "initial": "\"default\"",
                 "options": [
                   {
-                    "label": "Outlined",
-                    "value": "\"outlined\""
-                  },
-                  {
                     "label": "Default",
                     "value": "\"default\""
                   },
                   {
                     "label": "Elevated",
                     "value": "\"elevated\""
+                  },
+                  {
+                    "label": "Outlined",
+                    "value": "\"outlined\""
                   }
                 ]
               },
@@ -26959,7 +26955,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Select\n  size={Size.XL}\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"SM\"\n/>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -27013,15 +27009,15 @@
               "description": ""
             },
             {
-              "id": "textalign-right",
-              "title": "Right",
-              "code": "<Select\n  textAlign={'right'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
-              "description": ""
-            },
-            {
               "id": "textalign-center",
               "title": "Center",
               "code": "<Select\n  textAlign={'center'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
+              "description": ""
+            },
+            {
+              "id": "textalign-right",
+              "title": "Right",
+              "code": "<Select\n  textAlign={'right'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
               "description": ""
             }
           ]
@@ -27051,12 +27047,6 @@
           "columns": 3,
           "items": [
             {
-              "id": "tooltipposition-bottom",
-              "title": "Bottom",
-              "code": "<Select\n  tooltipPosition={'bottom'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
-              "description": ""
-            },
-            {
               "id": "tooltipposition-left",
               "title": "Left",
               "code": "<Select\n  tooltipPosition={'left'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
@@ -27072,6 +27062,12 @@
               "id": "tooltipposition-top",
               "title": "Top",
               "code": "<Select\n  tooltipPosition={'top'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
+              "description": ""
+            },
+            {
+              "id": "tooltipposition-bottom",
+              "title": "Bottom",
+              "code": "<Select\n  tooltipPosition={'bottom'}\n  label=\"Язык\"\n  options={[\n    { value: 'ru', label: 'Русский' },\n    { value: 'en', label: 'English' },\n  ]}\n  placeholder=\"Выберите язык\"\n/>",
               "description": ""
             }
           ]
@@ -27140,7 +27136,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Явный статус обводки: `error`, `success`, `warning` или не задан (тогда статус из `error` / `success`)",
@@ -27212,7 +27208,7 @@
           },
           {
             "name": "textAlign",
-            "type": "\"left\" | \"right\" | \"center\"",
+            "type": "\"left\" | \"center\" | \"right\"",
             "required": false,
             "defaultValue": "'left'",
             "description": "Выравнивание текста на триггере; значения: `left`, `center`, `right`",
@@ -27244,7 +27240,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки; значения: `top`, `bottom`, `left`, `right`",
@@ -27364,7 +27360,7 @@
           },
           {
             "name": "dropdownVariant",
-            "type": "\"outlined\" | \"default\" | \"elevated\"",
+            "type": "\"default\" | \"elevated\" | \"outlined\"",
             "required": false,
             "defaultValue": "'default'",
             "description": "Вариант оформления панели `Dropdown`; значения: `default`, `elevated`, `outlined`",
@@ -27656,16 +27652,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -27704,12 +27700,12 @@
                 "initial": "\"disable\"",
                 "options": [
                   {
-                    "label": "Hide",
-                    "value": "\"hide\""
-                  },
-                  {
                     "label": "Disable",
                     "value": "\"disable\""
+                  },
+                  {
+                    "label": "Hide",
+                    "value": "\"hide\""
                   }
                 ]
               },
@@ -28025,7 +28021,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Slider size={Size.XL} defaultValue={50} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -28229,7 +28225,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Акцент обводки и заливки: error | success | warning",
@@ -28398,16 +28394,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -28446,12 +28442,12 @@
                 "initial": "\"disable\"",
                 "options": [
                   {
-                    "label": "Hide",
-                    "value": "\"hide\""
-                  },
-                  {
                     "label": "Disable",
                     "value": "\"disable\""
+                  },
+                  {
+                    "label": "Hide",
+                    "value": "\"hide\""
                   }
                 ]
               },
@@ -29126,7 +29122,7 @@
               "id": "slidersize-xl",
               "title": "XL",
               "code": "<SliderInput\n  sliderSize={Size.XL}\n  label=\"Объём\"\n  defaultValue={42}\n  min={0}\n  max={100}\n  step={1}\n/>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -29137,54 +29133,6 @@
         "exclude": [],
         "items": [
           {
-            "name": "prefix",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
-            "deprecated": false
-          },
-          {
-            "name": "color",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Цвет активной полосы и бегунка (если нет error/success/status):\nпресет или CSS-цвет. Default: `info`.",
-            "deprecated": false
-          },
-          {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Успешное состояние (без текста ошибки).",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Текст ошибки; приоритет над `status` для цвета трека.",
-            "deprecated": false
-          },
-          {
-            "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
-            "required": false,
-            "defaultValue": "",
-            "description": "Акцент трека и обводки без текста ошибки/успеха.",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Шиммер вместо интерактивной части; `aria-busy` на контейнере.",
-            "deprecated": false
-          },
-          {
             "name": "size",
             "type": "Size",
             "required": false,
@@ -29193,67 +29141,19 @@
             "deprecated": false
           },
           {
-            "name": "variant",
-            "type": "TextInputVariant",
-            "required": false,
-            "defaultValue": "InputVariant.DEFAULT",
-            "description": "Вариант оболочки поля (`default` | `clear`).",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "leftIcon",
+            "name": "prefix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка слева",
+            "description": "Слот слева от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
-            "name": "rightIcon",
+            "name": "suffix",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Иконка справа",
-            "deprecated": false
-          },
-          {
-            "name": "name",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Скрытое поле формы (одиночный режим).",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "step",
-            "type": "number",
-            "required": false,
-            "defaultValue": "1",
-            "description": "",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "'left'",
-            "description": "Выравнивание текста в поле",
+            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
             "deprecated": false
           },
           {
@@ -29273,6 +29173,14 @@
             "deprecated": false
           },
           {
+            "name": "name",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Скрытое поле формы (одиночный режим).",
+            "deprecated": false
+          },
+          {
             "name": "readOnly",
             "type": "boolean",
             "required": false,
@@ -29289,11 +29197,51 @@
             "deprecated": false
           },
           {
-            "name": "suffix",
+            "name": "step",
+            "type": "number",
+            "required": false,
+            "defaultValue": "1",
+            "description": "",
+            "deprecated": false
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Цвет активной полосы и бегунка (если нет error/success/status):\nпресет или CSS-цвет. Default: `info`.",
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "type": "TextInputVariant",
+            "required": false,
+            "defaultValue": "InputVariant.DEFAULT",
+            "description": "Вариант оболочки поля (`default` | `clear`).",
+            "deprecated": false
+          },
+          {
+            "name": "leftIcon",
             "type": "ReactNode",
             "required": false,
             "defaultValue": "",
-            "description": "Слот справа от `<input>` внутри общей рамки (составное поле).",
+            "description": "Иконка слева",
+            "deprecated": false
+          },
+          {
+            "name": "rightIcon",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Иконка справа",
+            "deprecated": false
+          },
+          {
+            "name": "status",
+            "type": "\"error\" | \"success\" | \"warning\"",
+            "required": false,
+            "defaultValue": "",
+            "description": "Акцент трека и обводки без текста ошибки/успеха.",
             "deprecated": false
           },
           {
@@ -29305,11 +29253,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Текст ошибки; приоритет над `status` для цвета трека.",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Успешное состояние (без текста ошибки).",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -29345,11 +29317,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "'left'",
+            "description": "Выравнивание текста в поле",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "false",
             "description": "Спиннер в правой части рамки (как у Input).",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Шиммер вместо интерактивной части; `aria-busy` на контейнере.",
             "deprecated": false
           },
           {
@@ -29369,6 +29357,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -29378,7 +29374,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -29694,16 +29690,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -29742,12 +29738,12 @@
                     "value": "\"left\""
                   },
                   {
-                    "label": "Right",
-                    "value": "\"right\""
-                  },
-                  {
                     "label": "Center",
                     "value": "\"center\""
+                  },
+                  {
+                    "label": "Right",
+                    "value": "\"right\""
                   }
                 ]
               },
@@ -29757,10 +29753,6 @@
                 "label": "Tooltip position",
                 "initial": "\"top\"",
                 "options": [
-                  {
-                    "label": "Bottom",
-                    "value": "\"bottom\""
-                  },
                   {
                     "label": "Left",
                     "value": "\"left\""
@@ -29772,6 +29764,10 @@
                   {
                     "label": "Top",
                     "value": "\"top\""
+                  },
+                  {
+                    "label": "Bottom",
+                    "value": "\"bottom\""
                   }
                 ]
               },
@@ -30265,7 +30261,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция Tooltip или Hint",
@@ -30297,7 +30293,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Явный статус обводки: `error`, `success`, `warning` или не задан (имеет приоритет над выводом из пропов `error` / `success`)",
@@ -30442,16 +30438,16 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Error",
+                    "value": "\"error\""
+                  },
+                  {
                     "label": "Success",
                     "value": "\"success\""
                   },
                   {
                     "label": "Warning",
                     "value": "\"warning\""
-                  },
-                  {
-                    "label": "Error",
-                    "value": "\"error\""
                   }
                 ]
               },
@@ -30514,12 +30510,12 @@
                     "value": "\"left\""
                   },
                   {
-                    "label": "Right",
-                    "value": "\"right\""
-                  },
-                  {
                     "label": "Center",
                     "value": "\"center\""
+                  },
+                  {
+                    "label": "Right",
+                    "value": "\"right\""
                   }
                 ]
               },
@@ -31547,7 +31543,7 @@
           },
           {
             "name": "status",
-            "type": "\"success\" | \"warning\" | \"error\"",
+            "type": "\"error\" | \"success\" | \"warning\"",
             "required": false,
             "defaultValue": "",
             "description": "Статус компонента для изменения цвета бордера",
@@ -31674,54 +31670,6 @@
             "deprecated": false
           },
           {
-            "name": "success",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "",
-            "description": "Показывает успешное состояние",
-            "deprecated": false
-          },
-          {
-            "name": "error",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "Сообщение об ошибке",
-            "deprecated": false
-          },
-          {
-            "name": "skeleton",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Состояние skeleton",
-            "deprecated": false
-          },
-          {
-            "name": "fullWidth",
-            "type": "boolean",
-            "required": false,
-            "defaultValue": "false",
-            "description": "Растягивает поле на всю ширину",
-            "deprecated": false
-          },
-          {
-            "name": "tooltip",
-            "type": "ReactNode",
-            "required": false,
-            "defaultValue": "",
-            "description": "Подсказка, отображаемая при наведении на инпут",
-            "deprecated": false
-          },
-          {
-            "name": "textAlign",
-            "type": "TextAlign",
-            "required": false,
-            "defaultValue": "'left'",
-            "description": "Выравнивание текста; значения: `left`, `center`, `right`",
-            "deprecated": false
-          },
-          {
             "name": "readOnly",
             "type": "boolean",
             "required": false,
@@ -31746,11 +31694,35 @@
             "deprecated": false
           },
           {
+            "name": "error",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "Сообщение об ошибке",
+            "deprecated": false
+          },
+          {
+            "name": "success",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "",
+            "description": "Показывает успешное состояние",
+            "deprecated": false
+          },
+          {
             "name": "helperText",
             "type": "string",
             "required": false,
             "defaultValue": "",
             "description": "Вспомогательный текст",
+            "deprecated": false
+          },
+          {
+            "name": "fullWidth",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Растягивает поле на всю ширину",
             "deprecated": false
           },
           {
@@ -31786,11 +31758,27 @@
             "deprecated": false
           },
           {
+            "name": "textAlign",
+            "type": "TextAlign",
+            "required": false,
+            "defaultValue": "'left'",
+            "description": "Выравнивание текста; значения: `left`, `center`, `right`",
+            "deprecated": false
+          },
+          {
             "name": "isLoading",
             "type": "boolean",
             "required": false,
             "defaultValue": "false",
             "description": "Статус загрузки данных",
+            "deprecated": false
+          },
+          {
+            "name": "skeleton",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false",
+            "description": "Состояние skeleton",
             "deprecated": false
           },
           {
@@ -31818,6 +31806,14 @@
             "deprecated": false
           },
           {
+            "name": "tooltip",
+            "type": "ReactNode",
+            "required": false,
+            "defaultValue": "",
+            "description": "Подсказка, отображаемая при наведении на инпут",
+            "deprecated": false
+          },
+          {
             "name": "tooltipType",
             "type": "\"tooltip\" | \"hint\"",
             "required": false,
@@ -31827,7 +31823,7 @@
           },
           {
             "name": "tooltipPosition",
-            "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
             "required": false,
             "defaultValue": "'top'",
             "description": "Позиция подсказки (по умолчанию top)",
@@ -32424,6 +32420,10 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Start",
+                    "value": "\"start\""
+                  },
+                  {
                     "label": "End",
                     "value": "\"end\""
                   },
@@ -32438,10 +32438,6 @@
                   {
                     "label": "Baseline",
                     "value": "\"baseline\""
-                  },
-                  {
-                    "label": "Start",
-                    "value": "\"start\""
                   }
                 ]
               },
@@ -32456,6 +32452,10 @@
                     "value": "__default__"
                   },
                   {
+                    "label": "Start",
+                    "value": "\"start\""
+                  },
+                  {
                     "label": "End",
                     "value": "\"end\""
                   },
@@ -32466,10 +32466,6 @@
                   {
                     "label": "Stretch",
                     "value": "\"stretch\""
-                  },
-                  {
-                    "label": "Start",
-                    "value": "\"start\""
                   },
                   {
                     "label": "Space around",
@@ -32831,7 +32827,7 @@
           },
           {
             "name": "justifyContent",
-            "type": "\"end\" | \"center\" | \"stretch\" | \"start\" | \"space-around\" | \"space-between\" | \"space-evenly\"",
+            "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"space-around\" | \"space-between\" | \"space-evenly\"",
             "required": false,
             "defaultValue": "",
             "description": "Выравнивание по горизонтали",
@@ -32839,7 +32835,7 @@
           },
           {
             "name": "alignItems",
-            "type": "\"end\" | \"center\" | \"stretch\" | \"baseline\" | \"start\"",
+            "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"baseline\"",
             "required": false,
             "defaultValue": "",
             "description": "Выравнивание по вертикали",
@@ -32971,12 +32967,12 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Content",
-                    "value": "\"content\""
-                  },
-                  {
                     "label": "Page",
                     "value": "\"page\""
+                  },
+                  {
+                    "label": "Content",
+                    "value": "\"content\""
                   }
                 ]
               },
@@ -33544,7 +33540,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Breadcrumb\n  size={Size.XL}\n  items={[\n    { label: 'Главная', href: '/' },\n    { label: 'Каталог', href: '/catalog' },\n    { label: 'Текущая страница' },\n  ]}\n/>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -33636,16 +33632,16 @@
                 "initial": "\"default\"",
                 "options": [
                   {
-                    "label": "Outlined",
-                    "value": "\"outlined\""
-                  },
-                  {
                     "label": "Default",
                     "value": "\"default\""
                   },
                   {
                     "label": "Elevated",
                     "value": "\"elevated\""
+                  },
+                  {
+                    "label": "Outlined",
+                    "value": "\"outlined\""
                   }
                 ]
               },
@@ -34440,7 +34436,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Dropdown\n  inline\n  size={Size.XL}\n  buttonProps={{ variant: ButtonVariant.OUTLINE, children: 'SM' }}\n  items={[\n    { label: 'Первый пункт', value: '1' },\n    { label: 'Второй пункт', value: '2' },\n  ]}\n/>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         },
@@ -34673,7 +34669,7 @@
           },
           {
             "name": "variant",
-            "type": "\"outlined\" | \"default\" | \"elevated\"",
+            "type": "\"default\" | \"elevated\" | \"outlined\"",
             "required": false,
             "defaultValue": "default",
             "description": "Вариант визуального оформления контейнера: `default` (базовый), `elevated` (усиленная тень) или `outlined` (обводка).",
@@ -35033,7 +35029,7 @@
           },
           {
             "name": "treeDefaultExpanded",
-            "type": "string[] | \"expanded\" | \"collapsed\"",
+            "type": "\"expanded\" | \"collapsed\" | string[]",
             "required": false,
             "defaultValue": "'expanded'",
             "description": "Начальное раскрытие веток с дочерними элементами: все развёрнуты (по умолчанию), все свёрнуты или явный список ключей веток",
@@ -35106,16 +35102,16 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Outlined",
-                    "value": "\"outlined\""
-                  },
-                  {
                     "label": "Default",
                     "value": "\"default\""
                   },
                   {
                     "label": "Elevated",
                     "value": "\"elevated\""
+                  },
+                  {
+                    "label": "Outlined",
+                    "value": "\"outlined\""
                   }
                 ]
               },
@@ -35427,46 +35423,6 @@
             "deprecated": false
           },
           {
-            "name": "className",
-            "type": "string",
-            "required": false,
-            "defaultValue": "",
-            "description": "CSS класс для стилизации",
-            "deprecated": false
-          },
-          {
-            "name": "onFocus",
-            "type": "FocusEventHandler<HTMLDivElement>",
-            "required": false,
-            "defaultValue": "",
-            "description": "Фокус внутри корня выпадашки (триггер или портал с меню; `currentTarget` — элемент с обработчиком)",
-            "deprecated": false
-          },
-          {
-            "name": "onBlur",
-            "type": "FocusEventHandler<HTMLDivElement>",
-            "required": false,
-            "defaultValue": "",
-            "description": "Потеря фокуса внутри корня / панели меню",
-            "deprecated": false
-          },
-          {
-            "name": "onSelect",
-            "type": "(value?: DropdownMenuItemValue, event?: MouseEvent<HTMLElement, MouseEvent>) => void",
-            "required": false,
-            "defaultValue": "",
-            "description": "Колбэк, вызываемый при выборе пункта меню",
-            "deprecated": false
-          },
-          {
-            "name": "value",
-            "type": "DropdownMenuItemValue | DropdownMenuItemValue[]",
-            "required": false,
-            "defaultValue": "",
-            "description": "Значение выбранного элемента. В режиме single selection - одно значение, в режиме multiSelection - массив значений. Сравнивается с `value` каждого элемента меню для определения выбранного состояния",
-            "deprecated": false
-          },
-          {
             "name": "buttonProps",
             "type": "Partial<ButtonProps>",
             "required": false,
@@ -35504,6 +35460,14 @@
             "required": false,
             "defaultValue": "false",
             "description": "Открывать меню по умолчанию при монтировании компонента",
+            "deprecated": false
+          },
+          {
+            "name": "value",
+            "type": "DropdownMenuItemValue | DropdownMenuItemValue[]",
+            "required": false,
+            "defaultValue": "",
+            "description": "Значение выбранного элемента. В режиме single selection - одно значение, в режиме multiSelection - массив значений. Сравнивается с `value` каждого элемента меню для определения выбранного состояния",
             "deprecated": false
           },
           {
@@ -35588,7 +35552,7 @@
           },
           {
             "name": "variant",
-            "type": "\"outlined\" | \"default\" | \"elevated\"",
+            "type": "\"default\" | \"elevated\" | \"outlined\"",
             "required": false,
             "defaultValue": "",
             "description": "Вариант dropdown (`default` | `elevated` | `outlined`)",
@@ -35635,6 +35599,14 @@
             "deprecated": false
           },
           {
+            "name": "onSelect",
+            "type": "(value?: DropdownMenuItemValue, event?: MouseEvent<HTMLElement, MouseEvent>) => void",
+            "required": false,
+            "defaultValue": "",
+            "description": "Колбэк, вызываемый при выборе пункта меню",
+            "deprecated": false
+          },
+          {
             "name": "onActivateItem",
             "type": "(value?: DropdownMenuItemValue) => void",
             "required": false,
@@ -35664,6 +35636,22 @@
             "required": false,
             "defaultValue": "",
             "description": "Обработчик клика вне компонента и его детей. Вызывается при клике вне триггера и меню",
+            "deprecated": false
+          },
+          {
+            "name": "onFocus",
+            "type": "FocusEventHandler<HTMLDivElement>",
+            "required": false,
+            "defaultValue": "",
+            "description": "Фокус внутри корня выпадашки (триггер или портал с меню; `currentTarget` — элемент с обработчиком)",
+            "deprecated": false
+          },
+          {
+            "name": "onBlur",
+            "type": "FocusEventHandler<HTMLDivElement>",
+            "required": false,
+            "defaultValue": "",
+            "description": "Потеря фокуса внутри корня / панели меню",
             "deprecated": false
           },
           {
@@ -35916,7 +35904,7 @@
           },
           {
             "name": "treeDefaultExpanded",
-            "type": "string[] | \"expanded\" | \"collapsed\"",
+            "type": "\"expanded\" | \"collapsed\" | string[]",
             "required": false,
             "defaultValue": "",
             "description": "Начальное раскрытие веток с дочерними элементами: все развёрнуты (по умолчанию), все свёрнуты или явный список ключей веток",
@@ -35944,6 +35932,14 @@
             "required": false,
             "defaultValue": "",
             "description": "Полный узел дерева по `value` (например, селект: полные `nestedItems` при отфильтрованном меню).\nНужен для чекбокса родителя и каскада; без него используются только `nestedItems` из пропсов пункта.",
+            "deprecated": false
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "required": false,
+            "defaultValue": "",
+            "description": "CSS класс для стилизации",
             "deprecated": false
           }
         ]
@@ -36341,12 +36337,12 @@
                 "initial": "LinkMode.TEXT",
                 "options": [
                   {
-                    "label": "Button",
-                    "value": "\"button\""
-                  },
-                  {
                     "label": "Text",
                     "value": "LinkMode.TEXT"
+                  },
+                  {
+                    "label": "Button",
+                    "value": "LinkMode.BUTTON"
                   }
                 ]
               }
@@ -36445,7 +36441,7 @@
         "items": [
           {
             "name": "mode",
-            "type": "\"button\" | LinkMode | \"text\"",
+            "type": "LinkMode | \"text\" | \"button\"",
             "required": false,
             "defaultValue": "",
             "description": "Текстовая ссылка или вид кнопки",
@@ -38591,12 +38587,12 @@
                     "value": "__default__"
                   },
                   {
-                    "label": "Dark",
-                    "value": "\"dark\""
-                  },
-                  {
                     "label": "Light",
                     "value": "\"light\""
+                  },
+                  {
+                    "label": "Dark",
+                    "value": "\"dark\""
                   }
                 ]
               },
@@ -40056,7 +40052,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Card size={Size.XL}>SM</Card>",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -40491,7 +40487,7 @@
               "id": "size-xl",
               "title": "XL",
               "code": "<Divider size={Size.XL} />",
-              "description": ""
+              "description": "Extra Large - очень большой размер"
             }
           ]
         }
@@ -40568,10 +40564,6 @@
                 "initial": "\"right\"",
                 "options": [
                   {
-                    "label": "Bottom",
-                    "value": "\"bottom\""
-                  },
-                  {
                     "label": "Left",
                     "value": "\"left\""
                   },
@@ -40582,6 +40574,10 @@
                   {
                     "label": "Top",
                     "value": "\"top\""
+                  },
+                  {
+                    "label": "Bottom",
+                    "value": "\"bottom\""
                   }
                 ]
               },
@@ -40766,15 +40762,15 @@
               "description": ""
             },
             {
-              "id": "placement-bottom",
-              "title": "Bottom",
-              "code": "() => {\n  const [isOpen, setIsOpen] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <Button variant={ButtonVariant.PRIMARY} onClick={() => setIsOpen(true)}>\n        Открыть\n      </Button>\n      <Drawer\n        isOpen={isOpen}\n        onClose={() => setIsOpen(false)}\n        placement={'bottom'}\n        title=\"Left\"\n      />\n    </div>\n  );\n}",
-              "description": ""
-            },
-            {
               "id": "placement-top",
               "title": "Top",
               "code": "() => {\n  const [isOpen, setIsOpen] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <Button variant={ButtonVariant.PRIMARY} onClick={() => setIsOpen(true)}>\n        Открыть\n      </Button>\n      <Drawer\n        isOpen={isOpen}\n        onClose={() => setIsOpen(false)}\n        placement={'top'}\n        title=\"Left\"\n      />\n    </div>\n  );\n}",
+              "description": ""
+            },
+            {
+              "id": "placement-bottom",
+              "title": "Bottom",
+              "code": "() => {\n  const [isOpen, setIsOpen] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: 'flex',\n        flexDirection: 'column',\n        gap: '12px',\n        alignItems: 'flex-start',\n      }}\n    >\n      <Button variant={ButtonVariant.PRIMARY} onClick={() => setIsOpen(true)}>\n        Открыть\n      </Button>\n      <Drawer\n        isOpen={isOpen}\n        onClose={() => setIsOpen(false)}\n        placement={'bottom'}\n        title=\"Left\"\n      />\n    </div>\n  );\n}",
               "description": ""
             }
           ]
@@ -41040,20 +41036,20 @@
                 "initial": "\"default\"",
                 "options": [
                   {
-                    "label": "Success",
-                    "value": "\"success\""
-                  },
-                  {
-                    "label": "Info",
-                    "value": "\"info\""
-                  },
-                  {
                     "label": "Default",
                     "value": "\"default\""
                   },
                   {
                     "label": "Danger",
                     "value": "\"danger\""
+                  },
+                  {
+                    "label": "Success",
+                    "value": "\"success\""
+                  },
+                  {
+                    "label": "Info",
+                    "value": "\"info\""
                   }
                 ]
               },
@@ -41739,7 +41735,7 @@
           },
           {
             "name": "modalVariant",
-            "type": "\"success\" | \"info\" | \"default\" | \"danger\"",
+            "type": "\"default\" | \"danger\" | \"success\" | \"info\"",
             "required": false,
             "defaultValue": "'default'",
             "description": "Статус: цветная иконка слева с подсветкой (danger / success / info); заголовок нейтральный",
@@ -41872,16 +41868,16 @@
                 "initial": "\"default\"",
                 "options": [
                   {
-                    "label": "Outlined",
-                    "value": "\"outlined\""
-                  },
-                  {
                     "label": "Default",
                     "value": "\"default\""
                   },
                   {
                     "label": "Elevated",
                     "value": "\"elevated\""
+                  },
+                  {
+                    "label": "Outlined",
+                    "value": "\"outlined\""
                   }
                 ]
               },
@@ -42307,10 +42303,6 @@
                 "initial": "\"bottom\"",
                 "options": [
                   {
-                    "label": "Bottom",
-                    "value": "\"bottom\""
-                  },
-                  {
                     "label": "Left",
                     "value": "\"left\""
                   },
@@ -42321,6 +42313,10 @@
                   {
                     "label": "Top",
                     "value": "\"top\""
+                  },
+                  {
+                    "label": "Bottom",
+                    "value": "\"bottom\""
                   }
                 ]
               },

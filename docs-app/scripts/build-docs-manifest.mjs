@@ -29,7 +29,7 @@ const STORYBOOK_REGISTRY_FILE = path.resolve(
   DOCS_APP_ROOT,
   'src/generated/storybook-registry.ts',
 );
-const CACHE_VERSION = 36;
+const CACHE_VERSION = 38;
 
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
@@ -674,6 +674,7 @@ const extractComponentPropsFromSource = (componentFilePath, componentName) => {
       defaultValues,
       isOwnKitPropSymbol,
       optionsByProp,
+      createDistDescriptionFallback(componentFilePath),
     ),
     optionsByProp,
   };
@@ -812,10 +813,11 @@ const extractComponentPropsFromDist = (componentName, componentFilePath = null) 
 };
 
 const resolvePropsSourceMode = () => {
-  if (process.env.DOCS_MANIFEST_PROPS_SOURCE === 'src') return 'src';
   if (process.env.DOCS_MANIFEST_PROPS_SOURCE === 'dist') return 'dist';
-  if (process.env.DOCS_MANIFEST_DEV === '1') return 'src';
-  return fs.existsSync(DIST_TYPES_FILE) ? 'dist' : 'src';
+  // Исходники — единственный стабильный источник: `dist` появляется только
+  // после локальной сборки, а его декларации дают другие описания, дефолты и
+  // порядок вариантов, чем генерация из `src` в CI.
+  return 'src';
 };
 
 const buildPropsPayload = (propsNode, docsFilePath, sourceFile, componentName) => {
@@ -850,7 +852,10 @@ const buildPropsPayload = (propsNode, docsFilePath, sourceFile, componentName) =
     }
   } else if (componentFilePath) {
     const sourceResult = extractComponentPropsFromSource(componentFilePath, componentName);
-    auto = sourceResult.items;
+    auto = sourceResult.items.map((item) => ({
+      ...item,
+      defaultValue: item.defaultValue || sourceDefaults.get(item.name) || '',
+    }));
     optionsByProp = new Map(sourceResult.optionsByProp);
   }
 
@@ -1555,6 +1560,7 @@ const getDocsFileCacheKey = (filePath, content) => {
   }
 
   parts.push(...getStorybookCacheKeyParts(filePath));
+  parts.push(resolvePropsSourceMode());
 
   return hashText(parts.join('\n'));
 };
