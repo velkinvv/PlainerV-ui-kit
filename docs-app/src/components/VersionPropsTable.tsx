@@ -41,14 +41,20 @@ export const VersionPropsTable = ({
     setItems(null);
     setIsMissing(false);
 
-    const loader = propsLoaders[`../generated/versions/${version}/props.json`];
-    if (!loader) {
+    const loaderPath = `../generated/versions/${version}/props.json`;
+    if (!Object.prototype.hasOwnProperty.call(propsLoaders, loaderPath)) {
+      setIsMissing(true);
+      return;
+    }
+
+    const loaderCandidate = propsLoaders[loaderPath];
+    if (typeof loaderCandidate !== 'function') {
       setIsMissing(true);
       return;
     }
 
     let isCancelled = false;
-    loader()
+    loaderCandidate()
       .then((module) => {
         if (isCancelled) return;
         const versionItems = module.default?.components?.[componentSlug]?.items ?? [];
