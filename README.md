@@ -7,9 +7,9 @@
 
 Современная библиотека UI компонентов с поддержкой темизации и TypeScript.
 
-**Текущая версия:** `0.3.4` · ветка [`v_0.3.4`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4) · React 18+/19 · styled-components 6.x
+**Текущая версия:** `0.3.5` · ветка [`v_0.3.5`](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.5) · React 18+/19 · styled-components 6.x
 
-**Документация:** [plainerv.ru](https://plainerv.ru) — собирается из `web/docs-app` (SSG, пререндер каждого маршрута) и публикуется workflow `docs-deploy` при push в `main` — см. раздел [«Деплой документации»](#-деплой-документации).
+**Документация:** [plainerv.ru](https://plainerv.ru)
 
 ## 🚀 Возможности
 
@@ -39,7 +39,7 @@
 ```bash
 npm i @velkinvv/plainerv react react-dom styled-components framer-motion
 # или конкретная версия кита:
-npm i @velkinvv/plainerv@0.3.4 react react-dom styled-components framer-motion
+npm i @velkinvv/plainerv@0.3.5 react react-dom styled-components framer-motion
 ```
 
 | Пакет | Диапазон (peer) |
@@ -149,7 +149,7 @@ import '@velkinvv/plainerv/styles';
 - **ThemeMode** — id темы (`ThemeMode.light`, `appThemes.themeMode.ocean`);
 - **ThemeColorScheme** — палитра токенов (`LIGHT` / `DARK`), поле `theme.mode` в styled-components.
 
-Подробнее: [документация Theming](https://plainerv.ru/docs/ru/web/v_0.3.4/guides/theming) (на сайте: **Web → v0.3.4 → Theming**).
+Подробнее: [документация Theming](https://plainerv.ru/docs/ru/web/v_0.3.5/guides/theming) (на сайте: **Web → v0.3.5 → Theming**).
 
 ### Базовое подключение
 
@@ -219,7 +219,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ## 🎯 Компоненты
 
-**Полный перечень публичных экспортов** — в [документации](https://plainerv.ru/docs/ru/web/v_0.3.4) (на сайте: **Web → v0.3.4**). Ниже — краткая группировка.
+**Полный перечень публичных экспортов** — в [документации](https://plainerv.ru/docs/ru/web/v_0.3.5) (на сайте: **Web → v0.3.5**). Ниже — краткая группировка.
 
 ### Кнопки и ссылки
 
@@ -230,7 +230,7 @@ const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
 
 ### Ввод и формы
 
-- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://plainerv.ru/docs/ru/web/v_0.3.4/components/sliderinput), Storybook **UI Kit → Inputs → SliderInput**.
+- **Input**, **TextArea**, **FileInput**, **Select**, **MultiInput**, **SliderInput** — поля (`Form`-совместимые). **SliderInput**: число + встроенный слайдер в рамке **Input**; проп **`range`** — диапазон «от / до» (пара чисел, два поля и два бегунка, как у **DateInput**). Типы **`SliderInputSingleProps`**, **`SliderInputRangeProps`**. Подробнее — [документация SliderInput](https://plainerv.ru/docs/ru/web/v_0.3.5/components/sliderinput), Storybook **UI Kit → Inputs → SliderInput**.
 - **Form**, **HiddenUsernameField**.
 - **Checkbox**, **CheckboxGroup**, **Switch**, **RadioButton**, **RadioButtonGroup**.
 - **DateInput** (`precision`: день / месяц / год / неделя), **TimeInput**.
@@ -472,7 +472,7 @@ npm run storybook
    - `DOCS_DEPLOY_KNOWN_HOSTS` — вывод `ssh-keyscan -H <хост>`.
 3. **Variables** (Settings → Secrets and variables → Actions → Variables):
    - `DOCS_SITE_URL` — домен без `/docs`: `https://plainerv.ru` (обязателен: без него не соберутся canonical, hreflang и sitemap);
-   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`: `https://plainerv.ru/docs/ru/web/v_0.3.4/components/button/`;
+   - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`: `https://plainerv.ru/docs/ru/web/v_0.3.5/components/button/`;
    - `DOCS_DEPLOY_PORT` — порт SSH, по умолчанию `22`.
 4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt. Опубликованные порты у контейнера не нужны: NPM ходит на него по внутренней сети `plainerv-network`.
 
@@ -631,6 +631,18 @@ npm run analyze
 - **CJS формат**: ~XXX KB (gzipped: ~XXX KB)
 
 *Размеры будут обновлены после первой сборки*
+
+## 📋 Что нового в 0.3.5
+
+- Подготовка релиза **0.3.5** (ветка `v_0.3.5`).
+- **Button / IconButton / FloatButton:** нажатие больше не увеличивает кнопку — она слегка проседает и затемняется.
+- **ButtonGroup:** проп `size` передаётся дочерним кнопкам, если у них не задан свой `size`.
+- **Select:** выпадающий список учитывает отступы темы — короткие значения («Sm», «Md») не переносятся.
+- **Glass-темы:** у выпадающих панелей (Select, Dropdown, Popover, Menu, Calendar и др.) плотный фон, пункты читаемы.
+- **NavigationMenu:** исправлено появление бейджа (анимация не оставляла его полупрозрачным).
+- Документация **v0.3.5** на сайте [plainerv.ru](https://plainerv.ru).
+
+Подробности — в [CHANGELOG.md](CHANGELOG.md).
 
 ## 📋 Что нового в 0.3.4
 
@@ -814,6 +826,7 @@ MIT License - см. [LICENSE](LICENSE) для деталей.
 
 - [Документация](https://plainerv.ru)
 - [Репозиторий](https://github.com/velkinvv/PlainerV-ui-kit)
+- [Ветка v0.3.5](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.5)
 - [Ветка v0.3.4](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.4)
 - [Ветка v0.3.3](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.3)
 - [Ветка v0.3.2](https://github.com/velkinvv/PlainerV-ui-kit/tree/v_0.3.2)

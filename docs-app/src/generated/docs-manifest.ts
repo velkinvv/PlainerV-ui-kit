@@ -1,5 +1,5 @@
 export const docsManifest = {
-  "version": "0.3.4",
+  "version": "0.3.5",
   "groups": [
     {
       "id": "buttons",

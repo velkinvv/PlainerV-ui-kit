@@ -691,6 +691,46 @@
       "untranslated": false
     },
     {
+      "locale": "en",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "readme",
+      "title": "README",
+      "description": "Web (v0.3.5) — синхронизировано из README.md",
+      "order": 0,
+      "untranslated": true
+    },
+    {
+      "locale": "en",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "changelog",
+      "title": "CHANGELOG",
+      "description": "Web (v0.3.5) — синхронизировано из CHANGELOG.md",
+      "order": 1,
+      "untranslated": true
+    },
+    {
+      "locale": "en",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "theming",
+      "title": "Theming",
+      "description": "Theme catalog, ThemeVariant, ThemeColorScheme, mergeTheme and ThemeProvider in v0.3.5",
+      "order": 2,
+      "untranslated": false
+    },
+    {
+      "locale": "en",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "hooks",
+      "title": "Hooks",
+      "description": "Public kit hooks — media queries, events, storage, notifications, theme and navigation (v0.3.5)",
+      "order": 3,
+      "untranslated": false
+    },
+    {
       "locale": "ru",
       "platform": "web",
       "version": "v1",
@@ -6277,6 +6317,46 @@
       "slug": "hooks",
       "title": "Hooks",
       "description": "Публичные хуки кита — медиа-запросы, события, хранилище, уведомления, тема и навигация (v0.3.4)",
+      "order": 3,
+      "untranslated": false
+    },
+    {
+      "locale": "ru",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "readme",
+      "title": "README",
+      "description": "Web (v0.3.5) — синхронизировано из README.md",
+      "order": 0,
+      "untranslated": false
+    },
+    {
+      "locale": "ru",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "changelog",
+      "title": "CHANGELOG",
+      "description": "Web (v0.3.5) — синхронизировано из CHANGELOG.md",
+      "order": 1,
+      "untranslated": false
+    },
+    {
+      "locale": "ru",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "theming",
+      "title": "Theming",
+      "description": "Каталог тем, ThemeVariant, ThemeColorScheme, mergeTheme и ThemeProvider в v0.3.5",
+      "order": 2,
+      "untranslated": false
+    },
+    {
+      "locale": "ru",
+      "platform": "web",
+      "version": "v_0.3.5",
+      "slug": "hooks",
+      "title": "Hooks",
+      "description": "Публичные хуки кита — медиа-запросы, события, хранилище, уведомления, тема и навигация (v0.3.5)",
       "order": 3,
       "untranslated": false
     }

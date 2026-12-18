@@ -1,0 +1,10 @@
+{
+  "title": "v0.3.5",
+  "defaultOpen": true,
+  "pages": [
+    "readme",
+    "changelog",
+    "theming",
+    "hooks"
+  ]
+}

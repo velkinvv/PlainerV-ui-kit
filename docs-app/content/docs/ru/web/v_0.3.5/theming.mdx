@@ -1,0 +1,241 @@
+---
+title: Theming
+description: Каталог тем, ThemeVariant, ThemeColorScheme, mergeTheme и ThemeProvider в v0.3.5
+---
+
+# Theming
+
+Библиотека поддерживает:
+
+- **встроенные** варианты оформления (`standard`, `glass`, `kidsBoys`, `kidsGirls`) в **светлом** и **тёмном** исполнении;
+- **произвольное число** кастомных тем (бренд, «океан», «полночь» и т.д.);
+- **type-safe** переключение без строковых литералов в коде.
+
+## Три понятия: ThemeVariant, ThemeColorScheme и ThemeMode
+
+|                     | **ThemeVariant**                             | **ThemeColorScheme**                          | **ThemeMode**                                  |
+| ------------------- | -------------------------------------------- | --------------------------------------------- | ---------------------------------------------- |
+| Назначение          | **Вариант оформления** (standard, glass, …)  | **Палитра** токенов (светлая / тёмная основа) | **Id активной темы** в каталоге                |
+| Примеры             | `standard`, `glass`, `kidsBoys`, `kidsGirls` | `LIGHT`, `DARK`                               | `light`, `glassDark`, `kidsBoysLight`, `ocean` |
+| Переключение        | `setThemeVariant(ThemeVariant.kidsBoys)`     | `setColorScheme(ThemeColorScheme.DARK)`       | `setThemeMode(appThemes.themeMode.ocean)`      |
+| В styled-components | —                                            | `theme.mode === ThemeColorScheme.DARK`        | —                                              |
+
+### Как это связано
+
+Встроенные темы — это **две оси**, а не четыре независимых id:
+
+```
+ThemeVariant (standard | glass | kidsBoys | kidsGirls)  ×  ThemeColorScheme (light | dark)  →  ThemeMode
+```
+
+| variant ↓ / palette → | light            | dark            |
+| --------------------- | ---------------- | --------------- |
+| **standard**          | `light`          | `dark`          |
+| **glass**             | `glassLight`     | `glassDark`     |
+| **kidsBoys**          | `kidsBoysLight`  | `kidsBoysDark`  |
+| **kidsGirls**         | `kidsGirlsLight` | `kidsGirlsDark` |
+
+Id `light`, `dark`, `glassLight`, `glassDark`, `kidsBoysLight`, `kidsBoysDark`, `kidsGirlsLight`, `kidsGirlsDark` сохранены для совместимости. Legacy `kidsLight` / `kidsDark` и `ThemeVariant.kids` указывают на тему для мальчиков.
+
+**Не путайте:** `setThemeMode(ThemeMode.dark)` всегда выбирает **стандартную** тёмную тему. Чтобы переключить только палитру, сохранив kids или glass — используйте `setColorScheme`. Для точного выбора кастомной темы — `setThemeMode`.
+
+## Быстрый старт
+
+```tsx
+import { ThemeProvider, ThemeToggle, ThemeVariantSelector, useTheme } from '@velkinvv/plainerv';
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <ThemeVariantSelector />
+      <ThemeToggle />
+      <YourApp />
+    </ThemeProvider>
+  );
+}
+```
+
+```tsx
+import { ThemeColorScheme, ThemeVariant, useTheme } from '@velkinvv/plainerv';
+
+function ThemeStatus() {
+  const { themeVariant, colorScheme, setThemeVariant, setColorScheme } = useTheme();
+
+  return (
+    <p>
+      Вариант: {themeVariant}, палитра: {colorScheme}
+      <button type="button" onClick={() => setThemeVariant(ThemeVariant.glass)}>
+        Стекло
+      </button>
+      <button type="button" onClick={() => setColorScheme(ThemeColorScheme.DARK)}>
+        Тёмная
+      </button>
+    </p>
+  );
+}
+```
+
+## Каталог из N тем: `defineThemeCatalog`
+
+```tsx
+import {
+  ThemeProvider,
+  ThemeSelector,
+  defineThemeCatalog,
+  ThemeColorScheme,
+} from '@velkinvv/plainerv';
+
+const appThemes = defineThemeCatalog([
+  { id: 'light', label: 'Светлая', baseMode: ThemeColorScheme.LIGHT },
+  {
+    id: 'ocean',
+    label: 'Океан',
+    baseMode: ThemeColorScheme.LIGHT,
+    override: { colors: { primary: '#0284C7', primaryHover: '#0369A1' } },
+  },
+  { id: 'dark', label: 'Тёмная', baseMode: ThemeColorScheme.DARK },
+] as const);
+
+type AppThemeMode = (typeof appThemes.themeModes)[number];
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider<AppThemeMode>
+      themes={appThemes.catalog}
+      defaultThemeMode={appThemes.themeMode.light}
+    >
+      <ThemeSelector label="Тема оформления" />
+      {children}
+    </ThemeProvider>
+  );
+}
+```
+
+### Type-safe: `themeMode.ocean`
+
+```tsx
+const { setThemeMode } = useTheme<AppThemeMode>();
+
+setThemeMode(appThemes.themeMode.ocean); // да
+setThemeMode(ThemeMode.light); // да, встроенные
+
+// setThemeMode(appThemes.themeMode.oceen); // ошибка TypeScript
+```
+
+## API `useTheme`
+
+| Поле                               | Описание                                                                |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `themeMode` / `setThemeMode`       | Активная тема (id из каталога)                                          |
+| `themeVariant` / `setThemeVariant` | Вариант оформления (`standard`, `glass`); `undefined` для кастомных тем |
+| `themeVariants`                    | Доступные варианты в текущем каталоге                                   |
+| `colorScheme` / `setColorScheme`   | Палитра (`LIGHT` / `DARK`); сохраняет variant                           |
+| `themeModes`                       | Список id (`readonly`)                                                  |
+| `themes`                           | `{ name, label, colorScheme, variant? }[]` для UI                       |
+| `isDarkColorScheme`                | Удобная проверка тёмной палитры                                         |
+| `cycleTheme()`                     | Следующая тема по кругу                                                 |
+| `getThemeByMode(id)`               | Полный объект темы из каталога                                          |
+
+Устаревшие алиасы (совместимость): `themeName`, `themeId`, `mode`, `setMode`, `toggle`.
+
+## Сохранение в localStorage
+
+| Ключ                     | Значение                            |
+| ------------------------ | ----------------------------------- |
+| `plainerv-theme-variant` | `standard` или `glass`              |
+| `plainerv-color-scheme`  | `light` или `dark`                  |
+| `plainerv-theme-id`      | Legacy id (`light`, `glassDark`, …) |
+
+При первом запуске после обновления старый `plainerv-theme-id` автоматически разбирается на две оси.
+
+## Кастомизация без полного каталога
+
+```tsx
+<ThemeProvider
+  themeOverrides={{
+    light: { colors: { primary: '#7C3AED' } },
+    dark: { colors: { primary: '#A78BFA' } },
+  }}
+>
+  {children}
+</ThemeProvider>
+```
+
+Готовые объекты тем через `mergeTheme`:
+
+```tsx
+import { mergeTheme, lightTheme } from '@velkinvv/plainerv';
+
+<ThemeProvider
+  customThemes={{
+    light: mergeTheme(lightTheme, { colors: { primary: '#0D9488' } }),
+  }}
+/>;
+```
+
+`customThemes` имеет приоритет над `themeOverrides` для соответствующего id.
+
+## `mergeTheme` и `useMergeTheme`
+
+Глубокое слияние: недостающие токены подставляются из базовой темы.
+
+```tsx
+import { mergeTheme, lightTheme } from '@velkinvv/plainerv';
+
+const brandLight = mergeTheme(lightTheme, { colors: { primary: '#0D9488' } });
+```
+
+```tsx
+import { useMergeTheme } from '@velkinvv/plainerv';
+
+// внутри ThemeProvider база берётся из активной темы каталога
+const brandTheme = useMergeTheme({ colors: { border: '#94A3B8' } }, { themeMode: 'ocean' });
+```
+
+Второй аргумент — `UseMergeThemeOptions`: `baseTheme`, `colorScheme`, `themeMode`. Объект override лучше мемоизировать (`useMemo`), иначе `useMergeTheme` пересчитывает тему на каждом рендере.
+
+## `ThemeProvider` — параметры
+
+| Параметр            | Описание                                                               |
+| ------------------- | ---------------------------------------------------------------------- |
+| `themes`            | Каталог `{ [id]: { theme?, override?, baseMode?, variant?, label? } }` |
+| `defaultThemeMode`  | Id по умолчанию (`light`)                                              |
+| `initialThemeMode`  | Id при SSR / первом рендере                                            |
+| `storageKey`        | Ключ legacy id в `localStorage` (по умолчанию `plainerv-theme-id`)     |
+| `themeOverrides`    | Override для `light` / `dark`                                          |
+| `customThemes`      | Готовые `light` / `dark`                                               |
+| `initialMode`       | `ThemeColorScheme` → первая тема с этой палитрой                       |
+| `applyGlobalStyles` | Глобальные стили кита (по умолчанию `true`)                            |
+
+## UI-компоненты
+
+| Компонент                | Когда использовать                                                       |
+| ------------------------ | ------------------------------------------------------------------------ |
+| **ThemeVariantSelector** | Переключение standard / glass / kidsBoys / kidsGirls (сохраняет палитру) |
+| **ThemeToggle**          | Переключение light ↔ dark (сохраняет variant)                            |
+| **ThemeSelector**        | Select для 3+ кастомных id в каталоге                                    |
+
+Рекомендуемая пара для встроенных тем: **ThemeVariantSelector** + **ThemeToggle**.
+
+## Экспорты пакета
+
+- `ThemeProvider`, `useTheme`, `ThemeToggle`, `ThemeVariantSelector`, `ThemeSelector`
+- `defineThemeCatalog`, `mergeTheme`, `useMergeTheme`
+- `ThemeMode`, `ThemeVariant`, `ThemeColorScheme`, `lightTheme`, `darkTheme`, `glassLightTheme`, `glassDarkTheme`, `kidsBoysLightTheme`, `kidsBoysDarkTheme`, `kidsGirlsLightTheme`, `kidsGirlsDarkTheme`, `kidsLightTheme`, `kidsDarkTheme`
+- `resolveBuiltinThemeMode`, `parseThemeModeToAxes`, `themeVariantLabels`
+- типы: `ThemeOverride`, `ThemeCatalog`, `DefinedThemeCatalog`
+
+## Практические рекомендации
+
+- один `ThemeProvider` на приложение;
+- для встроенных тем используйте `setThemeVariant` + `setColorScheme`, а не прямой `setThemeMode(ThemeMode.glassDark)`;
+- для брендинга добавляйте темы в каталог с полем `variant`, не вкладывайте провайдеры;
+- в styled-components проверяйте **палитру** (`ThemeColorScheme`), а вариант и палитру переключайте через новый API;
+- объект override в `useMergeTheme` мемоизируйте (`useMemo`).
+
+## См. также
+
+- [README](/docs/ru/web/v_0.3.5/guides/readme)
+- [Hooks](/docs/ru/web/v_0.3.5/guides/hooks)
+- [Card](/docs/ru/web/v_0.3.5/components/card)
+- [Layout](/docs/ru/web/v_0.3.5/components/layout)

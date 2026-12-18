@@ -7,12 +7,20 @@
         "owner": "velkinvv",
         "name": "PlainerV-ui-kit"
       },
-      "defaultVersionId": "v_0.3.4",
+      "defaultVersionId": "v_0.3.5",
       "versions": [
+        {
+          "id": "v_0.3.5",
+          "label": "v0.3.5",
+          "live": true,
+          "gitReference": "v_0.3.5",
+          "sourceFiles": ["README.md", "CHANGELOG.md"],
+          "manualPages": ["theming", "hooks"]
+        },
         {
           "id": "v_0.3.4",
           "label": "v0.3.4",
-          "live": true,
+          "live": false,
           "gitReference": "v_0.3.4",
           "sourceFiles": ["README.md", "CHANGELOG.md"],
           "manualPages": ["theming", "hooks"]
