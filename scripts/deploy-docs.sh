@@ -180,17 +180,29 @@ fi
 REMOTE
   )"
 
-  echo "[4/5] Применяю контейнер документации (nginx в сети klassar-network)"
+  echo "[4/5] Применяю контейнер документации (nginx в отдельной сети plainerv-network)"
   ssh "${ssh_opts[@]}" "$remote" bash -s -- "$remote_root" <<'REMOTE'
 set -euo pipefail
 root="$1"
 cd "$root"
 
-# Сеть общая с Nginx Proxy Manager (klassar-prod-npm); на сервере klassar она уже есть.
-docker network inspect klassar-network >/dev/null 2>&1 || docker network create klassar-network >/dev/null
+# Собственная сеть документации: в ней только plainerv-docs и Nginx Proxy Manager,
+# поэтому контейнер документации не видит базу, backend и остальные сервисы klassar.
+docker network inspect plainerv-network >/dev/null 2>&1 || docker network create plainerv-network >/dev/null
 
 # Образ nginx тянется при первом деплое; повторные вызовы идемпотентны.
 docker compose up -d
+
+# NPM остаётся в klassar-network и дополнительно подключается к сети документации:
+# один прокси обслуживает оба проекта, а приложения не видят чужие контейнеры.
+# Подключение идемпотентно; после пересоздания контейнера NPM его нужно повторить.
+if docker ps --format '{{.Names}}' | grep -qx 'klassar-prod-npm'; then
+  if ! docker network inspect plainerv-network --format '{{range .Containers}}{{.Name}} {{end}}' | grep -qw 'klassar-prod-npm'; then
+    docker network connect plainerv-network klassar-prod-npm
+  fi
+else
+  echo "[WARN] контейнер klassar-prod-npm не найден: NPM не подключён к plainerv-network." >&2
+fi
 
 # Контейнер мог только что стартовать: ждём готовности nginx и перечитываем конфиг.
 ready=0
@@ -208,7 +220,7 @@ else
 fi
 
 # NPM резолвит имя контейнера при загрузке конфига: после пересоздания
-# контейнера у него может смениться IP в сети klassar-network.
+# контейнера у него может смениться IP в сети plainerv-network.
 if docker ps --format '{{.Names}}' | grep -qx 'klassar-prod-npm'; then
   docker exec klassar-prod-npm nginx -s reload >/dev/null 2>&1 || true
 fi

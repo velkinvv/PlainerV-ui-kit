@@ -21,8 +21,9 @@ name: Docs Deploy
 #   DOCS_DEPLOY_PORT        — порт SSH, по умолчанию 22
 #
 # На сервере статику отдаёт контейнер plainerv-docs (web/deploy/docker-compose.docs.yml,
-# web/deploy/nginx/container.conf) в сети klassar-network; Nginx Proxy Manager
-# проксирует на него домен документации. Контейнер поднимает deploy-docs.sh.
+# web/deploy/nginx/container.conf) в отдельной сети plainerv-network; Nginx Proxy Manager
+# подключается к ней вторым интерфейсом и проксирует на контейнер домен документации.
+# Контейнер, сеть и подключение прокси выполняет deploy-docs.sh.
 #
 # Публикация запускается push в main/master — то есть слиянием релизной ветки
 # и любым коммитом в основную ветку, — а также вручную через workflow_dispatch
