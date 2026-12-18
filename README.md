@@ -459,7 +459,7 @@ npm run storybook
 
 Документация публикуется workflow `.github/workflows/docs-deploy.yml` при push в `main` (слияние релизной ветки) и вручную через **Actions → Docs Deploy → Run workflow** (деплой или откат на предыдущий релиз).
 
-Скрипт `scripts/deploy-docs.sh` выкладывает статику по SSH в `${DOCS_DEPLOY_PATH}/releases/<версия>-<sha>/docs`, атомарно переключает симлинк `current`, поднимает контейнер `plainerv-docs` (nginx в сети `klassar-network`) и перезагружает Nginx Proxy Manager. Если страница не проходит проверку после переключения, возвращается предыдущий релиз.
+Скрипт `scripts/deploy-docs.sh` выкладывает статику по SSH в `${DOCS_DEPLOY_PATH}/releases/<версия>-<sha>/docs`, атомарно переключает симлинк `current`, поднимает контейнер `plainerv-docs` (nginx в отдельной сети `plainerv-network`), подключает к этой сети Nginx Proxy Manager вторым интерфейсом и перезагружает его. Контейнер документации видит только NPM и не имеет доступа к сервисам `klassar`. Если страница не проходит проверку после переключения, возвращается предыдущий релиз.
 
 Один раз настроить:
 
@@ -474,9 +474,9 @@ npm run storybook
    - `DOCS_SITE_URL` — домен без `/docs`: `https://plainerv.ru` (обязателен: без него не соберутся canonical, hreflang и sitemap);
    - `DOCS_HEALTHCHECK_URL` — страница с маркером `data-prerendered`: `https://plainerv.ru/docs/ru/web/v_0.3.4/components/button/`;
    - `DOCS_DEPLOY_PORT` — порт SSH, по умолчанию `22`.
-4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt.
+4. **DNS и Nginx Proxy Manager:** A-запись домена на тот же сервер; в NPM → **Proxy Hosts → Add**: Domain — домен документации, Forward Hostname — `plainerv-docs`, Forward Port — `80`, SSL — Let's Encrypt. Опубликованные порты у контейнера не нужны: NPM ходит на него по внутренней сети `plainerv-network`.
 
-Контейнер и сеть `klassar-network` поднимаются при первом деплое автоматически; конфигурация лежит в `deploy/docker-compose.docs.yml` и `deploy/nginx/container.conf`. Для отдельного nginx-хоста без NPM остаётся `deploy/nginx/docs.conf`.
+Сеть `plainerv-network` и контейнер `plainerv-docs` поднимаются при первом деплое автоматически; NPM подключается к сети документации в том же шаге. Если контейнер `klassar-prod-npm` пересоздавали не через деплой документации, подключение пропадёт — его восстановит следующий деплой (или `docker network connect plainerv-network klassar-prod-npm`). Конфигурация лежит в `deploy/docker-compose.docs.yml` и `deploy/nginx/container.conf`. Для отдельного nginx-хоста без NPM остаётся `deploy/nginx/docs.conf`.
 
 ## 🎨 Дизайн система
 

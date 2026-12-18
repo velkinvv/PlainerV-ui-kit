@@ -3,8 +3,11 @@
 # Файл выкладывается scripts/deploy-docs.sh в ${DOCS_DEPLOY_PATH}/docker-compose.yml;
 # рядом пишется .env с DOCS_ROOT (корень релизов, созданный deploy-docs.sh).
 #
-# Nginx Proxy Manager (klassar-prod-npm из сети klassar-network) проксирует
-# домен документации на контейнер plainerv-docs:80. Наружу порты не публикуются.
+# Сеть документации отдельная (plainerv-network): в ней только plainerv-docs
+# и Nginx Proxy Manager, который deploy-docs.sh подключает вторым интерфейсом.
+# Так один NPM обслуживает и klassar, и документацию, но контейнер документации
+# не попадает в klassar-network и не видит backend, базу и остальные сервисы.
+# Наружу порты не публикуются: NPM проксирует на plainerv-docs:80 внутри сети.
 services:
   docs:
     image: nginx:1.27-alpine
@@ -16,12 +19,14 @@ services:
       - ${DOCS_ROOT:?DOCS_ROOT не задан}:/srv/plainerv-docs:ro
       - ${DOCS_ROOT}/nginx/conf.d:/etc/nginx/conf.d:ro
       - ${DOCS_ROOT}/nginx/snippets:/etc/nginx/snippets:ro
+    expose:
+      - "80"
     networks:
-      - klassar-network
+      - plainerv-network
     labels:
       - "com.plainerv.service=docs"
 
 networks:
-  klassar-network:
+  plainerv-network:
     external: true
-    name: klassar-network
+    name: plainerv-network
