@@ -71,6 +71,8 @@ jobs:
       # Без этого prerender собирает относительные canonical/hreflang,
       # и шаг Lighthouse не проходит SEO-бюджет (82 < 95).
       DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'https://plainerv.ru' }}
+      # Vite build и prerender документации требуют больше дефолтных ~2 ГБ heap.
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
